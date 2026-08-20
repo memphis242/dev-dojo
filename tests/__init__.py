@@ -1,0 +1,1 @@
+"""Shared deployment dojo tests."""
