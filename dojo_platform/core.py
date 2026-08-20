@@ -292,6 +292,22 @@ def maintenance_set(lesson: dict[str, Any], sequence: int, size: int) -> dict[st
     if isinstance(size, bool) or size not in {1, 2, 4}:
         raise ValueError("questions_per_category must be 1, 2, or 4")
     bank = practice_bank(lesson)
+    scenarios = (
+        "a clean disposable environment with one intentionally stale artifact",
+        "a repeat run after a partial failure interrupted the prior attempt",
+        "a least-privilege operator who must begin with read-only diagnostics",
+        "a resource-constrained environment with an explicit stop condition",
+        "a local external-dependency double that becomes unavailable mid-run",
+        "a handoff to another operator who has only the recorded evidence",
+    )
+    category_tasks = {
+        "conceptual": "Predict the outcome, explain the governing model, and identify the analogy limit.",
+        "implementation": "Build the smallest safe artifact that satisfies the invariant and prove cleanup.",
+        "behavior_debug": "Diagnose behavior that runs but violates its contract, then prove the repair.",
+        "execution_repair": "Repair the supplied execution failure and preserve the original diagnostic.",
+        "static_analysis": "Resolve the tool or policy finding without weakening the protective check.",
+        "application": "Transfer the lesson to a capstone-adjacent slice and state what remains deferred.",
+    }
     categories = []
     for offset, (category_id, title, description) in enumerate(CATEGORIES):
         source = bank["categories"][offset]["questions"]
@@ -300,9 +316,11 @@ def maintenance_set(lesson: dict[str, Any], sequence: int, size: int) -> dict[st
             original = source[(sequence + slot + offset - 1) % len(source)]
             variation = sequence * 100 + offset * 10 + slot + 1
             prompt = (
-                f"Fresh variation of {original['id']}: {original['prompt']}\n\n"
-                f"Use new evidence, remain within {lesson['id']} and its prerequisites, "
-                f"and apply variation constraint {variation}."
+                f"{category_tasks[category_id]} Scenario: "
+                f"{scenarios[(sequence + slot + offset - 1) % len(scenarios)]}.\n\n"
+                f"Transfer target from {original['id']}: {original['prompt']}\n\n"
+                f"Produce new evidence for round constraint {variation}. Remain within "
+                f"{lesson['id']} and its prerequisites; do not reuse an earlier answer or artifact."
             )
             questions.append(
                 {
@@ -537,7 +555,21 @@ def public_curriculum(curriculum: dict[str, Any]) -> dict[str, Any]:
         preparation = lesson.get("preparation")
         if isinstance(preparation, dict):
             preparation.pop("context", None)
-    return result
+
+    def without_trainer_evidence(value: Any) -> Any:
+        if isinstance(value, dict):
+            return {
+                key: without_trainer_evidence(item)
+                for key, item in value.items()
+                if key not in {"expected_evidence", "expected_points", "private_notes"}
+            }
+        if isinstance(value, list):
+            return [without_trainer_evidence(item) for item in value]
+        return value
+
+    public = without_trainer_evidence(result)
+    assert isinstance(public, dict)
+    return public
 
 
 def activity_payload(

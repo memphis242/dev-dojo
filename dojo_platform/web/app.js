@@ -20,7 +20,28 @@
   function teaching(item) { return list(item.teaching || [], (part) => el("li", [el("h3", part.title), el("p", part.body), part.code ? el("pre", el("code", part.code)) : null])); }
   function exerciseInfo(item) { return list(item.exercises || [], (exercise) => el("li", [el("h3", exercise.title), el("p", exercise.brief), el("p", (exercise.checks || []).join(" | "), {className: "muted"})])); }
   function submissionForm(item, bank) { const form = el("form", [], {id: "submission-form"}); const exercise = el("select", (item.exercises || []).map((x) => el("option", x.title, {value: x.id})), {name: "exercise_id", required: ""}); form.append(el("label", ["Exercise", exercise])); (bank.categories || []).forEach((category) => { form.append(el("fieldset", [el("legend", category.title || category.id), ...(category.questions || []).map((question) => { const answer = el("textarea", "", {name: `answer-${question.id}`, required: "", "aria-label": question.prompt}); return el("label", [el("span", question.prompt), answer], {className: "question-answer"}); })])); }); form.append(el("label", ["Artifact path", el("input", "", {name: "path", placeholder: "relative/path", required: ""})]), el("label", ["Command results", el("textarea", "", {name: "command_results", required: ""})]), el("label", ["Explanation", el("textarea", "", {name: "explanation", required: ""})]), el("button", "Submit exact selected practice evidence", {type: "submit"})); form.addEventListener("submit", async (event) => { event.preventDefault(); const data = new FormData(form); const answers = {}; const ids = []; form.querySelectorAll("textarea[name^='answer-']").forEach((field) => { const id = field.name.slice(7); ids.push(id); answers[id] = field.value; }); try { await post("/api/submissions", {lesson_id: item.id, exercise_id: data.get("exercise_id"), practice_question_ids: ids, answers, path: data.get("path"), command_results: data.get("command_results"), explanation: data.get("explanation")}); form.reset(); formMessage(form, "Submission recorded and awaiting trainer evaluation."); } catch (error) { formMessage(form, error.message, true); } }); return form; }
-  async function lesson() { const item = current(); if (!item) return el("p", "No current lesson is assigned."); let bank; try { bank = await get(`/api/practice/${encodeURIComponent(item.id)}`); } catch (error) { return fragment(hero(item.title, item.capstone_connection || ""), el("div", error.message, {className: "notice error", role: "alert"})); } const questions = bank.categories.flatMap((category) => category.questions || []); return fragment(hero(item.title, item.capstone_connection || item.objectives?.join(" | ") || ""), blocker(), el("div", [card("Teaching", teaching(item)), card("Exercises", exerciseInfo(item))], {className: "two-col"}), card(`Practice questions (${questions.length})`, el("div", bank.categories.map((category) => el("section", [el("h3", category.title || category.id), list(category.questions || [], (question) => el("p", question.prompt, {className: "prompt"}))])))), card("Mastery submission", submissionForm(item, bank))); }
+  async function lesson() {
+    const item = current();
+    if (!item) return el("p", "No current lesson is assigned.");
+    let bank;
+    try {
+      bank = await get(`/api/practice/${encodeURIComponent(item.id)}`);
+    } catch (error) {
+      return fragment(hero(item.title, item.capstone_connection || ""), el("div", error.message, {className: "notice error", role: "alert"}));
+    }
+    const questions = bank.categories.flatMap((category) => category.questions || []);
+    const status = model.state.lesson_progress?.[item.id]?.status;
+    const submission = ["available", "revalidation_required"].includes(status)
+      ? card("Mastery submission", submissionForm(item, bank))
+      : el("div", "Mastery submission is unavailable until this lesson is assigned and prepared.", {className: "notice warning", role: "status"});
+    return fragment(
+      hero(item.title, item.capstone_connection || item.objectives?.join(" | ") || ""),
+      blocker(),
+      el("div", [card("Teaching", teaching(item)), card("Exercises", exerciseInfo(item))], {className: "two-col"}),
+      card(`Practice questions (${questions.length})`, el("div", bank.categories.map((category) => el("section", [el("h3", category.title || category.id), list(category.questions || [], (question) => el("p", question.prompt, {className: "prompt"}))])))),
+      submission
+    );
+  }
   function curriculum() { return fragment(hero("Curriculum", "The server owns order, prerequisites, and learner status."), list(lessons(), (item) => el("article", [el("div", [el("strong", `${item.id} - ${item.title}`), el("p", (item.objectives || []).join(" | "), {className: "muted"})]), el("span", model.state.lesson_progress?.[item.id]?.status || "locked", {className: "status"})], {className: "row"}))); }
   function ratingForm(attempt) {
     const form = el("form", [
@@ -39,7 +60,26 @@
     });
     return form;
   }
-  function reviews() { return fragment(hero("Reviews", "Recall is attempted here, then rated by the trainer."), list(model.reviews || [], (review) => { const form = el("form", [el("label", ["Your recall", el("textarea", "", {name: "response", required: "", placeholder: "Explain the idea, prediction, or diagnostic."})]), el("button", "Record attempt", {type: "submit"})], {className: "review-form"}); form.addEventListener("submit", async (event) => { event.preventDefault(); try { const result = await post("/api/review-attempts", {review_id: review.id, response: new FormData(form).get("response")}); form.replaceWith(ratingForm(result)); } catch (error) { formMessage(form, error.message, true); } }); return el("article", [el("h3", review.id), el("p", `Due ${review.due_on || "unscheduled"} | stage ${review.stage || 0}`), form], {className: "card"}); })); }
+  function reviews() {
+    return fragment(
+      hero("Reviews", "Recall is attempted when due, then rated by the trainer."),
+      list(model.due_reviews || [], (review) => {
+        const form = el("form", [
+          el("p", review.prompt || review.concept_name || review.concept_id || review.id),
+          el("label", ["Your recall", el("textarea", "", {name: "response", required: "", placeholder: "Explain the idea, prediction, or diagnostic."})]),
+          el("button", "Record attempt", {type: "submit"})
+        ], {className: "review-form"});
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          try {
+            const result = await post("/api/review-attempts", {review_id: review.id, response: new FormData(form).get("response")});
+            form.replaceWith(ratingForm(result));
+          } catch (error) { formMessage(form, error.message, true); }
+        });
+        return el("article", [el("h3", review.concept_name || review.id), el("p", `Due ${review.due_on || "unscheduled"} | stage ${review.stage || 0}`), form], {className: "card"});
+      }, "No reviews are due today.")
+    );
+  }
   function maintenanceAnswerForm(session) {
     const questions = (session.categories || []).flatMap((category) => category.questions || []);
     const form = el("form", [
@@ -72,7 +112,18 @@
   }
   function progress() { const activity = model.activity || {}; return fragment(hero("Progress and activity", "Recorded evidence, not a streak target."), el("div", [card("Active days", el("p", activity.active_days || 0, {className: "metric"})), card("Events", el("p", activity.total_events || 0, {className: "metric"})), card("Current streak", el("p", activity.current_streak || 0, {className: "metric"}))], {className: "grid"}), card("Lesson progress", list(lessons(), (item) => el("li", `${item.id} - ${model.state.lesson_progress?.[item.id]?.status || "locked"}`)))); }
   function evaluations() { return fragment(hero("Evaluations", "Public trainer feedback and next actions."), list(model.evaluations || [], (item) => el("article", [el("h3", item.id), el("p", `Outcome: ${item.outcome || "pending"}`), el("p", item.next_action || item.corrections || "No public feedback yet.")], {className: "card"}))); }
-  function capstone() { const item = model.capstone || {}; return fragment(hero(item.title || "Capstone", item.purpose || item.system_context || ""), card("Subsystems", list(item.subsystems || [], (part) => el("li", [el("h3", part.title || part.id), el("p", part.evidence || part.description || "")] ))), card("Acceptance criteria", list(item.acceptance_criteria || [], (criterion) => el("li", criterion)))); }
+  function capstone() {
+    const item = model.capstone || {};
+    return fragment(
+      hero(item.title || "Capstone", item.purpose || item.system_context || ""),
+      card("System context", el("p", item.system_context || "No system context recorded.")),
+      card("Principles", list(item.principles || [], (principle) => el("li", principle))),
+      card("Subsystems", list(item.subsystems || [], (part) => el("li", [el("h3", part.name || part.title || part.id), el("p", part.evidence || part.description || "")]))),
+      card("Acceptance criteria", list(item.acceptance_criteria || [], (criterion) => el("li", criterion))),
+      card("Deferred decisions", list(item.deferred_decisions || [], (decision) => el("li", decision))),
+      card("Handoff", el("p", item.handoff || "No handoff recorded."))
+    );
+  }
   const views = {dashboard, lesson, curriculum, reviews, maintenance, progress, evaluations, capstone};
   async function render() { try { model = await get("/api/bootstrap"); model.due_reviews ||= []; model.submissions ||= []; model.evaluations ||= []; renderNav(); const route = location.hash.slice(1) || "dashboard"; app.replaceChildren(await (views[route] || dashboard)()); } catch (error) { app.replaceChildren(el("div", error.message || "Unable to load dojo state.", {className: "notice error", role: "alert"})); } }
   window.addEventListener("hashchange", render); render();

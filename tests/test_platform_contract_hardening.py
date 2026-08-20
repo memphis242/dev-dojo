@@ -212,6 +212,66 @@ class PacingReviewAndPreparationTests(PlatformContractTestCase):
             self.service.complete_lesson(lesson["id"], evaluation["id"], "initial")
 
 
+class MaintenanceContractTests(PlatformContractTestCase):
+    def test_unanswered_round_accepts_new_evidence_and_redacts_stored_secrets(self):
+        self.complete_current()
+        lesson = self.lesson()
+        session = self.service.create_maintenance(
+            {"lesson_id": lesson["id"], "questions_per_category": 1}
+        )
+        question_ids = [
+            question["id"]
+            for category in session["categories"]
+            for question in category["questions"]
+        ]
+
+        def submit(suffix: str) -> dict:
+            answers = {question_id: f"evidence {suffix}" for question_id in question_ids}
+            answers[question_ids[0]] = "password: hunter2"
+            return self.service.create_submission(
+                {
+                    "kind": "maintenance",
+                    "lesson_id": lesson["id"],
+                    "practice_session_id": session["id"],
+                    "practice_question_ids": question_ids,
+                    "answers": answers,
+                    "path": f"artifacts/maintenance-{suffix}.txt",
+                    "command_results": "Bearer abcdefghijklmnop",
+                    "explanation": "No live credential was required.",
+                }
+            )
+
+        first = submit("first")
+        stored_first = self.service.store.read("submissions.json")["items"][-1]
+        self.assertTrue(first["redaction"]["applied"])
+        self.assertNotIn("hunter2", json.dumps(stored_first))
+        self.assertNotIn("abcdefghijklmnop", json.dumps(stored_first))
+
+        evaluation = self.service.record_evaluation(
+            {
+                "kind": "maintenance",
+                "lesson_id": lesson["id"],
+                "submission_id": first["id"],
+                "practice_session_id": session["id"],
+                "question_results": [
+                    {
+                        "question_id": question_id,
+                        "result": "unanswered" if index == 0 else "correct",
+                    }
+                    for index, question_id in enumerate(question_ids)
+                ],
+            }
+        )
+        result = self.service.apply_maintenance_evaluation(evaluation["id"])
+        self.assertEqual("needs_evidence", result["status"])
+
+        second = submit("second")
+        self.assertNotEqual(first["id"], second["id"])
+        stored_session = self.service.store.read("practice_sessions.json")["items"][0]
+        self.assertEqual([first["id"], second["id"]], stored_session["submission_ids"])
+        self.assertEqual("pending", stored_session["status"])
+
+
 class FinalCurriculumContractTests(PlatformContractTestCase):
     def test_final_completion_enters_curriculum_complete_state(self):
         clock = _Clock()

@@ -10,6 +10,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from dojo_platform.core import CATEGORIES, context_digest, prompt_digest, validate_relative_path
 from dojo_platform.server import DojoHTTPServer
@@ -123,7 +124,24 @@ class CurriculumContractTests(DeploymentDojoTestCase):
 
     def test_preparation_required_digest_and_stale_context_are_rejected(self):
         service = self.service("networking")
-        lesson = next(x for x in lessons(service.bootstrap()["curriculum"]) if x["version_sensitive"])
+        ordered = lessons(service.bootstrap()["curriculum"])
+        lesson = next(x for x in ordered if x["version_sensitive"])
+        target_index = ordered.index(lesson)
+        with self.assertRaises(ValueError):
+            service.prepare_lesson(lesson["id"], self.preparation_context(lesson))
+        current_day = [dt.date.today()]
+
+        class ClockDate:
+            @classmethod
+            def today(cls):
+                return current_day[0]
+
+        with patch("dojo_platform.service.date", new=ClockDate):
+            for index in range(target_index):
+                self.complete(service, index)
+                current_day[0] += dt.timedelta(days=7)
+            lesson = self.lesson(service, target_index)
+            self.assertEqual(lesson["id"], service.bootstrap()["state"]["current_lesson_id"])
         self.assertEqual("required", lesson["preparation"]["status"])
         with self.assertRaises(ValueError):
             self.submission(service, lesson)
@@ -277,12 +295,15 @@ class MaintenanceAndHTTPTests(DeploymentDojoTestCase):
             with self.assertRaises(urllib.error.HTTPError) as error:
                 request("/api/unknown")
             self.assertEqual(404, error.exception.code)
+            error.exception.close()
             with self.assertRaises(urllib.error.HTTPError) as error:
                 request("/../../AGENTS.md")
             self.assertEqual(404, error.exception.code)
+            error.exception.close()
             with self.assertRaises(urllib.error.HTTPError) as error:
                 request("/api/submissions", {"lesson_id": "L00"})
             self.assertEqual(400, error.exception.code)
+            error.exception.close()
         finally:
             server.shutdown()
             server.server_close()
