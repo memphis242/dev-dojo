@@ -257,11 +257,20 @@ class MaintenanceContractTests(PlatformContractTestCase):
                     {
                         "question_id": question_id,
                         "result": "unanswered" if index == 0 else "correct",
+                        **(
+                            {"evidence": "token: ghp_123456789012345678901234567890123456"}
+                            if index == 0
+                            else {}
+                        ),
                     }
                     for index, question_id in enumerate(question_ids)
                 ],
             }
         )
+        stored_evaluation = self.service.store.read("evaluations.json")["items"][-1]
+        self.assertTrue(evaluation["redaction"]["applied"])
+        self.assertNotIn("ghp_", json.dumps(stored_evaluation))
+        self.assertNotIn("ghp_", json.dumps(self.service.bootstrap()))
         result = self.service.apply_maintenance_evaluation(evaluation["id"])
         self.assertEqual("needs_evidence", result["status"])
 
@@ -270,6 +279,48 @@ class MaintenanceContractTests(PlatformContractTestCase):
         stored_session = self.service.store.read("practice_sessions.json")["items"][0]
         self.assertEqual([first["id"], second["id"]], stored_session["submission_ids"])
         self.assertEqual("pending", stored_session["status"])
+
+
+class IntegrityContractTests(PlatformContractTestCase):
+    def test_integrity_rejects_invalid_and_future_completion_dates(self):
+        lesson_id = self.lesson()["id"]
+        self.complete_current()
+        state = self.service.store.read("state.json")
+        state["lesson_completion_events"][0]["date"] = "not-a-date"
+        self.service.store.write("state.json", state)
+        result = self.service.check_integrity()
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("completion event date is invalid" in item for item in result["errors"]))
+
+        state["lesson_completion_events"][0]["date"] = (
+            dt.date.today() + dt.timedelta(days=1)
+        ).isoformat()
+        state["lesson_progress"][lesson_id]["completed_on"] = state[
+            "lesson_completion_events"
+        ][0]["date"]
+        self.service.store.write("state.json", state)
+        result = self.service.check_integrity()
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("in the future" in item for item in result["errors"]))
+
+    def test_integrity_rejects_malformed_pacing_and_fixture_context_evidence(self):
+        lesson = self.lesson()
+        submission = self.submission(lesson)
+        submissions = self.service.store.read("submissions.json")
+        submissions["items"][0]["practice_question_snapshots"][0][
+            "fixture_context_digest"
+        ] = "forged-context"
+        self.service.store.write("submissions.json", submissions)
+        result = self.service.check_integrity()
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("fixture context" in item for item in result["errors"]))
+
+        state = self.service.store.read("state.json")
+        state["pacing_policy"]["daily_lesson_limit"] = 0
+        self.service.store.write("state.json", state)
+        result = self.service.check_integrity()
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("pacing contract" in item for item in result["errors"]))
 
 
 class FinalCurriculumContractTests(PlatformContractTestCase):

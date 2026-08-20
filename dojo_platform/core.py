@@ -545,8 +545,42 @@ def public_submission(submission: dict[str, Any]) -> dict[str, Any]:
 
 
 def public_evaluation(evaluation: dict[str, Any]) -> dict[str, Any]:
-    private = {"private_notes"}
-    return {key: copy.deepcopy(value) for key, value in evaluation.items() if key not in private}
+    common = {
+        "id",
+        "kind",
+        "lesson_id",
+        "submission_id",
+        "mastery_epoch",
+        "evaluated_at",
+        "redaction",
+    }
+    if evaluation.get("kind") == "maintenance":
+        allowed = common | {
+            "practice_session_id",
+            "question_results",
+            "applied_at",
+            "application_result",
+        }
+    else:
+        allowed = common | {
+            "exercise_id",
+            "score_percent",
+            "checks_passed",
+            "critical_misconception",
+            "correct_practice_question_ids",
+            "dimension_scores",
+            "outcome",
+            "evidence",
+            "strengths",
+            "corrections",
+            "next_action",
+            "completion_event_id",
+        }
+    return {
+        key: copy.deepcopy(value)
+        for key, value in evaluation.items()
+        if key in allowed
+    }
 
 
 def public_curriculum(curriculum: dict[str, Any]) -> dict[str, Any]:

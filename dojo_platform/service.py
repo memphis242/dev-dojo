@@ -103,8 +103,8 @@ class DojoService:
         state["next_action"] = "Review the capstone and continue maintenance practice."
 
     def _question_snapshots(self, lesson: dict[str, Any], ids: Any) -> list[dict[str, Any]]:
-        if not isinstance(ids, list) or any(not isinstance(item, str) for item in ids):
-            raise ValueError("practice_question_ids must be a list of strings")
+        if not isinstance(ids, list) or not ids or any(not isinstance(item, str) for item in ids):
+            raise ValueError("practice_question_ids must be a non-empty list of strings")
         questions = {q["id"]: q for c in practice_bank(lesson, on_date=date.today(), require_ready=True)["categories"] for q in c["questions"]}
         if len(set(ids)) != len(ids) or not set(ids).issubset(questions):
             raise ValueError("unknown practice question for this lesson")
@@ -264,7 +264,8 @@ class DojoService:
                     raise ValueError("maintenance submission and session ownership is invalid")
                 if not isinstance(results, list) or len(results) != len(expected) or any(not isinstance(item, dict) or not {"question_id", "result"}.issubset(item) or set(item) - {"question_id", "result", "evidence"} or item.get("question_id") not in expected or item.get("result") not in {"correct", "incorrect", "unanswered", "trainer_invalid"} or ("evidence" in item and (not isinstance(item["evidence"], str) or not item["evidence"].strip() or len(item["evidence"]) > 4000)) for item in results) or len({item["question_id"] for item in results}) != len(results):
                     raise ValueError("maintenance results must exactly cover session questions")
-                evaluation = {"id": f"evaluation-{uuid.uuid4().hex[:12]}", "kind": "maintenance", "lesson_id": session["lesson_id"], "submission_id": submission["id"], "practice_session_id": session["id"], "mastery_epoch": session["mastery_epoch"], "question_results": copy.deepcopy(results), "evaluated_at": _now()}
+                safe_results, marker = redact_fields({"question_results": results})
+                evaluation = {"id": f"evaluation-{uuid.uuid4().hex[:12]}", "kind": "maintenance", "lesson_id": session["lesson_id"], "submission_id": submission["id"], "practice_session_id": session["id"], "mastery_epoch": session["mastery_epoch"], "question_results": safe_results["question_results"], "evaluated_at": _now(), "redaction": marker}
                 evaluations.append(evaluation); submission["status"] = "evaluated"; submission["evaluation_id"] = evaluation["id"]; session["latest_evaluation_id"] = evaluation["id"]
             return public_evaluation(evaluation)
         if kind != "lesson_mastery":
@@ -625,6 +626,10 @@ class DojoService:
             error("state: current lesson and phase position is invalid")
         if state.get("current_status") not in CURRENT_STATUSES:
             error("state: current status is invalid")
+        try:
+            pacing(state, date.today())
+        except (KeyError, TypeError, ValueError) as exc:
+            error(f"state: pacing contract is invalid ({exc})")
 
         reviews = ids(snapshot.get("reviews.json", {}).get("items"), "reviews")
         attempts = ids(snapshot.get("review_attempts.json", {}).get("items"), "review_attempts")
@@ -662,6 +667,22 @@ class DojoService:
             for item in snapshots if isinstance(snapshots, list) else []:
                 if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not isinstance(item.get("prompt"), str) or item.get("digest") != prompt_digest(item.get("id", ""), item.get("prompt", "")):
                     error(f"submission {submission_id}: immutable prompt digest is invalid")
+            context_digests = {
+                item.get("fixture_context_digest")
+                for item in snapshots
+                if isinstance(item, dict)
+            } if isinstance(snapshots, list) else set()
+            lesson = lesson_map.get(lesson_id)
+            if len(context_digests) != 1 or lesson is None:
+                error(f"submission {submission_id}: fixture context snapshots are inconsistent")
+            elif lesson.get("version_sensitive"):
+                fixture_digest = next(iter(context_digests))
+                if not isinstance(fixture_digest, str) or len(fixture_digest) != 64 or any(
+                    character not in "0123456789abcdef" for character in fixture_digest
+                ):
+                    error(f"submission {submission_id}: version-sensitive fixture context digest is invalid")
+            elif next(iter(context_digests)) != lesson.get("preparation", {}).get("context_digest"):
+                error(f"submission {submission_id}: fixture context digest does not match its lesson")
             if kind == "maintenance" and submission.get("practice_session_id") not in sessions:
                 error(f"submission {submission_id}: maintenance session is missing")
 
@@ -728,25 +749,113 @@ class DojoService:
                 error(f"practice session {session_id}: latest evaluation link is invalid")
 
         events = state.get("lesson_completion_events", []) if isinstance(state, dict) else []
+        if not isinstance(events, list):
+            error("state: lesson completion events must be an array")
+            events = []
         event_ids: set[str] = set()
         event_evaluation_ids: set[str] = set()
         event_submission_ids: set[str] = set()
-        for event in events if isinstance(events, list) else []:
-            event_id = event.get("id") if isinstance(event, dict) else None
+        daily_counts: dict[str, int] = {}
+        weekly_counts: dict[tuple[int, int], int] = {}
+        lesson_event_epochs: dict[str, list[int]] = {}
+        lesson_event_dates: dict[str, list[str]] = {}
+        for event in events:
+            if not isinstance(event, dict):
+                error("state: completion event must be an object")
+                continue
+            event_id = event.get("id")
             if not isinstance(event_id, str) or event_id in event_ids:
                 error("state: completion event ids are not unique")
-            event_ids.add(event_id)
-            if not isinstance(event, dict) or event.get("lesson_id") not in lesson_ids or event.get("evaluation_id") not in evaluations or event.get("submission_id") not in submissions:
+            elif event_id:
+                event_ids.add(event_id)
+            lesson_id = event.get("lesson_id")
+            evaluation = evaluations.get(event.get("evaluation_id"))
+            submission = submissions.get(event.get("submission_id"))
+            if lesson_id not in lesson_ids or evaluation is None or submission is None:
                 error("state: completion event link is invalid")
-            elif event.get("evaluation_id") != submissions[event["submission_id"]].get("evaluation_id") or evaluations[event["evaluation_id"]].get("submission_id") != event.get("submission_id"):
+            elif (
+                evaluation.get("kind") != "lesson_mastery"
+                or submission.get("kind") != "lesson_mastery"
+                or evaluation.get("lesson_id") != lesson_id
+                or submission.get("lesson_id") != lesson_id
+                or event.get("evaluation_id") != submission.get("evaluation_id")
+                or evaluation.get("submission_id") != event.get("submission_id")
+                or evaluation.get("completion_event_id") != event_id
+                or submission.get("completion_event_id") != event_id
+            ):
                 error("state: completion event ownership is invalid")
-            if isinstance(event, dict):
-                if event.get("evaluation_id") in event_evaluation_ids or event.get("submission_id") in event_submission_ids:
-                    error("state: completion links are not single-use")
-                event_evaluation_ids.add(event.get("evaluation_id"))
-                event_submission_ids.add(event.get("submission_id"))
-                if isinstance(event.get("mastery_epoch"), bool) or not isinstance(event.get("mastery_epoch"), int) or event.get("mastery_epoch", 0) < 1:
-                    error("state: completion event epoch is invalid")
+            if event.get("evaluation_id") in event_evaluation_ids or event.get("submission_id") in event_submission_ids:
+                error("state: completion links are not single-use")
+            event_evaluation_ids.add(event.get("evaluation_id"))
+            event_submission_ids.add(event.get("submission_id"))
+            epoch = event.get("mastery_epoch")
+            if (
+                isinstance(epoch, bool)
+                or not isinstance(epoch, int)
+                or epoch < 1
+                or evaluation is not None
+                and epoch != evaluation.get("mastery_epoch", -1) + 1
+            ):
+                error("state: completion event epoch is invalid")
+            elif isinstance(lesson_id, str):
+                lesson_event_epochs.setdefault(lesson_id, []).append(epoch)
+            if event.get("mode") not in {"initial", "revalidation"}:
+                error("state: completion event mode is invalid")
+            elif isinstance(epoch, int) and (
+                (epoch == 1 and event.get("mode") != "initial")
+                or (epoch > 1 and event.get("mode") != "revalidation")
+            ):
+                error("state: completion event mode does not match its epoch")
+            raw_date = event.get("date")
+            try:
+                completed_date = datetime.strptime(raw_date, "%Y-%m-%d").date()
+            except (TypeError, ValueError):
+                error("state: completion event date is invalid")
+            else:
+                if completed_date > date.today():
+                    error("state: completion event date is in the future")
+                daily_counts[raw_date] = daily_counts.get(raw_date, 0) + 1
+                week = completed_date.isocalendar()[:2]
+                weekly_counts[week] = weekly_counts.get(week, 0) + 1
+                if isinstance(lesson_id, str):
+                    lesson_event_dates.setdefault(lesson_id, []).append(raw_date)
+
+        policy = state.get("pacing_policy", {}) if isinstance(state, dict) else {}
+        daily_limit = policy.get("daily_lesson_limit")
+        weekly_limit = policy.get("weekly_lesson_limit")
+        if isinstance(daily_limit, int) and not isinstance(daily_limit, bool) and any(
+            count > daily_limit for count in daily_counts.values()
+        ):
+            error("state: daily completion limit was exceeded")
+        if isinstance(weekly_limit, int) and not isinstance(weekly_limit, bool) and any(
+            count > weekly_limit for count in weekly_counts.values()
+        ):
+            error("state: weekly completion limit was exceeded")
+        if isinstance(progress, dict):
+            for lesson_id, lesson_progress in progress.items():
+                epochs = sorted(lesson_event_epochs.get(lesson_id, []))
+                current_epoch = lesson_progress.get("mastery_epoch")
+                if isinstance(current_epoch, int) and current_epoch > 0 and not epochs:
+                    error(f"state progress {lesson_id}: mastery epoch lacks completion evidence")
+                if epochs and (
+                    epochs != list(range(1, max(epochs) + 1))
+                    or max(epochs) != current_epoch
+                ):
+                    error(f"state progress {lesson_id}: completion epochs are inconsistent")
+                completed_on = lesson_progress.get("completed_on")
+                if completed_on is not None:
+                    try:
+                        progress_date = datetime.strptime(completed_on, "%Y-%m-%d").date()
+                    except (TypeError, ValueError):
+                        error(f"state progress {lesson_id}: completion date is invalid")
+                    else:
+                        if progress_date > date.today():
+                            error(f"state progress {lesson_id}: completion date is in the future")
+                    dates = lesson_event_dates.get(lesson_id, [])
+                    if dates != sorted(dates):
+                        error(f"state progress {lesson_id}: completion dates are out of order")
+                    if not dates or completed_on != dates[-1]:
+                        error(f"state progress {lesson_id}: completion date lacks matching evidence")
         capstone = snapshot.get("capstone.json", {})
         subsystems = capstone.get("subsystems") if isinstance(capstone, dict) else None
         if not isinstance(subsystems, list):

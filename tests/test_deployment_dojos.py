@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import datetime as dt
 import json
+import re
 import shutil
 import threading
 import unittest
@@ -121,6 +122,69 @@ class CurriculumContractTests(DeploymentDojoTestCase):
                 self.assertTrue(first["exercises"])
                 self.assertTrue(first["required_checks"])
                 self.assertEqual(5, len(boot["curriculum"]["grading"]["dimensions"]))
+
+    def test_practice_categories_are_not_label_substitutions(self):
+        removable = {
+            "conceptual",
+            "implementation",
+            "behavior_debug",
+            "behavior debug",
+            "execution_repair",
+            "execution repair",
+            "static_analysis",
+            "static analysis",
+            "application",
+        }
+
+        def semantic_signature(prompt):
+            value = prompt if isinstance(prompt, str) else prompt["prompt"]
+            normalized = value.casefold()
+            for label in removable:
+                normalized = normalized.replace(label, " ")
+            normalized = re.sub(r"\b(prompt|exercise|evidence|scenario|variation)\b", " ", normalized)
+            normalized = re.sub(r"\d+", " ", normalized)
+            return " ".join(normalized.split())
+
+        for name in DOJO_NAMES:
+            curriculum = self.service(name).bootstrap()["curriculum"]
+            for lesson in lessons(curriculum):
+                count = 10 if lesson["practice_intensity"] == "high" else 4
+                for category, _, _ in CATEGORIES:
+                    self.assertEqual(
+                        count,
+                        len(lesson["practice_prompts"][category]),
+                        f"{name} {lesson['id']} {category} prompt count",
+                    )
+                for index in range(count):
+                    signatures = {
+                        semantic_signature(lesson["practice_prompts"][category][index])
+                        for category, _, _ in CATEGORIES
+                    }
+                    self.assertEqual(
+                        len(CATEGORIES),
+                        len(signatures),
+                        f"{name} {lesson['id']} prompt {index + 1} clones categories",
+                    )
+
+    def test_capstone_subsystems_have_distinct_evidence_contracts(self):
+        for name in DOJO_NAMES:
+            boot = self.service(name).bootstrap()
+            phase_ids = {phase["id"] for phase in boot["curriculum"]["phases"]}
+            subsystems = boot["capstone"]["subsystems"]
+            self.assertTrue(
+                all(isinstance(item.get("evidence"), str) for item in subsystems),
+                f"{name} capstone evidence must be text",
+            )
+            evidence = [item["evidence"].strip() for item in subsystems]
+            self.assertTrue(all(item["phase_id"] in phase_ids for item in subsystems))
+            self.assertTrue(all(len(item) >= 100 for item in evidence), name)
+            self.assertEqual(len(evidence), len({item.casefold() for item in evidence}), name)
+            for lesson in lessons(boot["curriculum"]):
+                self.assertEqual(
+                    len(lesson["topics"]),
+                    len(set(lesson["topics"])),
+                    f"{name} {lesson['id']} has duplicate topics",
+                )
 
     def test_preparation_required_digest_and_stale_context_are_rejected(self):
         service = self.service("networking")
