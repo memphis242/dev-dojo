@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/*.tmp
+data/.dojo-data.lock
+data/.transaction-journal.json

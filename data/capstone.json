@@ -1,0 +1,146 @@
+{
+  "title": "ML-backed prediction service",
+  "purpose": "A production-shaped Rust backend that validates requests, runs model inference behind a stable interface, and remains predictable under load.",
+  "principles": [
+    "The domain and inference core do not depend on the web framework.",
+    "A deterministic fake model enables early tests before a real runtime is chosen.",
+    "CPU-bound inference never silently blocks unrelated asynchronous requests.",
+    "Validation, timeouts, concurrency limits, and errors are explicit API behavior.",
+    "Optimization follows measurement; batching and caching are not assumed requirements."
+  ],
+  "initial_api_contract": {
+    "prediction_endpoint": {
+      "method": "POST",
+      "path": "/v1/predictions",
+      "request_example": {
+        "request_id": "optional-client-id",
+        "features": [0.12, -0.8, 1.4]
+      },
+      "success_example": {
+        "request_id": "server-or-client-id",
+        "model_version": "fixture-v1",
+        "outputs": [0.91],
+        "inference_ms": 2
+      },
+      "error_families": [
+        "invalid_request",
+        "model_unavailable",
+        "capacity_exceeded",
+        "deadline_exceeded",
+        "internal_error"
+      ]
+    },
+    "operational_endpoints": [
+      "GET /health/live",
+      "GET /health/ready",
+      "GET /v1/model"
+    ]
+  },
+  "subsystems": [
+    {
+      "id": "S1",
+      "name": "Domain and validation",
+      "built_during": "P1",
+      "depends_on": [],
+      "deliverables": [
+        "Typed feature vector and prediction types",
+        "Validation rules with structured errors",
+        "Unit tests for boundary cases"
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Inference abstraction and batch CLI",
+      "built_during": "P2",
+      "depends_on": [
+        "S1"
+      ],
+      "deliverables": [
+        "Model trait",
+        "Deterministic fake model",
+        "JSON-lines batch runner",
+        "Integration tests"
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Real model adapter",
+      "built_during": "P3",
+      "depends_on": [
+        "S1",
+        "S2"
+      ],
+      "deliverables": [
+        "Preprocessing pipeline",
+        "Runtime-specific model adapter",
+        "Model metadata and versioning",
+        "Benchmarks and resource limits"
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "Protocol-independent service layer",
+      "built_during": "P4",
+      "depends_on": [
+        "S1",
+        "S2"
+      ],
+      "deliverables": [
+        "Prediction use case",
+        "HTTP-shaped request and error mapping",
+        "Contract tests without a live socket"
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "Concurrent HTTP adapter",
+      "built_during": "P5",
+      "depends_on": [
+        "S3",
+        "S4"
+      ],
+      "deliverables": [
+        "Axum routes and shared state",
+        "Bounded inference concurrency",
+        "Timeout and cancellation behavior",
+        "Tracing, metrics, and graceful shutdown"
+      ]
+    },
+    {
+      "id": "S6",
+      "name": "Deployable capstone",
+      "built_during": "P6",
+      "depends_on": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "deliverables": [
+        "Container and configuration contract",
+        "CI checks",
+        "Load-test report",
+        "Security and failure-mode review",
+        "Operational runbook"
+      ]
+    }
+  ],
+  "deferred_decisions": [
+    {
+      "decision": "ML runtime",
+      "decide_by": "Start of P3",
+      "inputs": "Actual model format, operator support, CPU/GPU deployment target, portability, and maintenance profile"
+    },
+    {
+      "decision": "Database or queue",
+      "decide_by": "P6 only if required",
+      "inputs": "Product persistence, audit, throughput, and asynchronous job requirements"
+    },
+    {
+      "decision": "Batching and cache",
+      "decide_by": "After baseline benchmarks",
+      "inputs": "Measured latency distribution, throughput, memory pressure, and request similarity"
+    }
+  ]
+}

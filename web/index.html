@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A deliberate-practice Rust learning dojo">
+    <title>Rust Dojo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="Rust Dojo dashboard">
+          <span class="brand-mark">R</span>
+          <span>
+            <strong>Rust Dojo</strong>
+            <small>Foundation before speed</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#dashboard" data-route="dashboard">Dashboard</a>
+          <a href="#curriculum" data-route="curriculum">Curriculum</a>
+          <a href="#reviews" data-route="reviews">Reviews <span id="review-badge" class="badge" hidden></span></a>
+          <a href="#practice" data-route="practice">Practice gym</a>
+          <a href="#progress" data-route="progress">Progress</a>
+          <a href="#evaluations" data-route="evaluations">Evaluations</a>
+          <a href="#capstone" data-route="capstone">Capstone</a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <span>Local and private<br><small>Data stays in this repository</small></span>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="page-eyebrow">Rust training</p>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="date-chip" id="today"></span>
+            <a class="button compact" id="continue-button" href="#lesson/L00">Continue lesson</a>
+          </div>
+        </header>
+        <main id="app" tabindex="-1" aria-live="polite"></main>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

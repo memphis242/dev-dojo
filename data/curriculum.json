@@ -1,0 +1,2052 @@
+{
+  "schema_version": 1,
+  "title": "Rust Foundations to ML Backend",
+  "approach": "Mastery-based, deliberate practice with interleaved recall. Future lessons may be adapted, but prerequisites and completed evidence are preserved.",
+  "grading": {
+    "dimensions": [
+      {
+        "id": "correctness",
+        "name": "Correctness and completeness",
+        "description": "The required behavior works and edge cases appropriate to the lesson are handled."
+      },
+      {
+        "id": "mental_model",
+        "name": "Mental model",
+        "description": "The learner can predict and explain the relevant Rust behavior."
+      },
+      {
+        "id": "idioms",
+        "name": "Idiomatic and safe Rust",
+        "description": "The solution uses clear Rust appropriate to the learner's current level."
+      },
+      {
+        "id": "workflow",
+        "name": "Tests and tool workflow",
+        "description": "Required formatting, linting, testing, and diagnostics were used."
+      },
+      {
+        "id": "independence",
+        "name": "Independent reasoning",
+        "description": "The learner made and explained choices rather than only reproducing a solution."
+      }
+    ],
+    "score_meanings": {
+      "0": "No evidence yet or a blocking misconception",
+      "1": "Substantial help required",
+      "2": "Developing; partially independent with notable gaps",
+      "3": "Secure for the current level",
+      "4": "Fluent transfer or unusually strong explanation"
+    },
+    "pass_rule": "All required checks pass, the weighted score is at least 70%, and no critical misconception remains."
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Tooling and language fluency",
+      "outcome": "Create, run, format, lint, test, and explain small executable crates using core syntax.",
+      "gate": "Build a small synchronous telemetry summarizer from a written specification and explain each type choice.",
+      "lessons": [
+        {
+          "id": "L00",
+          "title": "Toolchain and the smallest crate",
+          "duration": "30–45 minutes",
+          "prerequisites": [],
+          "objectives": [
+            "Install and verify the stable Rust toolchain",
+            "Identify a package, crate, main function, and macro call",
+            "Use Cargo to create, run, format, lint, and test an executable crate"
+          ],
+          "topics": [
+            "Rustup",
+            "rustc",
+            "Cargo",
+            "crate",
+            "main",
+            "println!"
+          ],
+          "backend_connection": "Every later subsystem is a Cargo crate. This lesson establishes the tool loop used for all of them.",
+          "teaching": [
+            {
+              "title": "The toolchain",
+              "body": "rustc is the compiler. Cargo is the normal project interface: it creates packages, invokes rustc, runs tests, formats code, and coordinates dependencies. Rustup installs and updates the compiler and its tools. In ordinary work you will invoke Cargo far more often than rustc directly."
+            },
+            {
+              "title": "Package, crate, and entry point",
+              "body": "cargo new creates a package. Its src/main.rs is the root of one executable crate, a compilation unit that produces a program. An executable begins at fn main(). For now, read the braces as the body of the function and the semicolon as the end of a statement."
+            },
+            {
+              "title": "Printing and macros",
+              "body": "println! writes a line to standard output. The exclamation mark means it is a macro invocation, not an ordinary function call. Macros can accept syntax that ordinary functions cannot; we will develop that distinction gradually.",
+              "code": "fn main() {\n    println!(\"Welcome to the Rust dojo.\");\n}"
+            },
+            {
+              "title": "Install Rust",
+              "body": "On Linux or macOS, use the official Rustup installer shown below, follow its default stable-toolchain prompts, and start a fresh shell if requested. On Windows, download rustup-init from rustup.rs. The installer command requires internet access.",
+              "code": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nrustc --version\ncargo --version"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L00-E1",
+              "title": "Create the dojo greeting",
+              "brief": "Create the first executable crate and prove the complete local workflow works.",
+              "requirements": [
+                "From the repository root, run cargo new exercises/00-greeting.",
+                "Change the program to print two lines: a greeting of your choice and one sentence saying what you want Rust to help you build.",
+                "Add a comment above main that predicts where execution begins.",
+                "Run every required check and read its output. Do not add dependencies."
+              ],
+              "checks": [
+                "cargo run",
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test"
+              ],
+              "submission_questions": [
+                "In this exercise, what jobs belong to Cargo and what job belongs to rustc?",
+                "Why is println! written with an exclamation mark? It is fine to answer only at the level taught above.",
+                "What did cargo test report when there were no tests?"
+              ],
+              "concept_ids": [
+                "cargo-workflow",
+                "program-entry-point"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "All four commands succeed",
+            "The learner can distinguish Cargo from the compiler",
+            "The learner can identify the executable entry point and a macro invocation"
+          ]
+        },
+        {
+          "id": "L01",
+          "title": "Bindings, scalar types, and functions",
+          "duration": "60–75 minutes",
+          "prerequisites": [
+            "L00"
+          ],
+          "objectives": [
+            "Use immutable and mutable bindings deliberately",
+            "Read type annotations and basic scalar types",
+            "Write functions whose final expression supplies a return value"
+          ],
+          "topics": [
+            "let",
+            "mut",
+            "type inference",
+            "integers",
+            "booleans",
+            "function parameters",
+            "expressions"
+          ],
+          "backend_connection": "Request counters, time limits, status flags, and pure transformations begin with these basic tools.",
+          "teaching": [
+            {
+              "title": "Bindings are immutable by default",
+              "body": "let associates a name with a value. Rust prevents reassignment unless the binding is declared with mut. This makes possible change visible at the declaration. An annotation such as let attempts: u32 = 0 fixes the type; otherwise Rust often infers it from use."
+            },
+            {
+              "title": "Functions and expressions",
+              "body": "Parameter and return types are explicit in function signatures. A block's final expression becomes its value when it has no trailing semicolon. Adding a semicolon turns that expression into a statement and discards its value.",
+              "code": "fn total_minutes(hours: u32, extra_minutes: u32) -> u32 {\n    hours * 60 + extra_minutes\n}"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L01-E1",
+              "title": "Practice-session calculator",
+              "brief": "Implement and call a pure function that converts hours and extra minutes to total minutes.",
+              "requirements": [
+                "Create exercises/01-session-time as an executable crate.",
+                "Implement fn total_minutes(hours: u32, extra_minutes: u32) -> u32.",
+                "In main, use a mutable u32 session counter starting at zero and increment it once.",
+                "Print the counter and the result for 1 hour and 25 extra minutes.",
+                "Deliberately add a semicolon after the function's final expression once, read the compiler error, then correct it."
+              ],
+              "checks": [
+                "cargo run",
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test"
+              ],
+              "submission_questions": [
+                "What permission does mut grant, and what does it not change?",
+                "Why does the final expression in total_minutes have no semicolon?",
+                "Which types were explicit and which could Rust infer?"
+              ],
+              "concept_ids": [
+                "bindings-mutability",
+                "functions-expressions",
+                "scalar-types"
+              ]
+            },
+            {
+              "id": "L01-E2",
+              "title": "Read before running",
+              "brief": "Predict three tiny snippets involving reassignment, annotations, and return expressions, then verify each prediction with the compiler.",
+              "requirements": [
+                "Record whether each supplied snippet compiles before running it.",
+                "Explain any difference between your prediction and rustc's diagnostic.",
+                "Repair each snippet with the smallest change that preserves its intent."
+              ],
+              "checks": [
+                "cargo check",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which diagnostic was most useful and why?"
+              ],
+              "concept_ids": [
+                "bindings-mutability",
+                "functions-expressions"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Can predict an immutable-reassignment error",
+            "Can explain statement versus expression in a return position",
+            "Uses mut only for a value that actually changes"
+          ]
+        },
+        {
+          "id": "L02",
+          "title": "Control flow and fixed-size data",
+          "duration": "75–90 minutes",
+          "prerequisites": [
+            "L01"
+          ],
+          "objectives": [
+            "Use if as an expression",
+            "Choose among loop, while, and for",
+            "Work with tuples, arrays, ranges, and safe indexing"
+          ],
+          "topics": [
+            "if expressions",
+            "loop",
+            "while",
+            "for",
+            "ranges",
+            "tuples",
+            "arrays"
+          ],
+          "backend_connection": "Validation and preprocessing are mostly controlled transformations over bounded input data.",
+          "teaching": [
+            {
+              "title": "Branches produce values",
+              "body": "if does not require parentheses around its condition, and its branches can produce a value. Every value-producing branch must have the same type.",
+              "code": "let class = if latency_ms < 10 { \"fast\" } else { \"slow\" };"
+            },
+            {
+              "title": "Iteration choices",
+              "body": "Use for when traversing an iterator or range, while when a condition naturally controls repetition, and loop for an intentionally open-ended loop that breaks explicitly. Iterating with for avoids manual indices when you only need values."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L02-E1",
+              "title": "Latency summary",
+              "brief": "Summarize a fixed array of model latencies without using collection methods not yet taught.",
+              "requirements": [
+                "Store five u32 latency values in an array.",
+                "Use a for loop to calculate their sum and count values above a threshold.",
+                "Use an if expression to assign a textual status.",
+                "Destructure a tuple containing the total and slow count before printing it."
+              ],
+              "checks": [
+                "cargo run",
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Why was an array appropriate for this fixed input?",
+                "What type must both status branches produce?",
+                "When would while communicate intent better than for here?"
+              ],
+              "concept_ids": [
+                "control-flow",
+                "arrays-tuples"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Chooses a loop form based on intent",
+            "Can explain why if branches must agree on type",
+            "Avoids unnecessary manual indexing"
+          ]
+        },
+        {
+          "id": "L03",
+          "title": "Structs, enums, and exhaustive matching",
+          "duration": "90 minutes",
+          "prerequisites": [
+            "L02"
+          ],
+          "objectives": [
+            "Model related data with a struct",
+            "Model a closed set of states with an enum",
+            "Use match to handle every variant"
+          ],
+          "topics": [
+            "struct definitions",
+            "associated functions",
+            "methods",
+            "enums",
+            "match",
+            "destructuring"
+          ],
+          "backend_connection": "Typed requests, predictions, readiness states, and errors will be represented with structs and enums.",
+          "teaching": [
+            {
+              "title": "Product types and sum types",
+              "body": "A struct says a value contains all of these named fields. An enum says a value is exactly one of these variants, and each variant may carry different data. In algebraic-data-type language, these are product and sum types."
+            },
+            {
+              "title": "Exhaustive match",
+              "body": "match compares a value against patterns. Rust requires every possible case to be handled, which makes adding a new enum variant a compiler-guided change across the codebase."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L03-E1",
+              "title": "Prediction record",
+              "brief": "Represent a small prediction and its readiness state using domain types rather than loose variables.",
+              "requirements": [
+                "Define a Prediction struct containing model_version, score, and latency_ms fields using only types already introduced.",
+                "Define a ModelState enum with Loading, Ready, and Failed variants.",
+                "Write a method that uses match to return a short status label.",
+                "Construct values and print a summary."
+              ],
+              "checks": [
+                "cargo run",
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Why is ModelState an enum rather than three booleans?",
+                "What compiler help would you receive after adding a Warming variant?"
+              ],
+              "concept_ids": [
+                "structs",
+                "enums-match"
+              ]
+            },
+            {
+              "id": "L03-E2",
+              "title": "Phase gate: telemetry summarizer",
+              "brief": "Combine P0 concepts in a fresh program without copying an earlier solution.",
+              "requirements": [
+                "Translate a supplied telemetry specification into functions, a struct, an enum, an array, and a summary loop.",
+                "Make at least one meaningful if expression and one exhaustive match.",
+                "Add two unit tests after receiving the short test primer attached to this gate.",
+                "Explain every explicit type choice."
+              ],
+              "checks": [
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test"
+              ],
+              "submission_questions": [
+                "Which representation prevented an invalid state?",
+                "Which part would be most error-prone in C and what did Rust change?"
+              ],
+              "concept_ids": [
+                "cargo-workflow",
+                "functions-expressions",
+                "control-flow",
+                "structs",
+                "enums-match"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Phase-gate program passes its tests and lints",
+            "Representations are justified rather than guessed",
+            "Prior P0 concepts survive an interleaved exercise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Ownership and expressive data modeling",
+      "outcome": "Choose owned and borrowed data deliberately and model fallible domain operations with standard Rust types.",
+      "gate": "Implement the capstone's domain and validation library with no web or ML dependencies.",
+      "lessons": [
+        {
+          "id": "L04",
+          "title": "Ownership, moves, Copy, and Drop",
+          "duration": "90 minutes",
+          "prerequisites": [
+            "L03"
+          ],
+          "objectives": [
+            "Trace ownership through scopes and function calls",
+            "Predict moves versus Copy behavior",
+            "Use clone only as an explicit semantic choice"
+          ],
+          "topics": [
+            "stack and heap",
+            "ownership",
+            "move",
+            "Copy",
+            "clone",
+            "Drop"
+          ],
+          "backend_connection": "Model buffers and request data must have clear owners before concurrency enters the design.",
+          "teaching": [
+            {
+              "title": "One owner, deterministic cleanup",
+              "body": "Each Rust value has an owner. When the owner leaves scope, the value is dropped. Assigning or passing a heap-owning value such as String normally moves ownership; using the old binding afterward is rejected. This prevents double-free without tracing garbage collection."
+            },
+            {
+              "title": "Copy is a type property",
+              "body": "Small plain values such as u32 implement Copy, so assignment duplicates their bits and both bindings remain usable. String owns a heap allocation and does not implement Copy. clone requests an explicit potentially deep duplicate; it is not the routine answer to every ownership error."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04-E1",
+              "title": "Ownership trace lab",
+              "brief": "Predict and verify scope, move, Copy, and clone behavior in focused snippets.",
+              "requirements": [
+                "Draw or write an owner timeline for each snippet before compiling.",
+                "Classify each assignment or call as move, Copy, or borrow-free construction.",
+                "Repair moved-value errors by changing the program's ownership design before considering clone.",
+                "Use clone once and justify its independent-lifetime semantics."
+              ],
+              "checks": [
+                "cargo check",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Why can u32 remain usable after assignment while String cannot?",
+                "At what exact scope boundary is each owned String dropped?"
+              ],
+              "concept_ids": [
+                "ownership-moves",
+                "copy-clone-drop"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Predicts moves before consulting the compiler",
+            "Does not use clone as a reflexive compiler-error suppressor",
+            "Explains deterministic cleanup in C/C++ terms without equating ownership to pointers"
+          ]
+        },
+        {
+          "id": "L05",
+          "title": "Borrowing, references, and slices",
+          "duration": "90–120 minutes",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Borrow data without transferring ownership",
+            "Apply shared-versus-exclusive access rules",
+            "Use string and array slices as bounded views"
+          ],
+          "topics": [
+            "&T",
+            "&mut T",
+            "reborrowing",
+            "slices",
+            "&str",
+            "String"
+          ],
+          "backend_connection": "Preprocessing should often inspect request buffers without copying them or taking ownership unnecessarily.",
+          "teaching": [
+            {
+              "title": "Borrowed access",
+              "body": "A reference grants temporary access without ownership. Shared references allow reading; a mutable reference grants exclusive access for its usable lifetime. The practical rule is many readers or one writer, with the compiler verifying overlaps."
+            },
+            {
+              "title": "Slices carry bounds",
+              "body": "A slice such as &[f32] is a borrowed view of a contiguous sequence and includes a length. &str is a borrowed, valid-UTF-8 string slice. A C pointer is therefore only a partial analogy: a Rust slice has bounds, a validity contract, and a compiler-checked relationship to its owner."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L05-E1",
+              "title": "Borrowed feature validation",
+              "brief": "Inspect and normalize bounded data without transferring its owner.",
+              "requirements": [
+                "Write a function that accepts an immutable integer slice and computes a summary without taking ownership.",
+                "Write a second function that accepts a mutable slice and changes each element in place.",
+                "Call both with an owned array and prove the owner remains usable afterward.",
+                "Trigger one overlapping-borrow error deliberately, explain it, then reduce the overlap."
+              ],
+              "checks": [
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test"
+              ],
+              "submission_questions": [
+                "What access does &T grant compared with &mut T?",
+                "Why is &[T] more informative than a C pointer?",
+                "Why does returning a reference to a local owned value fail?"
+              ],
+              "concept_ids": [
+                "borrowing",
+                "slices",
+                "string-str"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Selects owned versus borrowed parameters intentionally",
+            "Can diagnose an overlapping access error",
+            "Can describe the pointer-plus-metadata aspect and lifetime constraint of a slice"
+          ]
+        },
+        {
+          "id": "L06",
+          "title": "Collections and entry-oriented updates",
+          "duration": "90 minutes",
+          "prerequisites": [
+            "L05"
+          ],
+          "objectives": [
+            "Use String, Vec, and HashMap according to their ownership roles",
+            "Iterate by value, shared reference, or mutable reference",
+            "Recognize allocation and growth"
+          ],
+          "topics": [
+            "String",
+            "Vec<T>",
+            "HashMap<K, V>",
+            "capacity",
+            "entry API",
+            "iteration modes"
+          ],
+          "backend_connection": "Variable-length features, labels, headers, and metrics need owned collection types.",
+          "exercises": [
+            {
+              "id": "L06-E1",
+              "title": "Model-metrics accumulator",
+              "brief": "Aggregate request counts and latencies by model version.",
+              "requirements": [
+                "Store variable-length latency samples in a Vec.",
+                "Count model-version occurrences with a HashMap entry update.",
+                "Demonstrate and explain consuming versus borrowed iteration.",
+                "Write tests for empty and non-empty inputs."
+              ],
+              "checks": [
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test"
+              ],
+              "submission_questions": [
+                "Which loop consumes its collection and how can you tell?",
+                "What does capacity mean for a Vec?"
+              ],
+              "concept_ids": [
+                "owned-collections",
+                "iteration-ownership"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Can predict whether iteration moves or borrows elements",
+            "Chooses a collection from required semantics, not familiarity"
+          ]
+        },
+        {
+          "id": "L07",
+          "title": "Option, Result, and explicit failure",
+          "duration": "90–120 minutes",
+          "prerequisites": [
+            "L06"
+          ],
+          "objectives": [
+            "Represent absence with Option and failure with Result",
+            "Use pattern matching and the question-mark operator",
+            "Avoid panic for expected invalid input"
+          ],
+          "topics": [
+            "Option<T>",
+            "Result<T, E>",
+            "match",
+            "if let",
+            "? operator",
+            "panic boundaries"
+          ],
+          "backend_connection": "Invalid requests and unavailable models are expected outcomes that need typed handling.",
+          "exercises": [
+            {
+              "id": "L07-E1",
+              "title": "Feature parser and validator",
+              "brief": "Parse and validate a small textual feature format without panicking.",
+              "requirements": [
+                "Return Result from parsing and validation functions.",
+                "Use Option for one genuinely optional field.",
+                "Propagate errors with ? where it improves the flow.",
+                "Test valid, missing, malformed, and out-of-range cases."
+              ],
+              "checks": [
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test"
+              ],
+              "submission_questions": [
+                "Why is invalid input not a panic condition?",
+                "What conversion or early return does ? perform here?"
+              ],
+              "concept_ids": [
+                "option",
+                "result",
+                "error-propagation"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Distinguishes optional data from failed operations",
+            "Uses panic only for violated internal invariants at this level"
+          ]
+        },
+        {
+          "id": "L08",
+          "title": "Traits, generics, and useful lifetime relationships",
+          "duration": "120 minutes",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Express shared behavior with a trait",
+            "Read generic bounds",
+            "Understand what a lifetime annotation relates without treating it as runtime duration"
+          ],
+          "topics": [
+            "traits",
+            "impl",
+            "generic functions",
+            "trait bounds",
+            "lifetime elision",
+            "explicit lifetime relationships"
+          ],
+          "backend_connection": "The model adapter becomes a trait so fake and real inference implementations share a contract.",
+          "exercises": [
+            {
+              "id": "L08-E1",
+              "title": "Minimal model interface",
+              "brief": "Define a synchronous model trait and two small implementations.",
+              "requirements": [
+                "Define a Model trait with a prediction operation over a borrowed feature slice.",
+                "Implement it for two deterministic model structs.",
+                "Write a generic function bounded by Model.",
+                "Annotate one returned-reference function only after observing why elision cannot express the relationship."
+              ],
+              "checks": [
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test"
+              ],
+              "submission_questions": [
+                "What contract does the trait guarantee?",
+                "What relationship does the explicit lifetime state?"
+              ],
+              "concept_ids": [
+                "traits-generics",
+                "lifetime-relationships"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Can separate interface from implementation",
+            "Explains lifetimes as relationships checked at compile time"
+          ]
+        },
+        {
+          "id": "L09",
+          "title": "Iterators, closures, and the domain-library gate",
+          "duration": "2–3 sessions",
+          "prerequisites": [
+            "L08"
+          ],
+          "objectives": [
+            "Build lazy iterator pipelines and compare them with loops",
+            "Understand closure capture at an introductory level",
+            "Integrate Phase 1 concepts into the capstone domain crate"
+          ],
+          "topics": [
+            "Iterator",
+            "map",
+            "filter",
+            "collect",
+            "closures",
+            "capture",
+            "domain invariants"
+          ],
+          "backend_connection": "This gate creates subsystem S1: domain and validation.",
+          "exercises": [
+            {
+              "id": "L09-E1",
+              "title": "Iterator equivalence lab",
+              "brief": "Implement the same feature transformation using an explicit loop and an iterator pipeline, then compare clarity and ownership.",
+              "requirements": [
+                "Write both implementations with identical tests.",
+                "Identify when evaluation occurs.",
+                "Explain what the closure captures."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which implementation communicates this transformation better and why?"
+              ],
+              "concept_ids": [
+                "iterators",
+                "closures"
+              ]
+            },
+            {
+              "id": "L09-E2",
+              "title": "Phase gate: prediction domain library",
+              "brief": "Implement subsystem S1 as a tested library crate using the capstone contract.",
+              "requirements": [
+                "Define validated request, feature, output, and model-version types.",
+                "Make invalid feature dimensions and non-finite values unrepresentable after validation.",
+                "Expose structured validation errors.",
+                "Write boundary-focused unit and integration tests.",
+                "Document the public contract."
+              ],
+              "checks": [
+                "cargo fmt --check",
+                "cargo clippy -- -D warnings",
+                "cargo test",
+                "cargo doc --no-deps"
+              ],
+              "submission_questions": [
+                "Which invariants are enforced at construction?",
+                "Where do owned values cross into borrowed views?",
+                "What did you deliberately leave out of the domain crate?"
+              ],
+              "concept_ids": [
+                "ownership-moves",
+                "borrowing",
+                "owned-collections",
+                "result",
+                "traits-generics",
+                "iterators"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Subsystem S1 passes all checks",
+            "Public types protect useful invariants",
+            "Ownership and error choices are explained independently",
+            "Due P0 and P1 reviews demonstrate retention"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Robust synchronous Rust applications",
+      "outcome": "Design and test a multi-crate synchronous application with clear boundaries, errors, configuration, and observability.",
+      "gate": "Deliver subsystem S2: a JSON-lines batch inference CLI using a deterministic fake model.",
+      "lessons": [
+        {
+          "id": "L10",
+          "title": "Modules, visibility, crates, and API design",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L09"
+          ],
+          "objectives": [
+            "Organize code with modules and deliberate visibility",
+            "Separate library and binary responsibilities",
+            "Read and shape a small public API"
+          ],
+          "topics": [
+            "mod",
+            "use",
+            "pub",
+            "lib.rs",
+            "crate boundaries"
+          ],
+          "backend_connection": "The domain, inference, and adapters become separate dependency directions.",
+          "exercises": [
+            {
+              "id": "L10-E1",
+              "title": "Refactor S1 into a public library",
+              "brief": "Create a minimal public surface and test it from outside the defining module.",
+              "requirements": [
+                "Make internal helpers private by default.",
+                "Add integration tests that use only the public API.",
+                "Draw the module dependency direction."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo doc --no-deps"
+              ],
+              "submission_questions": [
+                "What does a consumer need to know, and what remains an implementation detail?"
+              ],
+              "concept_ids": [
+                "modules-visibility",
+                "api-design"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Public surface is smaller than the implementation",
+            "Dependency direction is acyclic and justified"
+          ]
+        },
+        {
+          "id": "L11",
+          "title": "Testing strategy and documentation",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L10"
+          ],
+          "objectives": [
+            "Distinguish unit, integration, and documentation tests",
+            "Test behavior and boundaries rather than implementation accidents",
+            "Use fixtures and table-driven cases"
+          ],
+          "topics": [
+            "#[test]",
+            "test modules",
+            "tests directory",
+            "doc tests",
+            "fixtures",
+            "property-style cases"
+          ],
+          "backend_connection": "Request validation and model adapters need fast contract tests before network tests.",
+          "exercises": [
+            {
+              "id": "L11-E1",
+              "title": "Boundary-test expansion",
+              "brief": "Turn the S1 examples into a layered test suite.",
+              "requirements": [
+                "Add unit, integration, and doc-test examples.",
+                "Create a compact table of validation boundary cases.",
+                "Identify one test that was coupled to implementation and rewrite it."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo test --doc"
+              ],
+              "submission_questions": [
+                "Which failure would each test layer localize?"
+              ],
+              "concept_ids": [
+                "testing-strategy",
+                "documentation-tests"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Tests cover behavior at useful boundaries",
+            "Test failures communicate the broken contract"
+          ]
+        },
+        {
+          "id": "L12",
+          "title": "Error taxonomy and application context",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L11"
+          ],
+          "objectives": [
+            "Design typed library errors",
+            "Add context at application boundaries",
+            "Preserve error sources without exposing internals"
+          ],
+          "topics": [
+            "Error trait",
+            "thiserror",
+            "anyhow",
+            "source chains",
+            "error boundaries"
+          ],
+          "backend_connection": "Domain, inference, transport, and operational failures need different handling.",
+          "exercises": [
+            {
+              "id": "L12-E1",
+              "title": "Layered inference errors",
+              "brief": "Design separate domain and application error roles and test source preservation.",
+              "requirements": [
+                "Use a typed error in the reusable library.",
+                "Add contextual reporting in a binary boundary.",
+                "Classify errors that may later map to HTTP responses."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Why should a reusable library avoid an opaque catch-all error?"
+              ],
+              "concept_ids": [
+                "error-design",
+                "application-context"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Error types encode actionable categories",
+            "Sources and context remain inspectable"
+          ]
+        },
+        {
+          "id": "L13",
+          "title": "File I/O and serialization boundaries",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L12"
+          ],
+          "objectives": [
+            "Read streams incrementally",
+            "Serialize external DTOs without polluting domain types",
+            "Handle malformed records predictably"
+          ],
+          "topics": [
+            "Read and BufRead",
+            "Write",
+            "serde",
+            "JSON lines",
+            "DTO conversion"
+          ],
+          "backend_connection": "The first inference adapter consumes JSON lines before HTTP enters the picture.",
+          "exercises": [
+            {
+              "id": "L13-E1",
+              "title": "Streaming request reader",
+              "brief": "Read JSON-line request DTOs and convert them to validated domain requests.",
+              "requirements": [
+                "Avoid loading the whole input file.",
+                "Report the line number for malformed records.",
+                "Separate deserialization from domain validation."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Why are the wire DTO and validated domain type separate?"
+              ],
+              "concept_ids": [
+                "io-streaming",
+                "serialization-boundary"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Malformed external data cannot bypass validation",
+            "I/O errors retain useful location context"
+          ]
+        },
+        {
+          "id": "L14",
+          "title": "Configuration, logging, and process behavior",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L13"
+          ],
+          "objectives": [
+            "Validate configuration at startup",
+            "Emit structured operational events",
+            "Choose exit behavior deliberately"
+          ],
+          "topics": [
+            "environment variables",
+            "configuration structs",
+            "tracing",
+            "exit codes",
+            "redaction"
+          ],
+          "backend_connection": "The service will later reuse the same validated configuration and event vocabulary.",
+          "exercises": [
+            {
+              "id": "L14-E1",
+              "title": "Observable batch runner shell",
+              "brief": "Wrap the batch pipeline in validated startup configuration and structured events.",
+              "requirements": [
+                "Parse and validate configuration before processing input.",
+                "Log record counts and failures without logging sensitive payloads.",
+                "Return meaningful process exit codes."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which configuration failures should prevent startup?"
+              ],
+              "concept_ids": [
+                "configuration",
+                "structured-logging"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Invalid configuration fails early and specifically",
+            "Logs carry fields useful for later metrics and tracing"
+          ]
+        },
+        {
+          "id": "L15",
+          "title": "Workspace integration and batch-inference gate",
+          "duration": "3–4 sessions",
+          "prerequisites": [
+            "L14"
+          ],
+          "objectives": [
+            "Manage a small Cargo workspace",
+            "Integrate the domain crate, model trait, fake model, and CLI",
+            "Test the application across crate boundaries"
+          ],
+          "topics": [
+            "workspaces",
+            "dependency direction",
+            "binary adapters",
+            "integration fixtures"
+          ],
+          "backend_connection": "This gate delivers subsystem S2 and becomes the service's reusable core.",
+          "exercises": [
+            {
+              "id": "L15-E1",
+              "title": "Phase gate: JSON-lines batch inference",
+              "brief": "Deliver S2 using the deterministic fake model and the stable domain contract.",
+              "requirements": [
+                "Create a workspace with domain, inference, and CLI responsibilities separated.",
+                "Process valid records and report invalid records according to a documented policy.",
+                "Emit structured output and model metadata.",
+                "Test happy path, malformed input, validation failure, model failure, and empty input."
+              ],
+              "checks": [
+                "cargo fmt --all --check",
+                "cargo clippy --workspace --all-targets -- -D warnings",
+                "cargo test --workspace",
+                "cargo doc --workspace --no-deps"
+              ],
+              "submission_questions": [
+                "Draw the dependency graph and explain each arrow.",
+                "Which code can the future HTTP adapter reuse unchanged?"
+              ],
+              "concept_ids": [
+                "workspace-design",
+                "sync-application-integration"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Subsystem S2 passes all workspace checks",
+            "The fake model is deterministic and contract-compatible",
+            "External formats do not leak into the domain core"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Numerical data and the inference boundary",
+      "outcome": "Load, preprocess, execute, version, and benchmark a real model behind the existing synchronous contract.",
+      "gate": "Deliver subsystem S3 with a fixture model and measured resource behavior.",
+      "lessons": [
+        {
+          "id": "L16",
+          "title": "Numerical layouts, buffers, and conversion costs",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L15"
+          ],
+          "objectives": [
+            "Reason about contiguous numerical storage",
+            "Make shape and conversion checks explicit",
+            "Identify avoidable allocations and copies"
+          ],
+          "topics": [
+            "f32",
+            "slices",
+            "shapes",
+            "layout",
+            "allocation",
+            "conversion"
+          ],
+          "backend_connection": "Model tensors ultimately consume buffers with precise layout and shape requirements.",
+          "exercises": [
+            {
+              "id": "L16-E1",
+              "title": "Shape-checked feature batch",
+              "brief": "Build a small checked batch representation and benchmark its conversion path.",
+              "requirements": [
+                "Validate rows, columns, and total length.",
+                "Expose borrowed row views.",
+                "Measure a copying and non-copying path."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo bench"
+              ],
+              "submission_questions": [
+                "Where does allocation occur and why?"
+              ],
+              "concept_ids": [
+                "numerical-layout",
+                "allocation-awareness"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Shape errors are detected before runtime calls",
+            "Performance claims cite measurements"
+          ]
+        },
+        {
+          "id": "L17",
+          "title": "Model-adapter contract and thread-safety requirements",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L16"
+          ],
+          "objectives": [
+            "Refine the model trait from measured runtime needs",
+            "Reason about Send and Sync synchronously before async",
+            "Test adapter conformance"
+          ],
+          "topics": [
+            "adapter pattern",
+            "Send",
+            "Sync",
+            "interior mutability",
+            "contract tests"
+          ],
+          "backend_connection": "The chosen runtime must satisfy an interface the service can safely share.",
+          "exercises": [
+            {
+              "id": "L17-E1",
+              "title": "Adapter conformance suite",
+              "brief": "Make fake and runtime candidates pass the same observable model contract.",
+              "requirements": [
+                "Write reusable conformance tests.",
+                "Document thread-safety and mutation assumptions.",
+                "Keep runtime-specific types out of callers."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "What would make a model value unsafe or inefficient to share?"
+              ],
+              "concept_ids": [
+                "adapter-contract",
+                "send-sync"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Thread-safety assumptions are explicit",
+            "All adapters pass one behavioral contract"
+          ]
+        },
+        {
+          "id": "L18",
+          "title": "Preprocessing as a tested pipeline",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L17"
+          ],
+          "objectives": [
+            "Make preprocessing deterministic and versioned",
+            "Separate validation, transformation, and tensor conversion",
+            "Test numerical tolerances"
+          ],
+          "topics": [
+            "pure transformations",
+            "floating-point comparison",
+            "pipeline stages",
+            "versioning"
+          ],
+          "backend_connection": "Training-serving consistency depends on preprocessing being explicit and testable.",
+          "exercises": [
+            {
+              "id": "L18-E1",
+              "title": "Versioned preprocessing fixture",
+              "brief": "Implement preprocessing against golden input/output fixtures.",
+              "requirements": [
+                "Represent preprocessing configuration explicitly.",
+                "Test with tolerances and boundary values.",
+                "Attach preprocessing version to model metadata."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which mismatches could silently corrupt predictions?"
+              ],
+              "concept_ids": [
+                "preprocessing-pipeline",
+                "floating-point-tests"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Preprocessing has deterministic fixtures",
+            "Model and preprocessing versions cannot drift silently"
+          ]
+        },
+        {
+          "id": "L19",
+          "title": "Real runtime integration",
+          "duration": "3–5 sessions",
+          "prerequisites": [
+            "L18"
+          ],
+          "objectives": [
+            "Select an ML runtime using actual deployment constraints",
+            "Load and warm a fixture model",
+            "Map runtime failures into stable application errors"
+          ],
+          "topics": [
+            "FFI or runtime crate",
+            "model loading",
+            "warm-up",
+            "resource ownership",
+            "error mapping"
+          ],
+          "backend_connection": "This is the first real inference implementation behind S2's stable trait.",
+          "exercises": [
+            {
+              "id": "L19-E1",
+              "title": "Runtime decision and adapter",
+              "brief": "Write a short decision record, integrate a fixture model, and preserve the model contract.",
+              "requirements": [
+                "Compare runtimes against model format, hardware, operator support, portability, and maintenance.",
+                "Load once and run repeated inference.",
+                "Verify outputs against an independent fixture.",
+                "Keep the fake adapter available."
+              ],
+              "checks": [
+                "cargo test --workspace",
+                "cargo clippy --workspace --all-targets -- -D warnings"
+              ],
+              "submission_questions": [
+                "What constraint determined the runtime choice?",
+                "Which resources are owned for the model's lifetime?"
+              ],
+              "concept_ids": [
+                "runtime-integration",
+                "model-lifecycle"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Runtime choice is evidence-based",
+            "Adapter output matches an independent fixture"
+          ]
+        },
+        {
+          "id": "L20",
+          "title": "Benchmarking, limits, and inference gate",
+          "duration": "3 sessions",
+          "prerequisites": [
+            "L19"
+          ],
+          "objectives": [
+            "Measure warm and cold behavior",
+            "Define input and resource limits",
+            "Deliver versioned subsystem S3"
+          ],
+          "topics": [
+            "benchmarks",
+            "latency distributions",
+            "memory",
+            "warm-up",
+            "limits"
+          ],
+          "backend_connection": "Async concurrency limits later depend on these synchronous measurements.",
+          "exercises": [
+            {
+              "id": "L20-E1",
+              "title": "Phase gate: measured inference library",
+              "brief": "Deliver S3 with a benchmark report and explicit operating envelope.",
+              "requirements": [
+                "Report cold start, warm latency, throughput, and approximate memory behavior.",
+                "Reject oversized batches and invalid shapes.",
+                "Expose model and preprocessing metadata.",
+                "Document measurement conditions."
+              ],
+              "checks": [
+                "cargo test --workspace",
+                "cargo bench",
+                "cargo clippy --workspace --all-targets -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which limit should constrain future request concurrency and why?"
+              ],
+              "concept_ids": [
+                "benchmarking",
+                "resource-limits"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Subsystem S3 is measured and versioned",
+            "Resource limits are connected to evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "HTTP and service design before async",
+      "outcome": "Understand HTTP and design a protocol-independent service boundary before introducing an async runtime or framework.",
+      "gate": "Deliver subsystem S4 with transport-shaped contract tests but no live async server.",
+      "lessons": [
+        {
+          "id": "L21",
+          "title": "HTTP as bytes, messages, and contracts",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L20"
+          ],
+          "objectives": [
+            "Explain request and response structure",
+            "Choose methods and status codes semantically",
+            "Distinguish protocol, transport, and application logic"
+          ],
+          "topics": [
+            "HTTP messages",
+            "methods",
+            "status codes",
+            "headers",
+            "JSON",
+            "idempotence"
+          ],
+          "backend_connection": "The capstone API contract becomes precise before framework types appear.",
+          "exercises": [
+            {
+              "id": "L21-E1",
+              "title": "Prediction API decision table",
+              "brief": "Map valid and invalid prediction scenarios to exact HTTP behavior.",
+              "requirements": [
+                "Write raw example messages.",
+                "Justify each method and status.",
+                "Distinguish client errors, readiness, capacity, deadline, and internal failures."
+              ],
+              "checks": [
+                "Trainer contract review"
+              ],
+              "submission_questions": [
+                "Which failures are safe for a client to retry?"
+              ],
+              "concept_ids": [
+                "http-semantics"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "HTTP choices follow semantics rather than framework defaults"
+          ]
+        },
+        {
+          "id": "L22",
+          "title": "Wire DTOs and error-to-response mapping",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L21"
+          ],
+          "objectives": [
+            "Define stable request and response DTOs",
+            "Convert DTOs to validated domain values",
+            "Map error categories without leaking internals"
+          ],
+          "topics": [
+            "DTOs",
+            "conversion traits",
+            "error envelopes",
+            "API versioning"
+          ],
+          "backend_connection": "HTTP shapes stay at the edge while the domain and model remain reusable.",
+          "exercises": [
+            {
+              "id": "L22-E1",
+              "title": "Typed transport adapter",
+              "brief": "Implement pure conversion and response-mapping functions.",
+              "requirements": [
+                "Keep transport types outside S1 and S3.",
+                "Test all error-family mappings.",
+                "Do not expose internal error strings."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "What information is useful to clients versus operators?"
+              ],
+              "concept_ids": [
+                "transport-domain-boundary",
+                "http-error-mapping"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Protocol types cannot bypass domain validation",
+            "Internal causes remain available to logs but not clients"
+          ]
+        },
+        {
+          "id": "L23",
+          "title": "Service layer and dependency injection",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L22"
+          ],
+          "objectives": [
+            "Express the prediction use case independently of HTTP",
+            "Inject a model dependency through a trait",
+            "Test behavior using fakes"
+          ],
+          "topics": [
+            "service layer",
+            "dependency injection",
+            "trait objects versus generics",
+            "fakes"
+          ],
+          "backend_connection": "This becomes the application core used by the live server.",
+          "exercises": [
+            {
+              "id": "L23-E1",
+              "title": "Prediction use case",
+              "brief": "Compose validation, preprocessing, model inference, and metadata without framework types.",
+              "requirements": [
+                "Test success and each failure family with deterministic fakes.",
+                "Compare a generic and trait-object boundary.",
+                "Keep timing injectable or separately measured."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Why can this service be tested without a socket?"
+              ],
+              "concept_ids": [
+                "service-layer",
+                "dependency-injection"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Use-case tests require no HTTP runtime",
+            "Dependency choice is justified"
+          ]
+        },
+        {
+          "id": "L24",
+          "title": "Contract-test gate",
+          "duration": "2–3 sessions",
+          "prerequisites": [
+            "L23"
+          ],
+          "objectives": [
+            "Integrate the protocol boundary and service core",
+            "Freeze the first API contract with tests",
+            "Identify operations that will become asynchronous"
+          ],
+          "topics": [
+            "contract tests",
+            "ports and adapters",
+            "latency budget",
+            "blocking work inventory"
+          ],
+          "backend_connection": "This gate delivers S4 and creates an informed async migration plan.",
+          "exercises": [
+            {
+              "id": "L24-E1",
+              "title": "Phase gate: protocol-independent prediction service",
+              "brief": "Deliver S4 and a table of future blocking and async operations.",
+              "requirements": [
+                "Exercise every published response shape through pure adapters.",
+                "Document the latency budget and failure mapping.",
+                "Classify future operations as CPU-bound, blocking I/O, or async I/O."
+              ],
+              "checks": [
+                "cargo test --workspace",
+                "cargo clippy --workspace --all-targets -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which operations must not run on an async executor worker thread?"
+              ],
+              "concept_ids": [
+                "contract-testing",
+                "blocking-work-classification"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Subsystem S4 passes contract tests",
+            "Async needs are identified from actual operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "Async Rust and reliable HTTP serving",
+      "outcome": "Reason about futures, tasks, cancellation, sharing, and bounded concurrency while delivering a reliable Axum adapter.",
+      "gate": "Deliver subsystem S5 with load-tested limits, timeouts, observability, and graceful shutdown.",
+      "lessons": [
+        {
+          "id": "L25",
+          "title": "Futures and cooperative progress",
+          "duration": "2–3 sessions",
+          "prerequisites": [
+            "L24"
+          ],
+          "objectives": [
+            "Explain a future as deferred work polled toward readiness",
+            "Understand cooperative scheduling and why blocking is harmful",
+            "Trace async function state across await points"
+          ],
+          "topics": [
+            "Future",
+            "Poll",
+            "Waker",
+            "async fn",
+            "await",
+            "cooperative scheduling"
+          ],
+          "backend_connection": "The server must multiplex I/O while isolating CPU-heavy inference.",
+          "exercises": [
+            {
+              "id": "L25-E1",
+              "title": "Future state-machine traces",
+              "brief": "Predict progress, suspension, borrowing, and output for small futures before using Tokio broadly.",
+              "requirements": [
+                "Trace three futures across await points.",
+                "Identify a blocking operation and explain executor impact.",
+                "Compare sequential await with concurrent composition."
+              ],
+              "checks": [
+                "cargo test"
+              ],
+              "submission_questions": [
+                "What causes a suspended future to be polled again?"
+              ],
+              "concept_ids": [
+                "future-model",
+                "cooperative-scheduling"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Explains await as suspension rather than thread blocking",
+            "Can identify executor-blocking code"
+          ]
+        },
+        {
+          "id": "L26",
+          "title": "Tokio tasks, structured concurrency, and cancellation",
+          "duration": "3 sessions",
+          "prerequisites": [
+            "L25"
+          ],
+          "objectives": [
+            "Spawn and join tasks deliberately",
+            "Reason about cancellation and dropped futures",
+            "Keep task ownership structured"
+          ],
+          "topics": [
+            "Tokio runtime",
+            "spawn",
+            "JoinHandle",
+            "select!",
+            "cancellation safety"
+          ],
+          "backend_connection": "Requests and shutdown signals create concurrent work with lifetimes that need ownership.",
+          "exercises": [
+            {
+              "id": "L26-E1",
+              "title": "Cancellable worker simulation",
+              "brief": "Coordinate bounded simulated requests and a shutdown signal.",
+              "requirements": [
+                "Retain or await every task handle.",
+                "Demonstrate cancellation at an await point.",
+                "Explain what work or data could be lost."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which scopes own the spawned tasks?"
+              ],
+              "concept_ids": [
+                "tokio-tasks",
+                "cancellation"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "No detached work without an explicit reason",
+            "Cancellation effects are identified"
+          ]
+        },
+        {
+          "id": "L27",
+          "title": "Shared state, Send, Sync, Arc, and lock choice",
+          "duration": "3 sessions",
+          "prerequisites": [
+            "L26"
+          ],
+          "objectives": [
+            "Read Send and Sync requirements in async errors",
+            "Share immutable state with Arc",
+            "Choose mutex types based on whether guards cross await points"
+          ],
+          "topics": [
+            "Arc",
+            "Mutex",
+            "RwLock",
+            "Send",
+            "Sync",
+            "guard lifetime"
+          ],
+          "backend_connection": "Model state and capacity counters must be shared safely without serializing unrelated requests.",
+          "exercises": [
+            {
+              "id": "L27-E1",
+              "title": "Shared model-state lab",
+              "brief": "Share read-mostly model metadata and update a small state value across tasks.",
+              "requirements": [
+                "Use Arc where shared ownership is actually required.",
+                "Avoid holding a synchronous lock guard across await.",
+                "Explain every Send and Sync bound encountered."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Why does Arc solve ownership but not interior mutation by itself?"
+              ],
+              "concept_ids": [
+                "shared-ownership",
+                "async-locking"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Lock scope is minimized and justified",
+            "Send and Sync are explained as type properties"
+          ]
+        },
+        {
+          "id": "L28",
+          "title": "Channels, semaphores, and backpressure",
+          "duration": "3 sessions",
+          "prerequisites": [
+            "L27"
+          ],
+          "objectives": [
+            "Bound in-flight work",
+            "Choose channels versus shared state",
+            "Define overload behavior"
+          ],
+          "topics": [
+            "mpsc",
+            "oneshot",
+            "Semaphore",
+            "bounded queues",
+            "backpressure",
+            "overload"
+          ],
+          "backend_connection": "Inference capacity must be bounded from the synchronous measurements made in P3.",
+          "exercises": [
+            {
+              "id": "L28-E1",
+              "title": "Bounded inference dispatcher",
+              "brief": "Simulate inference work with bounded admission and explicit overload behavior.",
+              "requirements": [
+                "Set capacity from a documented assumption.",
+                "Make queue-full behavior observable.",
+                "Test completion, overload, and worker shutdown."
+              ],
+              "checks": [
+                "cargo test",
+                "cargo clippy -- -D warnings"
+              ],
+              "submission_questions": [
+                "Where does backpressure propagate?"
+              ],
+              "concept_ids": [
+                "channels",
+                "backpressure"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Work and queues are bounded",
+            "Overload is explicit rather than hidden latency"
+          ]
+        },
+        {
+          "id": "L29",
+          "title": "Axum routes, extraction, and application state",
+          "duration": "3 sessions",
+          "prerequisites": [
+            "L28"
+          ],
+          "objectives": [
+            "Implement thin HTTP handlers",
+            "Use extractors and response conversion",
+            "Inject the established service layer into application state"
+          ],
+          "topics": [
+            "Axum Router",
+            "extractors",
+            "State",
+            "IntoResponse",
+            "tower Service"
+          ],
+          "backend_connection": "S4 gains its first live HTTP adapter without moving business logic into handlers.",
+          "exercises": [
+            {
+              "id": "L29-E1",
+              "title": "Live prediction adapter",
+              "brief": "Implement the capstone routes against the fake model first.",
+              "requirements": [
+                "Implement prediction, liveness, readiness, and model metadata routes.",
+                "Keep handlers thin and use the existing mapping contract.",
+                "Test the Router in-process before binding a port."
+              ],
+              "checks": [
+                "cargo test --workspace",
+                "cargo clippy --workspace --all-targets -- -D warnings"
+              ],
+              "submission_questions": [
+                "Which responsibilities belong to an extractor, handler, and service?"
+              ],
+              "concept_ids": [
+                "axum-adapter",
+                "application-state"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Router tests cover the published contract",
+            "HTTP framework types remain at the edge"
+          ]
+        },
+        {
+          "id": "L30",
+          "title": "Blocking inference, deadlines, and cancellation boundaries",
+          "duration": "3 sessions",
+          "prerequisites": [
+            "L29"
+          ],
+          "objectives": [
+            "Isolate CPU-bound or blocking inference",
+            "Apply end-to-end deadlines",
+            "Understand that timing out a future may not stop underlying blocking work"
+          ],
+          "topics": [
+            "spawn_blocking",
+            "dedicated workers",
+            "timeouts",
+            "deadlines",
+            "cancellation boundaries"
+          ],
+          "backend_connection": "This lesson addresses the central hazard of ML inference inside an async service.",
+          "exercises": [
+            {
+              "id": "L30-E1",
+              "title": "Deadline-aware inference path",
+              "brief": "Integrate the real adapter without blocking async worker threads or admitting unbounded abandoned work.",
+              "requirements": [
+                "Choose and justify spawn_blocking or dedicated workers.",
+                "Apply admission control before expensive work.",
+                "Test deadline and capacity error mapping.",
+                "Document what happens to work after the requester times out."
+              ],
+              "checks": [
+                "cargo test --workspace",
+                "cargo clippy --workspace --all-targets -- -D warnings"
+              ],
+              "submission_questions": [
+                "Does dropping the timeout future stop native inference?"
+              ],
+              "concept_ids": [
+                "blocking-isolation",
+                "deadline-semantics"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Async executor workers do not run heavy inference directly",
+            "Timeout semantics are documented accurately"
+          ]
+        },
+        {
+          "id": "L31",
+          "title": "Observability, shutdown, and concurrent-service gate",
+          "duration": "3–4 sessions",
+          "prerequisites": [
+            "L30"
+          ],
+          "objectives": [
+            "Trace requests across async and blocking boundaries",
+            "Expose useful metrics",
+            "Drain or terminate work deliberately during shutdown"
+          ],
+          "topics": [
+            "tracing spans",
+            "metrics",
+            "request IDs",
+            "graceful shutdown",
+            "load tests"
+          ],
+          "backend_connection": "This gate delivers subsystem S5.",
+          "exercises": [
+            {
+              "id": "L31-E1",
+              "title": "Phase gate: reliable concurrent prediction server",
+              "brief": "Deliver S5 under representative success, failure, overload, timeout, and shutdown scenarios.",
+              "requirements": [
+                "Add correlated structured traces without sensitive feature data.",
+                "Record request, error-family, latency, queue, and in-flight metrics.",
+                "Implement graceful shutdown with a documented deadline.",
+                "Run a reproducible load test and verify bounded resource behavior."
+              ],
+              "checks": [
+                "cargo fmt --all --check",
+                "cargo clippy --workspace --all-targets -- -D warnings",
+                "cargo test --workspace",
+                "Load-test acceptance criteria"
+              ],
+              "submission_questions": [
+                "Which signal distinguishes slow inference from queue delay?",
+                "What happens to an admitted request during shutdown?"
+              ],
+              "concept_ids": [
+                "observability",
+                "graceful-shutdown",
+                "load-behavior"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Subsystem S5 meets contract and load criteria",
+            "Every important failure is observable",
+            "Resources remain bounded under overload"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "title": "Capstone hardening and deployment",
+      "outcome": "Operate a deployable service whose security, performance, configuration, and failure behavior are documented and tested.",
+      "gate": "Deliver subsystem S6 and defend the complete architecture with evidence.",
+      "lessons": [
+        {
+          "id": "L32",
+          "title": "Configuration, secrets, and deployment boundaries",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L31"
+          ],
+          "objectives": [
+            "Separate build-time and runtime configuration",
+            "Keep secrets out of artifacts and logs",
+            "Make startup and readiness behavior explicit"
+          ],
+          "topics": [
+            "twelve-factor configuration",
+            "secrets",
+            "startup validation",
+            "readiness"
+          ],
+          "backend_connection": "The service becomes environment-independent and safely configurable.",
+          "exercises": [
+            {
+              "id": "L32-E1",
+              "title": "Deployment configuration contract",
+              "brief": "Define, validate, document, and test all runtime configuration.",
+              "requirements": [
+                "Document defaults and required settings.",
+                "Redact secrets from diagnostics.",
+                "Test startup failure and readiness transitions."
+              ],
+              "checks": [
+                "cargo test --workspace"
+              ],
+              "submission_questions": [
+                "Which failures make the process live but not ready?"
+              ],
+              "concept_ids": [
+                "deployment-configuration",
+                "secret-handling"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Configuration contract is tested and non-secret diagnostics are useful"
+          ]
+        },
+        {
+          "id": "L33",
+          "title": "Container, CI, and reproducible builds",
+          "duration": "2–3 sessions",
+          "prerequisites": [
+            "L32"
+          ],
+          "objectives": [
+            "Build a minimal runtime image",
+            "Run consistent quality gates in CI",
+            "Treat model artifacts and native runtime libraries deliberately"
+          ],
+          "topics": [
+            "multi-stage builds",
+            "Cargo.lock",
+            "CI",
+            "artifact provenance",
+            "non-root runtime"
+          ],
+          "backend_connection": "Code and model artifacts become one reproducible deployable unit.",
+          "exercises": [
+            {
+              "id": "L33-E1",
+              "title": "Reproducible service artifact",
+              "brief": "Containerize the service and enforce repository checks in CI.",
+              "requirements": [
+                "Run as a non-root user.",
+                "Include only required runtime artifacts.",
+                "Pin and verify model identity.",
+                "Run formatting, lint, tests, and an image smoke test in CI."
+              ],
+              "checks": [
+                "Container smoke test",
+                "CI workflow validation"
+              ],
+              "submission_questions": [
+                "How can you prove which model and binary are deployed together?"
+              ],
+              "concept_ids": [
+                "reproducible-builds",
+                "container-boundary"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Deployment artifact is reproducible and least-privileged"
+          ]
+        },
+        {
+          "id": "L34",
+          "title": "Security and failure-mode review",
+          "duration": "2 sessions",
+          "prerequisites": [
+            "L33"
+          ],
+          "objectives": [
+            "Threat-model the public API and model artifacts",
+            "Test malformed and abusive inputs",
+            "Document recovery behavior"
+          ],
+          "topics": [
+            "threat modeling",
+            "input limits",
+            "dependency audit",
+            "artifact trust",
+            "failure injection"
+          ],
+          "backend_connection": "The service is evaluated as an exposed system, not only a correct program.",
+          "exercises": [
+            {
+              "id": "L34-E1",
+              "title": "Threat and failure exercise",
+              "brief": "Create and execute a focused security and failure test plan.",
+              "requirements": [
+                "Cover oversized, malformed, slow, and concurrent requests.",
+                "Review dependency and model-artifact trust.",
+                "Inject model-load and inference failures.",
+                "Verify logs do not disclose request features or secrets."
+              ],
+              "checks": [
+                "Security acceptance checklist",
+                "Failure-injection tests"
+              ],
+              "submission_questions": [
+                "What is the highest-risk trust boundary?"
+              ],
+              "concept_ids": [
+                "threat-modeling",
+                "failure-injection"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Major trust boundaries and failure modes have tested mitigations"
+          ]
+        },
+        {
+          "id": "L35",
+          "title": "Capstone evidence and architecture defense",
+          "duration": "3–5 sessions",
+          "prerequisites": [
+            "L34"
+          ],
+          "objectives": [
+            "Integrate every subsystem",
+            "Demonstrate behavior against explicit acceptance criteria",
+            "Defend architecture using measurements and failure evidence"
+          ],
+          "topics": [
+            "end-to-end tests",
+            "operational runbook",
+            "architecture decision records",
+            "performance report",
+            "retrospective"
+          ],
+          "backend_connection": "This is subsystem S6 and the complete target backend.",
+          "exercises": [
+            {
+              "id": "L35-E1",
+              "title": "Final capstone",
+              "brief": "Deliver and defend the complete ML-backed Rust service.",
+              "requirements": [
+                "Pass functional, contract, failure, security, and load acceptance suites.",
+                "Provide an operational runbook and architecture map.",
+                "Show model and preprocessing provenance.",
+                "Explain three tradeoffs and one design you would change with different requirements.",
+                "Complete a cumulative Rust mastery review."
+              ],
+              "checks": [
+                "cargo fmt --all --check",
+                "cargo clippy --workspace --all-targets -- -D warnings",
+                "cargo test --workspace",
+                "End-to-end acceptance suite",
+                "Load and failure acceptance suite"
+              ],
+              "submission_questions": [
+                "Which Rust language properties materially improved the service design?",
+                "Where are the remaining operational risks?"
+              ],
+              "concept_ids": [
+                "capstone-integration",
+                "architecture-reasoning",
+                "operational-readiness"
+              ]
+            }
+          ],
+          "mastery_gate": [
+            "Subsystem S6 and all capstone criteria pass",
+            "Architecture decisions are supported by tests or measurements",
+            "Cumulative reviews demonstrate retained Rust foundations"
+          ]
+        }
+      ]
+    }
+  ]
+}

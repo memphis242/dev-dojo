@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "practice_id_version": 1,
+  "teaching_protocol": [
+    {
+      "title": "Staged dependency lesson",
+      "body": "This lesson is delivered in four gates: vocabulary and API tour, a guided compiling example, supplied failure fixtures, and only then the independent integration lab. The trainer must explain every dependency-specific construct before requiring it and must split the lab across sessions when the evidence is not yet secure."
+    },
+    {
+      "title": "Version-current diagnostic fixtures",
+      "body": "Dependency APIs and diagnostics evolve. Before this lesson is assigned, the trainer replaces generic floor prompts with concrete, version-current code that compiles incorrectly, builds incorrectly, or fails the named static tool. Keep the stable question IDs and store the exact prompt meaning before crediting evidence. At least four fixtures per category are required, or ten for high-intensity lessons."
+    }
+  ],
+  "selection_policy": "Crate versions are selected when the lesson begins. Evaluate current maintenance, compatibility, feature cost, native requirements, security posture, and licensing; commit Cargo.lock and record the decision.",
+  "insertions": [
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "L10",
+      "lesson": {
+        "id": "D01",
+        "title": "Cargo dependencies, features, and crate evaluation",
+        "duration": "2 sessions",
+        "prerequisites": ["L10"],
+        "objectives": ["Add direct, development, build, and optional dependencies deliberately", "Inspect feature unification and transitive dependency paths", "Evaluate a crate from documentation, source, maintenance, portability, and license evidence"],
+        "topics": ["Cargo.toml", "Cargo.lock", "Semantic Versioning", "feature flags", "cargo tree", "cargo metadata", "MSRV", "native dependencies"],
+        "backend_connection": "Every later adapter depends on making narrow, reproducible dependency choices instead of accepting a framework's default graph blindly.",
+        "teaching": [
+          {"title": "A crate is an engineering decision", "body": "Learn dependency kinds, version requirements, lockfiles, feature unification, default-features, workspace inheritance, and minimum supported Rust versions. Application crates normally commit Cargo.lock. Library and application constraints differ."},
+          {"title": "Read the graph", "body": "Use cargo add, remove, update, tree, metadata, and documentation or source inspection. Trace why a transitive crate and feature exist before changing them. Exact candidate versions are chosen when this lesson starts."}
+        ],
+        "exercises": [{"id": "D01-E1", "title": "Dependency decision lab", "brief": "Evaluate two candidate crates and integrate one with the smallest justified feature surface.", "requirements": ["Record maintenance, MSRV, license, native-code, and portability evidence for two candidates.", "Add one candidate with only required features and explain the Cargo.lock change.", "Use cargo tree -e features and an inverse tree to trace one transitive dependency.", "Diagnose duplicate versions and one unwanted default feature without cargo-editing the lockfile."], "checks": ["cargo check --locked", "cargo tree -e features", "cargo metadata --no-deps", "cargo clippy --all-targets -- -D warnings"], "submission_questions": ["Why is the selected crate preferable for this boundary?", "Which features and transitive costs did you accept or reject?", "What would cause you to revisit the decision?"], "concept_ids": ["dependency-selection", "cargo-features"]}],
+        "mastery_gate": ["Explains the manifest and lockfile as different contracts", "Can trace feature and dependency provenance", "Chooses a minimal dependency surface from evidence"]
+      }
+    },
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "L11",
+      "lesson": {
+        "id": "D02",
+        "title": "Development and testing dependencies",
+        "duration": "2 sessions",
+        "prerequisites": ["L11"],
+        "objectives": ["Choose test dependencies by failure mode", "Test process, filesystem, property, and compile-fail boundaries", "Keep test tooling useful without rigidifying exploratory code"],
+        "topics": ["tempfile", "assert_cmd", "predicates", "proptest", "trybuild", "criterion", "cargo-nextest"],
+        "backend_connection": "The batch CLI, protocol adapters, and model boundary need realistic tests across process and file boundaries.",
+        "teaching": [{"title": "Tools answer different questions", "body": "Temporary files isolate filesystem tests, process assertions cover a CLI boundary, property tests explore invariants, trybuild protects diagnostic contracts, and Criterion measures distributions. Learn when each is useful instead of installing every tool everywhere."}],
+        "exercises": [{"id": "D02-E1", "title": "Test-tool portfolio", "brief": "Test a small batch CLI through several realistic boundaries.", "requirements": ["Use temporary files and a subprocess assertion for success and failure paths.", "Generate boundary inputs for one stable invariant.", "Add one focused compile-fail contract and explain why a runtime test cannot replace it.", "Measure one uncertain cost only if a benchmark question is stated first."], "checks": ["cargo test --all-targets", "cargo test --doc", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["Which failure class does each dependency expose?", "Which tests would become brittle if over-specified?"], "concept_ids": ["test-dependencies", "boundary-testing"]}],
+        "mastery_gate": ["Selects tools based on behavior under test", "Keeps fixtures deterministic and local", "Distinguishes compile-fail, process, property, and benchmark evidence"]
+      }
+    },
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "L12",
+      "lesson": {
+        "id": "D03",
+        "title": "Serde and typed JSON boundaries",
+        "duration": "3 sessions",
+        "prerequisites": ["L12"],
+        "objectives": ["Derive and customize Serde data models", "Choose typed DTOs instead of unstructured values by default", "Reject malformed or semantically invalid JSON at the correct layer"],
+        "topics": ["serde", "serde_json", "Deserialize", "Serialize", "serde attributes", "unknown fields", "streaming readers", "error locations"],
+        "backend_connection": "Prediction requests, batch records, and metadata need a stable wire representation separated from validated domain types.",
+        "teaching": [{"title": "Parsing is not validation", "body": "Serde establishes syntactic structure. Domain conversion establishes application invariants. Study rename, default, optional, flatten, deny_unknown_fields, numeric and null edge cases, reader and writer APIs, error locations, and payload limits."}],
+        "exercises": [{"id": "D03-E1", "title": "Adversarial prediction DTOs", "brief": "Build typed JSON DTOs and convert them into validated domain values.", "requirements": ["Round-trip a valid request without claiming that round-trip alone proves correctness.", "Cover missing, null, unknown, duplicate, wrongly typed, non-finite, and oversized inputs.", "Preserve useful line and column diagnostics internally.", "Keep Serde annotations at the wire boundary rather than on core domain types."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check", "cargo tree -e features"], "submission_questions": ["Where does parsing end and domain validation begin?", "Why did you choose each field default or rejection policy?"], "concept_ids": ["serde-json", "wire-domain-boundary"]}],
+        "mastery_gate": ["Uses typed DTOs and explicit conversion", "Handles adversarial JSON deliberately", "Can explain every accepted Serde feature and attribute"]
+      }
+    },
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "L13",
+      "lesson": {
+        "id": "D04",
+        "title": "YAML configuration with a maintained parser",
+        "duration": "2 sessions",
+        "prerequisites": ["L13"],
+        "objectives": ["Reuse format-neutral Serde configuration types", "Select a maintained YAML 1.2 adapter at lesson time", "Bound YAML parser resources and reject ambiguous configuration"],
+        "topics": ["YAML 1.2", "serde-saphyr", "noyalib", "format-neutral types", "aliases", "duplicate keys", "parser budgets"],
+        "backend_connection": "Operators may prefer YAML configuration, but startup must remain deterministic, bounded, and strict.",
+        "teaching": [{"title": "Choose the parser when the evidence is current", "body": "The older serde_yaml and serde_yml paths are not durable defaults. Compare maintained YAML 1.2 adapters when this lesson begins. Test scalar resolution, duplicate and unknown keys, aliases, depth, size budgets, and source locations."}],
+        "exercises": [{"id": "D04-E1", "title": "Strict dual-format configuration", "brief": "Deserialize one typed configuration from JSON and YAML without changing domain rules.", "requirements": ["Evaluate maintained parser candidates and record the selection.", "Cover tricky scalars, duplicate keys, aliases, unknown fields, nesting, and input-size limits.", "Report safe line and column diagnostics without printing secrets.", "Prove JSON and YAML inputs produce the same validated configuration."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features", "cargo fmt --check"], "submission_questions": ["Which YAML behaviors differ from JSON?", "How are parser work and memory bounded?", "Why is the adapter replaceable?"], "concept_ids": ["yaml-config", "parser-limits"]}],
+        "mastery_gate": ["Uses a currently maintained parser", "Rejects ambiguous or resource-heavy input safely", "Keeps application types independent of the file format"]
+      }
+    },
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "D04",
+      "lesson": {
+        "id": "D05",
+        "title": "Clap and layered configuration dependencies",
+        "duration": "3 sessions",
+        "prerequisites": ["D04"],
+        "objectives": ["Design typed subcommands with clap", "Apply deterministic defaults, file, environment, and CLI precedence", "Validate and redact secrets at startup"],
+        "topics": ["clap derive", "config", "secrecy", "typed durations", "URLs", "source precedence", "redaction"],
+        "backend_connection": "The service and batch runner need one auditable startup contract without configuration logic leaking into the domain core.",
+        "teaching": [{"title": "Configuration is an input boundary", "body": "Model configuration as typed unvalidated sources followed by one validated application configuration. Make precedence explicit: defaults, file, environment, then CLI. Secrets must not appear through Debug, errors, or tracing."}],
+        "exercises": [{"id": "D05-E1", "title": "Serve, batch, and check-config", "brief": "Build typed subcommands over one deterministic configuration loader.", "requirements": ["Implement serve, batch, and check-config subcommands.", "Test every precedence edge without mutating the real process environment concurrently.", "Use typed durations and URLs with startup validation.", "Prove secrets are absent from debug output, errors, and tracing fields."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo test --doc", "cargo fmt --check"], "submission_questions": ["Why is precedence part of the public startup contract?", "Which values become validated domain configuration?"], "concept_ids": ["cli-dependencies", "layered-config"]}],
+        "mastery_gate": ["Precedence is deterministic and thoroughly tested", "Invalid configuration fails before serving", "Secret values stay encapsulated and redacted"]
+      }
+    },
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "L14",
+      "lesson": {
+        "id": "D06",
+        "title": "SQLite adapters with rusqlite",
+        "duration": "3 sessions",
+        "prerequisites": ["L14"],
+        "objectives": ["Use connections, bound statements, row mapping, constraints, and transactions", "Respect SQLite type affinity and blocking behavior", "Keep optional persistence behind an adapter"],
+        "topics": ["rusqlite", "Connection ownership", "prepared statements", "parameters", "Row mapping", "constraints", "transactions", "type affinity"],
+        "backend_connection": "A local inference-run ledger is a useful dependency lab, but it stays outside the prediction hot path unless a product requirement justifies it.",
+        "teaching": [{"title": "SQL text and values are separate", "body": "Bind values instead of constructing SQL. Let constraints defend invariants and translate expected database failures. A rusqlite connection is blocking and its ownership shapes where the adapter may run."}],
+        "exercises": [{"id": "D06-E1", "title": "Local inference ledger", "brief": "Implement a small repository adapter backed by SQLite.", "requirements": ["Use bound parameters and typed row conversion.", "Test injection-shaped input, uniqueness, foreign-key, null, and affinity behavior.", "Make a multi-row update atomic and demonstrate rollback.", "Run identical repository contract tests against a deterministic fake."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check", "cargo tree -e features"], "submission_questions": ["Who owns the connection and where may it block?", "Which invariants live in Rust, SQL constraints, or both?"], "concept_ids": ["sqlite-rusqlite", "repository-adapter"]}],
+        "mastery_gate": ["Never interpolates untrusted SQL values", "Uses transactions for atomic invariants", "Keeps storage replaceable and off the core inference path"]
+      }
+    },
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "D06",
+      "lesson": {
+        "id": "D07",
+        "title": "SQLite migrations, locking, and durability",
+        "duration": "3 sessions",
+        "prerequisites": ["D06"],
+        "objectives": ["Evolve schemas without losing valid data", "Explain WAL, busy timeouts, locking, and write contention", "Verify migration history and recovery assumptions"],
+        "topics": ["schema migrations", "foreign_keys pragma", "WAL", "busy_timeout", "locking", "checksums", "backup", "recovery"],
+        "backend_connection": "Operational confidence requires knowing what happens when a local database is upgraded, locked, interrupted, or restored.",
+        "teaching": [{"title": "SQLite concurrency is a storage property", "body": "Enable and test foreign keys explicitly. Learn journal modes, busy behavior, migration transactions and checksums, backup, and recovery. A pool does not remove the single-writer constraint."}],
+        "exercises": [{"id": "D07-E1", "title": "Evolve and contend", "brief": "Migrate a ledger through three versions and reproduce a lock failure.", "requirements": ["Preserve data from version 1 through version 3.", "Reject a missing, reordered, or modified applied migration.", "Reproduce a busy or lock failure with two connections and handle it deliberately.", "Write and test backup and recovery assumptions."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["Why does pooling not solve SQLite write contention?", "Which migrations are reversible and which require forward repair?"], "concept_ids": ["sqlite-migrations", "sqlite-concurrency"]}],
+        "mastery_gate": ["Upgrades preserve tested data invariants", "Locking behavior is reproduced rather than guessed", "Migration history is immutable and verified"]
+      }
+    },
+    {
+      "phase_id": "P2",
+      "after_lesson_id": "D07",
+      "lesson": {
+        "id": "D08",
+        "title": "Processes, local sockets, and framed IPC",
+        "duration": "4 sessions",
+        "prerequisites": ["D07"],
+        "practice_intensity": "high",
+        "objectives": ["Own and supervise child processes without pipe deadlocks", "Frame bounded messages over pipes or local sockets", "Handle partial I/O, EOF, crashes, slow workers, and protocol versions"],
+        "topics": ["std::process", "Command", "Stdio", "local sockets", "JSON Lines", "length-delimited frames", "request IDs", "broken pipes", "child lifecycle"],
+        "backend_connection": "A local model worker is a realistic isolation boundary for runtimes that cannot safely or conveniently live in the web process.",
+        "teaching": [{"title": "A byte stream has no messages", "body": "Define framing, maximum sizes, request IDs, versioning, and EOF semantics. Drain stdout and stderr so buffers cannot deadlock the child. Make exit, restart, timeout, and shutdown policy explicit."}],
+        "exercises": [{"id": "D08-E1", "title": "Bounded fake-model worker", "brief": "Run the deterministic fake model in another process behind a framed local protocol.", "requirements": ["Start with Command and piped I/O, then evaluate a portable local-socket crate.", "Implement bounded framing with request IDs and a version field.", "Test partial, combined, malformed, oversized, and truncated frames.", "Test stderr pressure, child crash, slow response, restart limit, and parent shutdown."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check", "cargo tree -e features"], "submission_questions": ["How is memory bounded before a full frame arrives?", "Who owns child termination?", "Which failures are retryable without duplicating work?"], "concept_ids": ["sync-ipc", "process-supervision", "protocol-framing"]}],
+        "mastery_gate": ["Cannot deadlock on undrained child pipes", "Rejects malformed and oversized frames before allocation grows without bound", "Owns crash, restart, timeout, and shutdown behavior explicitly"]
+      }
+    },
+    {
+      "phase_id": "P3",
+      "after_lesson_id": "L16",
+      "lesson": {
+        "id": "D09",
+        "title": "ndarray shapes, views, and runtime interop",
+        "duration": "3 sessions",
+        "prerequisites": ["L16"],
+        "objectives": ["Represent shapes, axes, strides, and layouts with ndarray", "Choose owned arrays or views from lifetime and mutation needs", "Make copies at runtime conversion boundaries visible"],
+        "topics": ["ndarray", "Array", "ArrayView", "shapes", "axes", "strides", "standard layout", "slicing"],
+        "backend_connection": "Preprocessing must produce the exact dtype, shape, order, and ownership expected by the chosen model runtime.",
+        "teaching": [{"title": "Shape is meaning, layout is cost", "body": "An array view can express the right logical shape while remaining non-contiguous. Inspect strides and standard layout before passing data into a runtime that may require a copy."}],
+        "exercises": [{"id": "D09-E1", "title": "Runtime-ready batches", "brief": "Convert validated domain slices into shaped batches while accounting for allocation.", "requirements": ["Build owned and borrowed array paths.", "Test shape, axis, stride, dtype, and empty-batch errors.", "Prove which slices or transposes allocate during runtime conversion.", "Benchmark only the conversion whose cost remains uncertain."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["Which values own storage?", "When is a copy required and how is it observed?"], "concept_ids": ["ndarray-layout", "tensor-interop"]}],
+        "mastery_gate": ["Predicts shape and strides before running code", "Separates views from owned buffers", "Documents and measures conversion copies"]
+      }
+    },
+    {
+      "phase_id": "P3",
+      "after_lesson_id": "L18",
+      "lesson": {
+        "id": "D10",
+        "title": "Model formats and runtime dependency selection",
+        "duration": "4 sessions",
+        "prerequisites": ["L18"],
+        "practice_intensity": "high",
+        "objectives": ["Select a runtime from the actual model and deployment constraints", "Evaluate operator, hardware, portability, linking, and concurrency support", "Record artifact provenance and dependency risk"],
+        "topics": ["ONNX", "SafeTensors", "ort", "tract", "Candle", "Burn", "operator coverage", "execution providers", "native linking", "licenses"],
+        "backend_connection": "The real adapter is chosen only after a fixture proves that model format, operators, hardware, and deployment requirements fit.",
+        "teaching": [{"title": "There is no universal Rust ML runtime", "body": "Compare current candidates when this gate is reached. ONNX Runtime bindings can offer broad hardware support with native-runtime costs; self-contained or Rust-native options trade different operator and ecosystem constraints. Workload-specific tokenizers and tensor formats are separate decisions."}],
+        "exercises": [{"id": "D10-E1", "title": "Runtime fixture bake-off", "brief": "Evaluate the smallest representative model against current runtime candidates.", "requirements": ["Record model format, inputs, outputs, dtypes, dynamic shapes, and operator set.", "Test current candidates for load, inference, unsupported operators, thread behavior, and packaging.", "Compare CPU or required accelerator support, native artifacts, portability, maintenance, and licensing.", "Write a reversible decision record backed by fixture results rather than popularity."], "checks": ["cargo test --all-targets", "cargo tree -e features", "cargo clippy --all-targets -- -D warnings", "cargo build --locked"], "submission_questions": ["Which model fact eliminated each rejected runtime?", "What operational cost remains outside Cargo?", "What evidence would trigger migration?"], "concept_ids": ["ml-runtime-selection", "model-formats"]}],
+        "mastery_gate": ["Chooses from real fixture evidence", "Accounts for native and model artifacts", "Makes concurrency and portability constraints explicit"]
+      }
+    },
+    {
+      "phase_id": "P3",
+      "after_lesson_id": "L19",
+      "lesson": {
+        "id": "D11",
+        "title": "Model artifacts and reproducible local inference",
+        "duration": "3 sessions",
+        "prerequisites": ["L19"],
+        "objectives": ["Verify artifacts before model loading", "Keep model, preprocessing, and runtime compatibility explicit", "Start and test inference without network access"],
+        "topics": ["sha2", "artifact manifests", "checksums", "atomic replacement", "version compatibility", "offline startup", "readiness", "memory mapping"],
+        "backend_connection": "A service cannot be reproducible if Cargo is locked but its model is downloaded implicitly or accepted without identity checks.",
+        "teaching": [{"title": "The model is a deployed dependency", "body": "Give artifacts checksums, versions, provenance, and compatibility metadata. Load locally, reject corruption before runtime calls, and make replacement atomic. Memory mapping is a measured optimization, not a default incantation."}],
+        "exercises": [{"id": "D11-E1", "title": "Verified offline model bundle", "brief": "Package and load a fixture model with a checked compatibility manifest.", "requirements": ["Hash the artifact and validate model, preprocessor, and runtime compatibility.", "Reject corrupt, missing, mismatched, and partially replaced bundles.", "Run startup and tests with network access unavailable.", "Expose safe model metadata and keep the deterministic fake adapter usable."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo build --locked", "cargo fmt --check"], "submission_questions": ["Which artifact identities determine readiness?", "How is replacement made atomic?", "What remains reproducible outside Cargo.lock?"], "concept_ids": ["model-artifacts", "offline-inference"]}],
+        "mastery_gate": ["Corrupt or incompatible artifacts cannot become ready", "Inference starts without hidden downloads", "Provenance and compatibility are operator-visible"]
+      }
+    },
+    {
+      "phase_id": "P4",
+      "after_lesson_id": "L22",
+      "lesson": {
+        "id": "D12",
+        "title": "OpenAPI and schema dependencies",
+        "duration": "2 sessions",
+        "prerequisites": ["L22"],
+        "objectives": ["Generate an API schema from transport types", "Detect drift between schema and behavior", "Keep framework and schema annotations at the transport edge"],
+        "topics": ["OpenAPI 3.1", "utoipa", "JSON Schema", "Serde compatibility", "examples", "versioning", "schema drift"],
+        "backend_connection": "Clients need a reviewable prediction contract whose generated schema agrees with actual request and response behavior.",
+        "teaching": [{"title": "Generated does not mean correct", "body": "Evaluate a maintained schema crate when the lesson starts. Serde and schema attributes must agree. Test representative examples and rejection behavior against the generated document."}],
+        "exercises": [{"id": "D12-E1", "title": "Prediction API schema contract", "brief": "Generate OpenAPI from wire DTOs and verify it against behavioral fixtures.", "requirements": ["Evaluate a maintained OpenAPI dependency and select minimal features.", "Generate request, success, and stable error schemas with examples.", "Detect required, optional, rename, default, enum, and numeric-bound drift.", "Keep schema annotations out of core domain and service types."], "checks": ["cargo test --all-targets", "cargo test --doc", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["Which behavior cannot the schema express?", "How will CI detect schema drift?"], "concept_ids": ["openapi", "schema-contract"]}],
+        "mastery_gate": ["Generated schema matches tested DTO behavior", "Transport annotations do not infect the core", "Versioning and known schema limits are explicit"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "L26",
+      "lesson": {
+        "id": "D13",
+        "title": "Async subprocess and IPC supervision",
+        "duration": "4 sessions",
+        "prerequisites": ["L26"],
+        "practice_intensity": "high",
+        "objectives": ["Use Tokio process and I/O APIs without orphaning work", "Apply deadlines and cancellation across a framed protocol", "Bound crash restarts and drain child streams"],
+        "topics": ["tokio::process", "AsyncRead", "AsyncWrite", "local sockets", "CancellationToken", "deadlines", "signals", "kill behavior", "restart budgets"],
+        "backend_connection": "An async HTTP service supervising a local inference worker must not leak tasks, children, frames, or deadlines.",
+        "teaching": [{"title": "Cancellation is an ownership protocol", "body": "Define who owns the child, its I/O tasks, cancellation token, deadline, and final reap. Async reads are partial and cancellation can occur between protocol steps. Bound restarts so crash loops cannot consume the service."}],
+        "exercises": [{"id": "D13-E1", "title": "Cancellable inference-worker supervisor", "brief": "Supervise the earlier worker under Tokio with bounded lifecycle behavior.", "requirements": ["Own child, stdin, stdout, stderr, and wait tasks in one explicit scope.", "Test cancellation and deadlines during partial reads and writes.", "Handle graceful exit, forced kill, crash loop, broken pipe, and parent shutdown.", "Prove no orphan child or detached task remains."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["What is dropped or cancelled at every await point?", "Who guarantees the child is reaped?", "How are restart storms bounded?"], "concept_ids": ["async-ipc", "child-supervision", "cancellation"]}],
+        "mastery_gate": ["Owns every child and I/O task to termination", "Deadlines survive partial protocol progress", "Shutdown and crash loops remain bounded"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "L28",
+      "lesson": {
+        "id": "D14",
+        "title": "SQLx and PostgreSQL query mapping",
+        "duration": "4 sessions",
+        "prerequisites": ["L28"],
+        "objectives": ["Use SQLx with a minimal Tokio, Postgres, TLS, and macro feature set", "Map Postgres rows and nullability into explicit Rust types", "Run reproducible query checks and real integration tests"],
+        "topics": ["sqlx", "PostgreSQL", "query", "query_as", "bind parameters", "compile-time macros", "offline metadata", "sqlx::test", "TLS features"],
+        "backend_connection": "A prediction-audit repository is a dependency lab, not permission to put a database in the request hot path without a product need.",
+        "teaching": [{"title": "Queries cross two type systems", "body": "Bind values, model database nullability honestly, and translate expected database failures. Query macros can check SQL against a schema; understand build-time DATABASE_URL and offline metadata before depending on CI magic."}],
+        "exercises": [{"id": "D14-E1", "title": "Postgres audit repository", "brief": "Build a separate SQLx repository with real Postgres integration tests.", "requirements": ["Select only required runtime, Postgres, TLS, and macro features.", "Use bound query or query_as calls with explicit domain conversion.", "Test nullability, constraints, injection-shaped input, disconnects, and cancellation.", "Prepare and verify offline query metadata for a clean CI build."], "checks": ["cargo test --all-targets", "cargo sqlx prepare --check", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features"], "submission_questions": ["What does the macro know at build time?", "Which errors are domain, availability, or programmer failures?"], "concept_ids": ["sqlx-postgres", "query-mapping"]}],
+        "mastery_gate": ["Queries are parameterized and type mappings explicit", "Integration tests use a real isolated Postgres", "Build-time schema assumptions are reproducible"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D14",
+      "lesson": {
+        "id": "D15",
+        "title": "Database migrations and compatible deployment",
+        "duration": "3 sessions",
+        "prerequisites": ["D14"],
+        "objectives": ["Start an empty database and upgrade a prior release", "Design forward-compatible expand and contract changes", "Detect migration drift in CI and startup"],
+        "topics": ["sqlx-cli", "sqlx::migrate!", "migration checksums", "migration locks", "expand-contract", "schema compatibility", "fixtures"],
+        "backend_connection": "If persistence is ever required, deployments must tolerate application and schema versions overlapping during rollout.",
+        "teaching": [{"title": "Migrations are immutable release artifacts", "body": "Use forward changes and explicit repair rather than rewriting applied history. Expand before application use, migrate data, then contract only when old code is gone. Fixtures are test data, not schema definition."}],
+        "exercises": [{"id": "D15-E1", "title": "Overlapping schema rollout", "brief": "Evolve the audit schema while old and new application shapes both function.", "requirements": ["Build from an empty database and upgrade from the prior schema.", "Use an expand, data transition, and contract sequence.", "Detect reordered, modified, or missing applied migrations.", "Test concurrent migration startup and a failed migration."], "checks": ["cargo test --all-targets", "cargo sqlx prepare --check", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["When may the contract migration safely run?", "How does startup distinguish drift from a new migration?"], "concept_ids": ["postgres-migrations", "compatible-deployment"]}],
+        "mastery_gate": ["Empty and prior databases reach the expected schema", "Applied migration history is immutable", "Rolling compatibility is demonstrated"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D15",
+      "lesson": {
+        "id": "D16",
+        "title": "Connection pools as bounded resources",
+        "duration": "4 sessions",
+        "prerequisites": ["D15"],
+        "practice_intensity": "high",
+        "objectives": ["Configure a Postgres pool from a total connection budget", "Separate acquisition wait from query latency", "Bound readiness, timeouts, and shutdown"],
+        "topics": ["PgPoolOptions", "max_connections", "acquire_timeout", "idle timeout", "max lifetime", "after_connect", "pool wait", "close"],
+        "backend_connection": "A database pool and the inference semaphore compete for finite system capacity; neither may become an invisible unbounded queue.",
+        "teaching": [{"title": "A pool is a semaphore with expensive permits", "body": "Pool clones are handles, not new pools. Derive limits from the database budget across replicas. Observe acquisition separately from execution, validate readiness, and close the pool during shutdown."}],
+        "exercises": [{"id": "D16-E1", "title": "Saturate a tiny pool", "brief": "Measure and verify behavior when request concurrency exceeds database capacity.", "requirements": ["Configure maximum, minimum, acquire timeout, idle, and lifetime values from a written budget.", "Saturate two connections with several callers.", "Measure acquisition wait separately from query duration.", "Test timeout, database loss, readiness, cancellation, and close().await."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["How many database connections can all replicas create?", "Where does excess demand wait and for how long?"], "concept_ids": ["database-pools", "bounded-resources"]}],
+        "mastery_gate": ["Pool limits derive from an external budget", "Wait and query latency are distinct signals", "Acquisition and shutdown cannot wait forever"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D16",
+      "lesson": {
+        "id": "D17",
+        "title": "Transactions, isolation, retries, and idempotency",
+        "duration": "4 sessions",
+        "prerequisites": ["D16"],
+        "practice_intensity": "high",
+        "objectives": ["Choose transaction boundaries from application invariants", "Reproduce isolation anomalies and database retry errors", "Retry only operations proven safe and idempotent"],
+        "topics": ["SQLx Transaction", "rollback on drop", "savepoints", "isolation levels", "write skew", "deadlocks", "serialization failures", "idempotency"],
+        "backend_connection": "Audit or job state must remain correct under concurrency, cancellation, and client retries if persistence becomes a real requirement.",
+        "teaching": [{"title": "Retry is part of the operation semantics", "body": "A transaction rolls back on drop, but external effects do not. Reproduce the anomaly before choosing locks or isolation. Retry deadlocks or serialization failures only around a boundary whose repeated effects are safe."}],
+        "exercises": [{"id": "D17-E1", "title": "Concurrent invariant lab", "brief": "Break and repair one database invariant under concurrent transactions.", "requirements": ["Reproduce a lost update or write-skew case.", "Repair it with an explained transaction and isolation strategy.", "Inject deadlock or serialization failures and classify them.", "Implement bounded retries with idempotency and cancellation tests."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["Which invariant defines the transaction boundary?", "What makes retry safe?", "What happens if cancellation arrives after an external side effect?"], "concept_ids": ["transactions", "isolation", "idempotency"]}],
+        "mastery_gate": ["Concurrency failure is reproduced and explained", "Retries are bounded and semantically safe", "Cancellation cannot silently commit a partial application invariant"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D17",
+      "lesson": {
+        "id": "D18",
+        "title": "Persistence adapter integration gate",
+        "duration": "3 sessions",
+        "prerequisites": ["D17"],
+        "objectives": ["Run one behavioral contract across fake, SQLite, and Postgres adapters", "Use isolated trainer-managed database fixtures", "Document semantic differences instead of hiding them"],
+        "topics": ["repository traits", "conformance tests", "testcontainers", "database fixtures", "migration lifecycle", "adapter semantics"],
+        "backend_connection": "This gate proves dependency fluency while preserving the capstone rule that storage enters the service only for a measured product requirement.",
+        "teaching": [{"title": "Replaceable does not mean identical internals", "body": "Define observable repository behavior and share conformance tests. Use a trainer-managed Postgres or testcontainer with bounded startup. Document locking, type, isolation, and error differences honestly."}],
+        "exercises": [{"id": "D18-E1", "title": "Three-adapter contract", "brief": "Verify equivalent application behavior across a fake, rusqlite, and SQLx Postgres implementation.", "requirements": ["Define the narrowest repository trait from caller needs.", "Run shared success, conflict, atomicity, and failure tests.", "Start Postgres from a reproducible isolated fixture and apply real migrations.", "Document every deliberate SQLite and Postgres semantic difference."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check", "cargo tree -e features"], "submission_questions": ["Which contract is truly portable?", "Why does passing the gate not justify adding persistence to prediction?"], "concept_ids": ["persistence-gate", "adapter-conformance"]}],
+        "mastery_gate": ["All adapters satisfy one caller-owned contract", "Integration infrastructure is reproducible", "Storage remains an optional architectural decision"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D18",
+      "lesson": {
+        "id": "D19",
+        "title": "Tower services and middleware composition",
+        "duration": "4 sessions",
+        "prerequisites": ["D18"],
+        "practice_intensity": "high",
+        "objectives": ["Model readiness and calls with Tower Service", "Compose layers in an intentional order", "Bound concurrency, timeout, load shedding, and error translation"],
+        "topics": ["http", "bytes", "http-body-util", "tower Service", "Layer", "ServiceBuilder", "readiness", "BoxError", "middleware order"],
+        "backend_connection": "Axum inherits Tower's service model; reliable overload and timeout behavior starts below routing.",
+        "teaching": [{"title": "Middleware order is behavior", "body": "A Service has readiness and call phases. Layers wrap services, so order changes which work a timeout or concurrency limit covers. Normalize heterogeneous middleware errors before mapping them to public responses."}],
+        "exercises": [{"id": "D19-E1", "title": "Bounded middleware stack", "brief": "Compose Tower layers around a deterministic fake service and test without a socket.", "requirements": ["Implement a small Service with observable readiness.", "Compose timeout, concurrency limit, load shed, tracing, and error mapping deliberately.", "Test at least two orders and explain their behavioral difference.", "Select only required crate features and inspect the graph."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features", "cargo fmt --check"], "submission_questions": ["Which layer sees queued time?", "Where are errors normalized?", "What does readiness guarantee?"], "concept_ids": ["tower-service", "middleware-composition"]}],
+        "mastery_gate": ["Predicts wrapper order and its effects", "Readiness and overload are explicit", "Middleware errors become stable application outcomes"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "L29",
+      "lesson": {
+        "id": "D20",
+        "title": "Axum extraction, JSON bodies, and rejections",
+        "duration": "3 sessions",
+        "prerequisites": ["L29"],
+        "objectives": ["Use Axum extractors in a valid order", "Customize rejections into stable error envelopes", "Enforce content type, payload, and domain limits"],
+        "topics": ["axum Json", "Path", "Query", "State", "extractor order", "rejections", "IntoResponse", "body limits", "content type"],
+        "backend_connection": "Thin handlers must turn hostile wire input into typed service calls without leaking framework errors.",
+        "teaching": [{"title": "Extraction is a fallible boundary", "body": "Body-consuming extractors must be ordered correctly. Distinguish missing or wrong content type, malformed JSON, body limits, DTO errors, and domain validation, then map each intentionally."}],
+        "exercises": [{"id": "D20-E1", "title": "Adversarial prediction handler", "brief": "Build a thin Axum handler over the protocol-independent service.", "requirements": ["Use State plus path, query, or body extractors in a justified order.", "Test missing and wrong content type, malformed JSON, unknown fields, and oversized bodies.", "Test domain-invalid data and stable error envelopes separately.", "Keep runtime and database calls out of the handler."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["Which failures happen before the handler runs?", "Where are payload and domain limits enforced?"], "concept_ids": ["axum-extractors", "http-rejections"]}],
+        "mastery_gate": ["Every rejection family has a stable contract", "Payload memory is bounded", "Handlers remain transport adapters"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D20",
+      "lesson": {
+        "id": "D21",
+        "title": "tower-http production middleware",
+        "duration": "3 sessions",
+        "prerequisites": ["D20"],
+        "objectives": ["Compose request IDs, tracing, limits, timeouts, compression, and sensitive-header handling", "Enable CORS only from a real browser requirement", "Test middleware order and redaction"],
+        "topics": ["tower-http", "request IDs", "TraceLayer", "sensitive headers", "body limits", "timeouts", "compression", "CORS"],
+        "backend_connection": "Operational HTTP behavior should be supplied by maintained middleware while preserving the service's explicit capacity contract.",
+        "teaching": [{"title": "Production defaults are product choices", "body": "Request IDs, headers, timeouts, body limits, compression, and CORS have ordering and security effects. Avoid duplicate timeout layers and do not enable cross-origin access without a browser client requirement."}],
+        "exercises": [{"id": "D21-E1", "title": "Observable and bounded HTTP edge", "brief": "Add and behaviorally test a minimal production middleware stack.", "requirements": ["Propagate or create a validated request ID.", "Redact authorization and other sensitive headers from traces.", "Enforce body and time limits and prove which layer returns the response.", "Test compression and add CORS only under an explicit fixture requirement."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features", "cargo fmt --check"], "submission_questions": ["Why is the layer order correct?", "Which defaults were deliberately not enabled?"], "concept_ids": ["tower-http", "http-hardening"]}],
+        "mastery_gate": ["Request correlation survives the full stack", "Secrets and high-cardinality payload data remain absent", "Limits and timeouts have one tested owner"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D21",
+      "lesson": {
+        "id": "D22",
+        "title": "Reqwest clients, TLS, and end-to-end tests",
+        "duration": "3 sessions",
+        "prerequisites": ["D21"],
+        "objectives": ["Reuse a configured Reqwest client and its pool", "Choose and test a TLS backend deliberately", "Bound response bodies, connect time, request time, and error handling"],
+        "topics": ["reqwest Client", "connection reuse", "rustls", "native TLS", "connect timeout", "request timeout", "streaming", "wiremock", "certificate errors"],
+        "backend_connection": "A typed client provides black-box contract tests and prepares for downstream services without making tests depend on the Internet.",
+        "teaching": [{"title": "Construct clients once", "body": "A reusable Client owns connection pooling and TLS configuration. Separate connect, request, and body limits. Status errors can have useful bounded bodies. Choose rustls or native TLS from deployment constraints rather than habit."}],
+        "exercises": [{"id": "D22-E1", "title": "Typed prediction client", "brief": "Build a bounded client and test it against a local fixture service.", "requirements": ["Reuse one minimally featured Client.", "Set connect and request deadlines plus a maximum response size.", "Test success, error status, slow, truncated, non-JSON, oversized, and certificate-failure paths.", "Demonstrate connection reuse without any Internet-dependent test."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features", "cargo fmt --check"], "submission_questions": ["Why is Client per request a bad default?", "Which TLS choice fits the deployment and why?"], "concept_ids": ["reqwest-client", "tls-boundary"]}],
+        "mastery_gate": ["Client resources and deadlines are reused and bounded", "TLS selection is evidence-based", "End-to-end tests are local and deterministic"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "L30",
+      "lesson": {
+        "id": "D23",
+        "title": "Tracing subscribers and structured telemetry",
+        "duration": "3 sessions",
+        "prerequisites": ["L30"],
+        "objectives": ["Build a layered tracing subscriber once at startup", "Correlate requests through queues and blocking work", "Validate filters and redact sensitive or high-cardinality values"],
+        "topics": ["tracing", "tracing-subscriber", "layers", "EnvFilter", "JSON formatting", "span hierarchy", "instrumentation", "redaction"],
+        "backend_connection": "Operators need to trace one request through admission, queueing, preprocessing, inference, and response without logging feature payloads.",
+        "teaching": [{"title": "Events inherit context from spans", "body": "Choose stable span fields and instrument spawned or blocking work so context crosses the boundary deliberately. Initialize the subscriber once, validate filters at startup, and treat payloads and credentials as private."}],
+        "exercises": [{"id": "D23-E1", "title": "Correlated inference trace", "brief": "Trace one request through the bounded inference pipeline.", "requirements": ["Create a stable request span and child spans for admission, queue, preprocessing, and inference.", "Propagate context into spawned and blocking work.", "Support validated human and JSON output modes.", "Prove features, model tensors, credentials, and unbounded errors are not recorded."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features", "cargo fmt --check"], "submission_questions": ["Which fields are safe and bounded?", "Where can context be lost?", "What happens when filter configuration is invalid?"], "concept_ids": ["tracing-subscriber", "structured-telemetry"]}],
+        "mastery_gate": ["One request is correlatable across execution boundaries", "Subscriber initialization and filters fail predictably", "Sensitive and high-cardinality data stay out"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D23",
+      "lesson": {
+        "id": "D24",
+        "title": "Metrics and Prometheus exposition",
+        "duration": "3 sessions",
+        "prerequisites": ["D23"],
+        "objectives": ["Choose counters, gauges, and histogram buckets from operational questions", "Bound metric label cardinality", "Expose and test Prometheus-format metrics"],
+        "topics": ["metrics", "metrics-exporter-prometheus", "counters", "gauges", "histograms", "buckets", "label cardinality", "scraping"],
+        "backend_connection": "Queue depth, in-flight work, rejection, timeout, and inference distributions reveal whether capacity controls work under load.",
+        "teaching": [{"title": "A metric must answer a question", "body": "Counters accumulate events, gauges represent current values, and histograms approximate distributions using buckets. Request IDs, user IDs, errors, and model versions can explode label cardinality unless normalized or excluded."}],
+        "exercises": [{"id": "D24-E1", "title": "Bounded service metrics", "brief": "Instrument and scrape the inference service under normal and overloaded fixtures.", "requirements": ["Expose request, rejection, timeout, queue, in-flight, and inference signals.", "Choose and justify latency buckets from the service objective.", "Test counter increments and gauge cleanup during failure and cancellation.", "Reject request, payload, raw error, and unbounded model identifiers as labels."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features", "cargo fmt --check"], "submission_questions": ["Which operator question does each metric answer?", "What bounds every label value?"], "concept_ids": ["prometheus-metrics", "cardinality"]}],
+        "mastery_gate": ["Signals reflect actual overload behavior", "Labels have a written finite domain", "Metrics remain correct across cancellation and failure"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D24",
+      "lesson": {
+        "id": "D25",
+        "title": "OpenTelemetry export and collector boundaries",
+        "duration": "4 sessions",
+        "prerequisites": ["D24"],
+        "practice_intensity": "high",
+        "objectives": ["Bridge tracing to OpenTelemetry with compatible crate features", "Configure resources, sampling, batching, and OTLP export", "Keep collector failure isolated from request handling"],
+        "topics": ["opentelemetry", "tracing-opentelemetry", "OTLP", "resource attributes", "sampling", "batch export", "collector failure", "flush"],
+        "backend_connection": "Telemetry must aid production diagnosis without allowing a missing or slow collector to consume unbounded service resources.",
+        "teaching": [{"title": "Export is another fallible dependency", "body": "Align crate versions and runtime features deliberately. Batch and sample with known bounds, give the service stable resource identity, isolate exporter failures, and flush only within a shutdown deadline."}],
+        "exercises": [{"id": "D25-E1", "title": "Failure-isolated local export", "brief": "Export traces to a trainer-managed collector and test its loss and recovery.", "requirements": ["Select compatible OpenTelemetry, tracing bridge, and OTLP features.", "Configure resource identity, sampling, batch bounds, and exporter deadlines.", "Disconnect and slow the collector while serving representative load.", "Reconnect, verify new export, and flush within a bounded shutdown."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo tree -e features", "cargo fmt --check"], "submission_questions": ["What memory and task bounds apply to export?", "Why cannot request success depend on collector health?"], "concept_ids": ["opentelemetry", "telemetry-failure-isolation"]}],
+        "mastery_gate": ["Feature and version alignment is explained", "Collector failure cannot stall serving", "Batching, sampling, and shutdown flush are bounded"]
+      }
+    },
+    {
+      "phase_id": "P5",
+      "after_lesson_id": "D25",
+      "lesson": {
+        "id": "D26",
+        "title": "Coordinated graceful shutdown dependencies",
+        "duration": "4 sessions",
+        "prerequisites": ["D25"],
+        "practice_intensity": "high",
+        "objectives": ["Stop admission before draining owned work", "Coordinate CancellationToken, task tracking, server, child, pool, and telemetry lifecycles", "Enforce a final shutdown deadline"],
+        "topics": ["tokio-util CancellationToken", "TaskTracker", "JoinSet", "Axum graceful shutdown", "signal handling", "pool close", "telemetry flush", "drain deadlines"],
+        "backend_connection": "A production process must stop accepting work, resolve or cancel admitted requests, reap workers, close pools, and flush telemetry in a defined order.",
+        "teaching": [{"title": "Shutdown is a state transition", "body": "Signal reception starts a one-way protocol: stop admission, notify owned tasks, drain to a deadline, force remaining external work, close resources, flush telemetry, then exit. Every spawned task must have an owner and observation path."}],
+        "exercises": [{"id": "D26-E1", "title": "Black-box shutdown matrix", "brief": "Prove coordinated shutdown across every dependency boundary.", "requirements": ["Track all long-lived and per-request tasks.", "Stop HTTP and worker admission before cancellation spreads.", "Test admitted, queued, database-waiting, partial-IPC, and blocking inference work.", "Bound child reap, pool close, telemetry flush, and total process exit."], "checks": ["cargo test --all-targets", "cargo clippy --all-targets -- -D warnings", "cargo fmt --check"], "submission_questions": ["What is the exact shutdown order?", "Which work may finish and which is cancelled?", "What happens when the deadline expires?"], "concept_ids": ["graceful-shutdown", "task-ownership"]}],
+        "mastery_gate": ["Every task and external resource has a shutdown owner", "Admission and draining order is explicit", "The process exits within a tested maximum time"]
+      }
+    },
+    {
+      "phase_id": "P6",
+      "after_lesson_id": "L33",
+      "lesson": {
+        "id": "D27",
+        "title": "Dependency supply chain, policy, and SBOMs",
+        "duration": "3 sessions",
+        "prerequisites": ["L33"],
+        "objectives": ["Audit advisories without blindly suppressing them", "Enforce license, source, ban, and duplicate-version policy", "Inventory Rust, native, model, and container artifacts"],
+        "topics": ["cargo audit", "cargo deny", "advisories", "licenses", "sources", "duplicate versions", "cargo-cyclonedx", "SBOM", "provenance", "locked builds"],
+        "backend_connection": "The deployable service includes crate, native runtime, model, base image, and schema artifacts whose provenance and update policy must be reviewable.",
+        "teaching": [{"title": "Supply chain policy is risk triage", "body": "Advisories and licenses need context, not automatic suppression. Ban unexpected sources, inspect duplicate versions and features, build locked, generate an SBOM, and record native and model provenance outside Cargo."}],
+        "exercises": [{"id": "D27-E1", "title": "Reproducible dependency policy", "brief": "Create and exercise a supply-chain gate for the capstone workspace.", "requirements": ["Run advisory and license or source policy checks.", "Fail a fixture on a controlled denied source, license, or crate and repair it.", "Triage one advisory with evidence and an expiry for any exception.", "Generate an SBOM covering Rust dependencies and document native, model, schema, and image provenance."], "checks": ["cargo build --locked", "cargo tree -d", "cargo audit", "cargo deny check"], "submission_questions": ["Which risks are automated and which require judgment?", "What artifacts are invisible to Cargo.lock?", "How are updates tested and rolled out?"], "concept_ids": ["supply-chain", "dependency-policy", "sbom"]}],
+        "mastery_gate": ["Policy failures are reproduced and correctly triaged", "Exceptions are narrow, justified, and time-bounded", "The deployable artifact inventory extends beyond Cargo"]
+      }
+    }
+  ],
+  "prerequisite_overrides": {
+    "L11": ["D01"],
+    "L12": ["D02"],
+    "L13": ["D03"],
+    "L14": ["D05"],
+    "L15": ["D08"],
+    "L17": ["D09"],
+    "L19": ["D10"],
+    "L20": ["D11"],
+    "L23": ["D12"],
+    "L27": ["D13"],
+    "L29": ["D19"],
+    "L30": ["D22"],
+    "L31": ["D26"],
+    "L34": ["D27"]
+  },
+  "lesson_metadata_overrides": {
+    "L19": {
+      "practice_intensity": "high"
+    },
+    "L15": {
+      "mastery_gate_additions": [
+        "Dependency portfolio proves minimal Cargo features, typed JSON and YAML configuration, an isolated SQLite adapter, and framed IPC failure handling"
+      ]
+    },
+    "L20": {
+      "mastery_gate_additions": [
+        "The selected runtime and native artifacts are reproducible from the lockfile and documented manifests",
+        "Fake and real adapters satisfy one contract with explicit cold, warm, concurrent, and resource envelopes"
+      ]
+    },
+    "L24": {
+      "mastery_gate_additions": [
+        "Generated OpenAPI schema and transport DTO fixtures agree with the protocol-independent service contract"
+      ]
+    },
+    "L31": {
+      "mastery_gate_additions": [
+        "Representative service and dependency-lab tests cover bounded inference, IPC supervision, middleware, telemetry failure, coordinated shutdown, and separate pool saturation behavior without making persistence mandatory"
+      ]
+    },
+    "L35": {
+      "mastery_gate_additions": [
+        "The final evidence includes dependency rationale, feature trees, lockfile and native artifact reproducibility, schema migrations, bounded resources, local inference, HTTP and TLS behavior, telemetry isolation, and the supply-chain report"
+      ]
+    }
+  }
+}

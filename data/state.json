@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-08-17",
+  "learner": {
+    "experience": "Experienced software engineer; strong in C and Python, familiar with C++",
+    "rust_starting_point": "Complete beginner",
+    "pace": "Deliberate, foundation-first, no deadline",
+    "goal": "Build and confidently maintain an ML-backed Rust web backend"
+  },
+  "current_phase_id": "P0",
+  "current_lesson_id": "L00",
+  "current_status": "ready",
+  "next_action": "Install the stable Rust toolchain and complete exercise L00-E1 from the Current Lesson page.",
+  "pacing_policy": {
+    "daily_lesson_limit": 2,
+    "weekly_lesson_limit": 5,
+    "rule": "A first completion or revalidation completion counts. Practice and reviews may continue after the quota, but no additional lesson may be passed or unlocked."
+  },
+  "lesson_completion_events": [],
+  "rollbacks": [],
+  "lesson_progress": {
+    "L00": {
+      "status": "available",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null
+    }
+  },
+  "concept_mastery": [
+    {
+      "concept_id": "cargo-workflow",
+      "name": "Cargo workflow",
+      "level": "new",
+      "evidence": [],
+      "last_demonstrated_on": null
+    },
+    {
+      "concept_id": "program-entry-point",
+      "name": "Executable crate and main",
+      "level": "new",
+      "evidence": [],
+      "last_demonstrated_on": null
+    },
+    {
+      "concept_id": "bindings-mutability",
+      "name": "Bindings and mutability",
+      "level": "new",
+      "evidence": [],
+      "last_demonstrated_on": null
+    },
+    {
+      "concept_id": "functions-expressions",
+      "name": "Functions and expressions",
+      "level": "new",
+      "evidence": [],
+      "last_demonstrated_on": null
+    }
+  ],
+  "mastery_scale": [
+    {
+      "id": "new",
+      "meaning": "Not yet attempted"
+    },
+    {
+      "id": "learning",
+      "meaning": "Can follow an explanation or example"
+    },
+    {
+      "id": "developing",
+      "meaning": "Can apply with hints; mental model has gaps"
+    },
+    {
+      "id": "secure",
+      "meaning": "Can apply independently and explain why"
+    },
+    {
+      "id": "fluent",
+      "meaning": "Can transfer the concept and diagnose mistakes"
+    }
+  ],
+  "session_log": [
+    {
+      "date": "2026-08-17",
+      "activity": "Dojo web curriculum initialized",
+      "result": "Rust toolchain not detected",
+      "follow_up": "Begin L00"
+    },
+    {
+      "date": "2026-08-17",
+      "activity": "Practice and retention policies expanded",
+      "result": "Six practice categories, calendar, rollback, and pacing gates enabled",
+      "follow_up": "Begin L00 in manageable practice batches"
+    }
+  ]
+}
