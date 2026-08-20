@@ -133,17 +133,16 @@
               "title": "First safe diagnostic notebook",
               "brief": "Demonstrate an inspect-change-verify-teardown loop.",
               "steps": [
-                "Create a disposable workspace.",
-                "Record target, starting state, hypothesis, command, expected and observed result, and cleanup.",
-                "Run identity checks, make one harmless fixture change, and verify it.",
-                "Run one malformed command, explain its diagnostic, then execute cleanup."
+                "Read exercises/first-lab.py and predict the loopback and synthetic broad-route outcomes.",
+                "Run the normal and failure modes, recording target, hypothesis, command, exit status, expected and observed result.",
+                "Run the detector mode and explain why the route must remain inside the loopback observation boundary.",
+                "Run self-test and record its offline cleanup evidence."
               ],
               "checks": [
-                "test -d /tmp",
-                "id",
-                "pwd",
-                "sh -n exercises/first-lab.sh 2>/dev/null || true",
-                "test -f exercises/first-lab.sh"
+                "python3 exercises/first-lab.py normal",
+                "! python3 exercises/first-lab.py failure",
+                "python3 exercises/first-lab.py detect",
+                "python3 exercises/first-lab.py self-test"
               ],
               "submission_questions": [
                 "Why must target identification precede mutation?",
@@ -154,7 +153,7 @@
             }
           ],
           "required_checks": [
-            "Run supplied local success and failure fixtures, or document the exact command and expected output when a tool is unavailable.",
+            "Run python3 exercises/first-lab.py normal, ! python3 exercises/first-lab.py failure, and python3 exercises/first-lab.py self-test.",
             "Capture target, hypothesis, command, exit status, expected versus observed evidence, repair, and cleanup.",
             "Verify repeatability, a safe negative path, and no external exposure or persistent residue."
           ],

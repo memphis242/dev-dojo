@@ -16,25 +16,25 @@
       "id": "phase-0",
       "phase_id": "P0",
       "name": "Host foundations and safe shell operation",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "Reproducible host setup script and service account policy; invariant is an authorized, least-privilege localhost service with auditable ownership; run shell lint, setup, process, permission, socket, and health checks and inspect host state; prove a failed setup or service start can be safely reverted to the prior host state; remove users, files, sockets, and logs created by the lab; hand off scripts, commands, captured state, rollback proof, and exact operator entry point."
     },
     {
       "id": "phase-1",
       "phase_id": "P1",
       "name": "Virtualization as disposable lab substrate",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "Disposable virtualization or namespace definition with resource limits; invariant is isolated, repeatable host state with no unintended host escape; run definition validation, boot, connectivity, resource, and isolation checks and inspect processes, mounts, and interfaces; prove snapshot restore or recreation recovers the lab after a controlled guest failure; destroy guests, snapshots, interfaces, and disks; hand off the definition, inspection output, recovery result, cleanup proof, and deferred hypervisor decision."
     },
     {
       "id": "phase-2",
       "phase_id": "P2",
       "name": "Services, storage, and host resources",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "Service, storage, and resource-management configuration plus diagnostics; invariant is healthy service behavior within declared CPU, memory, disk, and restart limits; run status, logs, storage, quota, pressure, and injected-failure checks and inspect exit causes; prove restart or restore recovers without corrupting the disposable state; stop services and remove mounts, files, timers, and records; hand off config, diagnostic timeline, commands, recovery observation, and residual capacity risk."
     },
     {
       "id": "phase-3",
       "phase_id": "P3",
       "name": "Hardening, recovery, and capstone defense",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "Hardened host runbook and capstone defense fixture; invariant is that unsafe permissions, exposure, and recovery actions fail closed while approved recovery is repeatable; run hardening, audit, normal, fault, rollback, and teardown checks with inspectable host evidence; prove the service returns to the last known-good state and no unauthorized listener or privilege remains; verify complete cleanup; hand off the runbook, audit output, exact commands, rollback trigger, and deferred production-control boundary."
     }
   ],
   "acceptance_criteria": [
@@ -50,4 +50,3 @@
   ],
   "handoff": "Pass a reproducible operational artifact to the next deployment dojo."
 }
-

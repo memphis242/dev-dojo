@@ -15,42 +15,30 @@
     {
       "id": "iac-phase-1",
       "name": "Declarative foundations",
-      "curriculum_phase_id": "iac-phase-1",
+      "phase_id": "iac-phase-1",
       "contract": "Demonstrate declarative foundations capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Declarative source, variable contract, and plan artifact; invariant is least-privilege desired state with every resource and dependency explicit; run format, validate, plan, policy, and scope checks and inspect the planned mutations; prove an unauthorized or out-of-scope plan is rejected before apply; remove plan outputs and temporary credentials; hand off source revision, plan digest, commands, approved scope, and exact apply handoff."
     },
     {
       "id": "iac-phase-2",
       "name": "State and convergence",
-      "curriculum_phase_id": "iac-phase-2",
+      "phase_id": "iac-phase-2",
       "contract": "Demonstrate state and convergence capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Versioned state backend fixture, lock record, and drift scenario; invariant is single-writer state converging to declared configuration without silent loss; run init, lock, plan, drift detection, refresh, and idempotent re-apply checks; prove state backup restore returns the fixture to the prior known-good generation; destroy disposable resources and state copies; hand off state metadata, drift diff, recovery output, commands, and deferred backend ownership."
     },
     {
       "id": "iac-phase-3",
       "name": "Platform primitives",
-      "curriculum_phase_id": "iac-phase-3",
+      "phase_id": "iac-phase-3",
       "contract": "Demonstrate platform primitives capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Platform primitive modules for network, identity, service, and storage boundaries; invariant is module outputs and permissions compose without exposing undeclared targets; run module tests, plan inspection, policy, dependency, and localhost-only integration checks; prove a failed primitive apply is rolled back or safely repaired from the last state snapshot; remove all created primitives and credentials; hand off module versions, plan/check output, recovery proof, and exact consumer contract."
     },
     {
       "id": "iac-phase-4",
       "name": "Cost, recovery, and teardown",
-      "curriculum_phase_id": "iac-phase-4",
+      "phase_id": "iac-phase-4",
       "contract": "Demonstrate cost, recovery, and teardown capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Cost and teardown policy with disposable environment, backup, and recovery runbook; invariant is bounded resource scope, spend, and recoverable state throughout the lifecycle; run cost estimate, quota, apply, failure, restore, destroy, and residue scans; prove recovery reaches the declared state and repeat teardown is idempotent; remove resources, locks, snapshots, and credentials and verify zero residue; hand off cost report, state backup, commands, recovery/rollback result, and deferred production account decision."
     }
   ],
   "acceptance_criteria": [

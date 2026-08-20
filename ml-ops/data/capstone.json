@@ -15,25 +15,25 @@
       "id": "P0",
       "phase_id": "P0",
       "name": "Foundations",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "Reproducible dataset contract, feature transform, and baseline model artifact; invariant is that versioned inputs produce the same validated features and model metadata; run schema, checksum, transform, evaluation, and localhost serving checks and inspect lineage; prove an invalid or shifted input is rejected and the prior model remains available; remove cached data and model copies; hand off dataset/model digests, metrics, commands, rejection output, and deferred data ownership."
     },
     {
       "id": "P1",
       "phase_id": "P1",
       "name": "Runtime boundaries",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "Bounded inference service and runtime configuration; invariant is that model, feature schema, resource limits, and health signals agree; run startup, readiness, representative requests, resource-limit, and malformed-input checks while inspecting logs and metrics; prove restart or model reload returns to the last valid artifact without serving partial state; stop workers and remove temporary sockets, caches, and volumes; hand off runtime config, model digest, health output, recovery proof, and exact launch command."
     },
     {
       "id": "P2",
       "phase_id": "P2",
       "name": "Promotion and failure",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "Versioned model promotion and evaluation gate with a controlled bad-model fixture; invariant is that only a compatible, quality-approved model can be promoted; run lineage, compatibility, threshold, canary, and failure checks and inspect the promotion record; prove rejection or rollback returns traffic to the prior model and preserves comparison evidence; delete disposable candidates and test data; hand off model IDs, metrics, gate output, rollback trigger/result, and residual drift risk."
     },
     {
       "id": "P3",
       "phase_id": "P3",
       "name": "Operational defense",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "ML operations defense bundle with monitoring, drift response, capacity limits, and runbook; invariant is bounded degradation with an observable recovery objective and no silent model or data mutation; run normal, drift, dependency, resource, alert, rollback, and teardown checks; prove the recovery action is idempotent and restores the approved model/feature contract; remove synthetic workloads, alerts, processes, and artifacts; hand off dashboards or reports, commands, recovery proof, rollback authority, and deferred production monitoring."
     }
   ],
   "acceptance_criteria": [

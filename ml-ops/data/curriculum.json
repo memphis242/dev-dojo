@@ -131,17 +131,17 @@
             {
               "id": "M00-E1",
               "title": "First bounded operational notebook",
-              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "brief": "Use exercises/first_lab.py to inspect model evidence and a deliberate preprocessing-version failure.",
               "steps": [
-                "Record target, owner, invariant, and cleanup.",
-                "Build the normal path.",
-                "Inject and diagnose the controlled failure.",
-                "Repair, verify, and teardown."
+                "Inspect exercises/first_lab.json and record target, owner, invariant, and cleanup.",
+                "Run python3 exercises/first_lab.py normal and record the model digest and shape evidence.",
+                "Run python3 exercises/first_lab.py failure and preserve the preprocessing diagnostic.",
+                "State the bounded repair, rerun the negative check, and verify temporary teardown."
               ],
               "checks": [
-                "Run normal and failure checks",
-                "Run a negative boundary check",
-                "Verify cleanup"
+                "Normal exits 0 and failure exits 1 with a preprocessing mismatch diagnostic",
+                "The detector binds the score to preprocessing version, input shape, and digest",
+                "Self-test verifies no listener or persistent residue"
               ],
               "submission_questions": [
                 "Why precede mutation with target and invariant?",
@@ -152,7 +152,8 @@
             }
           ],
           "required_checks": [
-            "Run supplied local success and failure fixtures, or document the exact command and expected output when a tool is unavailable.",
+            "Run python3 exercises/first_lab.py normal (exit 0), python3 exercises/first_lab.py failure (exit 1), and python3 exercises/first_lab.py self-test (exit 0).",
+            "Validate the fixture metadata with python3 -m json.tool exercises/first_lab.json.",
             "Capture target, hypothesis, command, exit status, expected versus observed evidence, repair, and cleanup.",
             "Verify repeatability, a safe negative path, and no external exposure or persistent residue."
           ],

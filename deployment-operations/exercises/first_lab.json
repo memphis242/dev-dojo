@@ -1,0 +1,12 @@
+{
+  "fixture": "L00",
+  "scenario": "a green health signal must agree with dependency evidence",
+  "commands": {
+    "normal": "python3 exercises/first_lab.py normal",
+    "failure": "python3 exercises/first_lab.py failure",
+    "self_test": "python3 exercises/first_lab.py self-test",
+    "json_check": "python3 -m json.tool exercises/first_lab.json"
+  },
+  "failure": "Health is green while the dependency timeout counter is increasing.",
+  "reference_boundary": "Treat dependency evidence as a stop signal and preserve owner, timeline, and cleanup evidence."
+}

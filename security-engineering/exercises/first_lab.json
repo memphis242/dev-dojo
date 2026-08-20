@@ -1,0 +1,12 @@
+{
+  "fixture": "L00",
+  "scenario": "authorization must check action as well as resource boundary",
+  "commands": {
+    "normal": "python3 exercises/first_lab.py normal",
+    "failure": "python3 exercises/first_lab.py failure",
+    "self_test": "python3 exercises/first_lab.py self-test",
+    "json_check": "python3 -m json.tool exercises/first_lab.json"
+  },
+  "failure": "A matching resource label incorrectly grants delete to a synthetic untrusted principal.",
+  "reference_boundary": "Require both resource scope and an explicit allowed action; keep denial evidence auditable."
+}

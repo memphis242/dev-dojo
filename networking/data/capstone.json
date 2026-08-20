@@ -16,25 +16,25 @@
       "id": "phase-0",
       "phase_id": "P0",
       "name": "Network mental models and local tools",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "Local topology diagram, addressing plan, and diagnostic command record; invariant is that every authorized path has explicit identity, scope, and observable reachability; run interface, route, socket, DNS, and localhost exposure checks and inspect packet or connection evidence; prove a bad route or bind is rejected or rolled back without widening scope; remove namespaces, links, and captures; hand off topology, commands, evidence files, rollback result, and exact next hop."
     },
     {
       "id": "phase-1",
       "phase_id": "P1",
       "name": "Transport and application protocols",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "HTTP service and transport test fixture with protocol traces; invariant is correct framing, timeout, retry, and status behavior at each boundary; run TCP/UDP or HTTP checks, malformed-request tests, timeout tests, and inspectable trace assertions; prove restart or route rollback restores the known-good request path without retry amplification; remove listeners, namespaces, and trace files; hand off fixture, traces, commands, failure diagnosis, recovery proof, and deferred production endpoint."
     },
     {
       "id": "phase-2",
       "phase_id": "P2",
       "name": "Trust, encryption, and intermediaries",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "Local certificate authority, TLS configuration, and intermediary policy; invariant is authenticated identity and least exposure through the intended proxy path; run certificate, hostname, protocol, trust, proxy, and negative handshake checks and inspect negotiated parameters; prove renewal or rollback restores the prior trusted configuration while invalid trust is rejected; remove keys, certificates, proxy processes, and sockets; hand off redacted TLS evidence, commands, rollback result, and deferred trust-root ownership."
     },
     {
       "id": "phase-3",
       "phase_id": "P3",
       "name": "Resilient topology and defense",
-      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+      "evidence": "Resilient local topology with health routing, fault injection, limits, and defense runbook; invariant is bounded blast radius and recoverable traffic under independent and correlated path failures; run normal, partition, timeout, overload, alert, failover, rollback, and teardown checks with traces and metrics; prove recovery returns traffic only to healthy authorized endpoints and remains repeatable; remove every namespace, route, listener, and capture; hand off topology, test matrix, exact commands, recovery objective/result, and residual risk."
     }
   ],
   "acceptance_criteria": [
@@ -50,4 +50,3 @@
   ],
   "handoff": "Pass a reproducible operational artifact to the next deployment dojo."
 }
-

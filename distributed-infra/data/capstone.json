@@ -15,25 +15,25 @@
       "id": "P0",
       "phase_id": "P0",
       "name": "Foundations",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "Desired-state manifest for the synthetic multi-node foundation; invariant is explicit ownership, identity, placement, and bounded scope before mutation; run schema, plan, topology, and localhost-only exposure checks and inspect desired versus observed state; prove an invalid placement or identity is rejected without mutation and restore the last valid manifest; remove nodes, state, and credentials; hand off the manifest, plan output, invariant result, rollback record, and exact next command."
     },
     {
       "id": "P1",
       "phase_id": "P1",
       "name": "Runtime boundaries",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "Runtime and service-discovery configuration for the local cluster; invariant is that readiness, identity, routing, and lifecycle ownership agree across nodes; run startup, readiness, discovery, request-path, and bounded fault checks while inspecting per-node observations; prove restart or reconciliation returns to the known-good topology without duplicate ownership; stop processes and remove listeners, networks, and state; hand off runtime config, node timeline, recovery proof, cleanup output, and deferred provider assumptions."
     },
     {
       "id": "P2",
       "phase_id": "P2",
       "name": "Promotion and failure",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "Versioned promotion plan and controlled failure drill; invariant is that only an approved generation can receive traffic and every partial rollout has a safe stop condition; run plan, compatibility, health, generation, and failure-injection checks with immutable evidence; prove abort or rollback restores the prior generation and preserves diagnostic records; delete disposable releases and snapshots; hand off release IDs, check commands, failure timeline, rollback trigger/result, and residual risk."
     },
     {
       "id": "P3",
       "phase_id": "P3",
       "name": "Operational defense",
-      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+      "evidence": "Operational defense bundle containing telemetry, limits, incident runbook, and recovery drill; invariant is measurable blast radius with bounded retries, capacity, and operator permissions; run normal, independent-fault, correlated-fault, alert, recovery, and policy checks and inspect telemetry; prove recovery meets the stated objective and repeated execution is idempotent; tear down every synthetic process, route, volume, and record; hand off the runbook, evidence bundle, exact commands, rollback authority, and unproven production dependency."
     }
   ],
   "acceptance_criteria": [

@@ -17,31 +17,31 @@
       "id": "S0",
       "title": "Deployment Operations Dojo",
       "phase_id": "P0",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Operational foundations."
+      "evidence": "Service inventory, ownership map, and baseline runbook; invariant is an authorized, observable deployment with explicit SLO and stop conditions; run inventory, health, dependency, log, metric, and localhost exposure checks; prove baseline recovery from a controlled process failure; remove synthetic service state; hand off inventory, baseline measurements, commands, recovery result, and next operator."
     },
     {
       "id": "S1",
       "title": "Deployment Operations Dojo",
       "phase_id": "P1",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Reliability controls."
+      "evidence": "Reliability policy, alert rules, limits, and fault-injection fixture; invariant is bounded degradation with alerts tied to actionable conditions; run normal, saturation, dependency, timeout, alert, and repeatability checks and inspect telemetry; prove failover or rollback restores the stated objective without retry amplification; remove synthetic alerts, workloads, and routes; hand off policy, test matrix, alert evidence, recovery proof, and escalation owner."
     },
     {
       "id": "S2",
       "title": "Deployment Operations Dojo",
       "phase_id": "P2",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Incident practice."
+      "evidence": "Incident timeline, diagnostic bundle, and bounded response runbook; invariant is read-only diagnosis before authorized mutation with complete correlation evidence; run injected incident, containment, repair, verification, and evidence-integrity checks; prove the repair is reversible and the service returns to the known-good state; clean temporary incident fixtures after export; hand off timeline, commands, decision points, rollback trigger, and unresolved risk."
     },
     {
       "id": "S3",
       "title": "Deployment Operations Dojo",
       "phase_id": "P3",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Recovery operations."
+      "evidence": "Backup/restore, failover, and rollback drill with measured RPO/RTO; invariant is recovery to an identified consistent generation without unsafe data loss; run snapshot integrity, restore, health, objective, stale-state, and repeat-run checks; prove rollback preserves the last known-good state and recovery is idempotent; delete disposable backups, processes, routes, and credentials after verification; hand off drill record, measurements, exact commands, recovery authority, and residual dependency."
     },
     {
       "id": "S4",
       "title": "Deployment Operations Dojo",
       "phase_id": "P4",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Operational defense."
+      "evidence": "Complete defense package combining access policy, observability, capacity, incident, and recovery controls; invariant is bounded blast radius with auditable operators and repeatable recovery; run clean, degraded, unauthorized, correlated-fault, rollback, and teardown checks; prove the production-shaped service returns within the declared objective and no unsafe change survives; verify all synthetic resources are gone; hand off the package, evidence index, exact commands, rollback owner, and explicit deferred decisions."
     }
   ],
   "acceptance_criteria": [

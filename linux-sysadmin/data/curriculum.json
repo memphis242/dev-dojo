@@ -133,17 +133,17 @@
               "title": "First safe diagnostic notebook",
               "brief": "Demonstrate an inspect-change-verify-teardown loop.",
               "steps": [
-                "Create a disposable workspace.",
-                "Record target, starting state, hypothesis, command, expected and observed result, and cleanup.",
-                "Run identity checks, make one harmless fixture change, and verify it.",
-                "Run one malformed command, explain its diagnostic, then execute cleanup."
+                "Read exercises/first-lab.sh and predict the bounded normal and rejected target paths.",
+                "Run the normal and failure modes, recording target, hypothesis, command, exit status, expected and observed result.",
+                "Run the detector mode and explain why the traversal target must be rejected before mutation.",
+                "Run self-test and record its verified temporary cleanup evidence."
               ],
               "checks": [
-                "test -d /tmp",
-                "id",
-                "pwd",
-                "sh -n exercises/first-lab.sh 2>/dev/null || true",
-                "test -f exercises/first-lab.sh"
+                "sh -n exercises/first-lab.sh",
+                "sh exercises/first-lab.sh normal",
+                "! sh exercises/first-lab.sh failure",
+                "sh exercises/first-lab.sh detect ../outside.txt",
+                "sh exercises/first-lab.sh self-test"
               ],
               "submission_questions": [
                 "Why must target identification precede mutation?",
@@ -154,7 +154,7 @@
             }
           ],
           "required_checks": [
-            "Run supplied local success and failure fixtures, or document the exact command and expected output when a tool is unavailable.",
+            "Run sh exercises/first-lab.sh normal, ! sh exercises/first-lab.sh failure, and sh exercises/first-lab.sh self-test.",
             "Capture target, hypothesis, command, exit status, expected versus observed evidence, repair, and cleanup.",
             "Verify repeatability, a safe negative path, and no external exposure or persistent residue."
           ],

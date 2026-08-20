@@ -16,25 +16,25 @@
       "id": "S0",
       "title": "Phase 0",
       "phase_id": "P0",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "Container build context and minimal image manifest; invariant is a reproducible, non-privileged image with declared inputs; run the build, inspect layers and config, and exercise the localhost health check; prove rollback to the prior image after a controlled start failure; remove images, containers, networks, and volumes; hand off the digest, commands, check output, rollback result, and deferred runtime ownership."
     },
     {
       "id": "S1",
       "title": "Phase 1",
       "phase_id": "P1",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "Containerized service definition and local compose or runner configuration; invariant is that declared mounts, ports, user, and dependencies match the bounded service contract; run config validation, a clean start, and an inspectable readiness check, then inject a dependency or readiness failure; prove restart or rollback restores the last known-good service; remove disposable runtime resources; hand off the definition, inspect output, failure log, recovery proof, and exact run command."
     },
     {
       "id": "S2",
       "title": "Phase 2",
       "phase_id": "P2",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "Hardened image and runtime security report; invariant is least privilege with no secret or public bind leakage; run image policy, filesystem, user, capability, and localhost exposure checks and inspect the resulting metadata; prove the rejected unsafe change leaves the known-good workload intact; clean temporary credentials and artifacts; hand off the policy report, negative-test output, approved digest, and residual risk."
     },
     {
       "id": "S3",
       "title": "Phase 3",
       "phase_id": "P3",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "End-to-end disposable container deployment bundle and runbook; invariant is repeatable startup, observable failure, bounded recovery, and clean teardown; run setup, normal request, controlled fault, rollback, and teardown checks from an empty workspace; prove the recovered digest and service behavior match the acceptance contract; verify no container, listener, volume, or network remains; hand off the bundle, evidence directory, commands, rollback trigger, and deferred platform decision."
     }
   ],
   "acceptance_criteria": [

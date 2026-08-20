@@ -17,25 +17,25 @@
       "id": "S0",
       "title": "Security Engineering Dojo",
       "phase_id": "P0",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Foundations and boundaries."
+      "evidence": "Threat model, asset/data-flow map, and authorization boundary; invariant is least privilege with every protected asset and trust transition named; run schema, secret-scan, permission, localhost exposure, and negative-access checks; prove an unsafe boundary change is rejected and restore the prior policy; remove synthetic identities and secrets; hand off threat model, check output, rollback record, exact policy command, and residual assumption."
     },
     {
       "id": "S1",
       "title": "Security Engineering Dojo",
       "phase_id": "P1",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Controls and evidence."
+      "evidence": "Implemented security controls with redacted audit and provenance evidence; invariant is that approved requests are attributable while unauthorized or malformed requests fail closed; run control, logging, integrity, dependency, and negative-path checks and inspect evidence for leakage; prove control rollback restores the prior safe policy without erasing audit history; remove test credentials and artifacts; hand off control config, audit bundle, commands, rollback result, and deferred provider ownership."
     },
     {
       "id": "S2",
       "title": "Security Engineering Dojo",
       "phase_id": "P2",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Adversarial response."
+      "evidence": "Local adversarial fixture, detection rule, containment plan, and incident timeline; invariant is bounded blast radius with read-only diagnosis before authorized repair; run benign attack simulations, detection, alert, containment, recovery, and repeat-run checks; prove the compromised fixture is isolated and the known-good release/policy is restored; destroy synthetic attacker state and credentials; hand off timeline, indicators, commands, recovery proof, and residual detection gap."
     },
     {
       "id": "S3",
       "title": "Security Engineering Dojo",
       "phase_id": "P3",
-      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Defense and handoff."
+      "evidence": "Capstone security package with policy-as-code, evidence index, recovery runbook, and handoff checklist; invariant is auditable defense with no unauthorized target, secret, or irreversible mutation; run clean, policy-negative, dependency, incident, rollback, and teardown checks; prove recovery is repeatable and preserves required evidence while invalid changes fail closed; remove every synthetic identity, listener, file, and credential; hand off package, exact validation commands, rollback authority, residual risk, and deferred security decision."
     }
   ],
   "acceptance_criteria": [

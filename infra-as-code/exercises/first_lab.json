@@ -1,0 +1,12 @@
+{
+  "fixture": "iac-01",
+  "scenario": "identity drift must stop a destructive plan",
+  "commands": {
+    "normal": "python3 exercises/first_lab.py normal",
+    "failure": "python3 exercises/first_lab.py failure",
+    "self_test": "python3 exercises/first_lab.py self-test",
+    "json_check": "python3 -m json.tool exercises/first_lab.json"
+  },
+  "failure": "Observed identity svc-b causes a proposed delete-and-create action.",
+  "reference_boundary": "Reject identity drift before any mutation and verify disposable temporary cleanup."
+}

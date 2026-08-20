@@ -15,42 +15,30 @@
     {
       "id": "cd-phase-1",
       "name": "Delivery foundations",
-      "curriculum_phase_id": "cd-phase-1",
+      "phase_id": "cd-phase-1",
       "contract": "Demonstrate delivery foundations capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Repository workflow and reproducible build artifact; invariant is one deterministic build from declared source and dependencies; run clean checkout, build, unit, provenance, and localhost smoke checks and inspect the immutable artifact digest; prove a failed build cannot advance and the last approved artifact remains selectable; remove workspaces and temporary credentials; hand off source revision, digest, commands, gate output, and exact promotion input."
     },
     {
       "id": "cd-phase-2",
       "name": "Artifact integrity",
-      "curriculum_phase_id": "cd-phase-2",
+      "phase_id": "cd-phase-2",
       "contract": "Demonstrate artifact integrity capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Signed artifact, SBOM, provenance record, and policy fixture; invariant is that the promoted digest is traceable, compatible, and policy-approved; run signature, checksum, dependency, license, compatibility, and tamper-negative checks; prove a rejected artifact leaves the prior release untouched and rollback uses its recorded digest; remove disposable registries and signing material; hand off attestations, check output, approved digest, rollback proof, and deferred trust authority."
     },
     {
       "id": "cd-phase-3",
       "name": "Promotion and compatibility",
-      "curriculum_phase_id": "cd-phase-3",
+      "phase_id": "cd-phase-3",
       "contract": "Demonstrate promotion and compatibility capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Promotion plan with staged environment configuration and compatibility contract; invariant is that only a healthy compatible generation receives traffic; run migration/schema, config, canary, health, and promotion checks while inspecting release state; prove an injected rollout failure aborts or rolls back to the prior digest with evidence preserved; remove preview environments and temporary routes; hand off release IDs, commands, observed metrics, rollback trigger/result, and exact next gate."
     },
     {
       "id": "cd-phase-4",
       "name": "Rollback and delivery defense",
-      "curriculum_phase_id": "cd-phase-4",
+      "phase_id": "cd-phase-4",
       "contract": "Demonstrate rollback and delivery defense capability.",
-      "evidence": [
-        "Passing phase checks",
-        "Bounded artifact, plan, or recovery record."
-      ]
+      "evidence": "Rollback runbook and delivery-defense fixture covering failed deployment, unauthorized promotion, and recovery; invariant is bounded blast radius with an auditable, idempotent rollback; run normal, gate rejection, partial rollout, rollback, repeat-run, and teardown checks; prove service behavior and artifact digest return to the known-good release; delete disposable environments, credentials, and logs only after export; hand off runbook, evidence bundle, rollback authority, cleanup result, and residual production risk."
     }
   ],
   "acceptance_criteria": [

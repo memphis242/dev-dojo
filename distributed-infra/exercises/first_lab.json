@@ -1,1 +1,12 @@
-{}
+{
+  "fixture": "D00",
+  "scenario": "replica readiness must include generation freshness",
+  "commands": {
+    "normal": "python3 exercises/first_lab.py normal",
+    "failure": "python3 exercises/first_lab.py failure",
+    "self_test": "python3 exercises/first_lab.py self-test",
+    "json_check": "python3 -m json.tool exercises/first_lab.json"
+  },
+  "failure": "All replicas appear ready while one observed generation is stale.",
+  "reference_boundary": "Compare intended and observed generation before treating readiness as healthy."
+}

@@ -1,1 +1,12 @@
-{}
+{
+  "fixture": "M00",
+  "scenario": "model evidence must bind scores to preprocessing and artifact digest",
+  "commands": {
+    "normal": "python3 exercises/first_lab.py normal",
+    "failure": "python3 exercises/first_lab.py failure",
+    "self_test": "python3 exercises/first_lab.py self-test",
+    "json_check": "python3 -m json.tool exercises/first_lab.json"
+  },
+  "failure": "The score is produced with preprocessing v1 while the evidence contract requires v2.",
+  "reference_boundary": "Verify preprocessing version, input shape, and model digest before accepting a score."
+}

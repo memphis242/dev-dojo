@@ -16,25 +16,25 @@
       "id": "S0",
       "title": "Phase 0",
       "phase_id": "P0",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "Schema and migration set for the bounded service; invariant is deterministic, backward-compatible initialization with declared ownership and constraints; run migrations from empty state, validate schema and constraints, and inspect the migration plan; prove rollback or restore to the prior schema on a disposable database; drop the database and remove credentials; hand off migration IDs, schema inspection, commands, rollback output, and deferred production engine choice."
     },
     {
       "id": "S1",
       "title": "Phase 1",
       "phase_id": "P1",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "Repository and transaction implementation with deterministic fixtures; invariant is atomic commit or no visible partial write under the declared isolation boundary; run read/write, constraint, concurrency, and injected-failure checks and inspect transaction logs; prove recovery leaves committed records consistent and retries do not duplicate them; reset disposable data; hand off code, fixture seed, query/check output, recovery proof, and ownership boundary."
     },
     {
       "id": "S2",
       "title": "Phase 2",
       "phase_id": "P2",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "Backup, restore, and retention procedure with a checksum-bearing dump; invariant is that only an identified consistent snapshot is restored within the stated loss budget; run dump integrity, restore-to-empty, checksum, row-count, and negative stale-snapshot checks; prove rollback preserves the pre-failure backup and restored state is usable; remove dumps and temporary database files; hand off snapshot metadata, commands, measured recovery result, and residual durability risk."
     },
     {
       "id": "S3",
       "title": "Phase 3",
       "phase_id": "P3",
-      "evidence": "Acceptance and failure evidence."
+      "evidence": "Capstone database adapter, operational checks, and recovery runbook; invariant is bounded access, observable health, consistent state, and repeatable teardown; run clean setup, normal workload, fault injection, restore or rollback, and inspect open connections and schema state; prove the recovered service satisfies the data contract without unsafe mutation; destroy all disposable databases and secrets; hand off adapter contract, evidence bundle, exact commands, recovery trigger, and deferred scaling decision."
     }
   ],
   "acceptance_criteria": [
