@@ -108,19 +108,23 @@
           "teaching": [
             {
               "title": "Mental model",
-              "body": "Treat continuous-deployment as a control loop: intent becomes a reviewed change, a verified intermediate, and an observable result. Each boundary needs an input, invariant, and failure response."
+              "body": "Delivery as a control loop is an evidence contract: define intended state, boundary, invariant, observation, and authorized mutation before acting. Keep the first experiment local and disposable so failure is reversible."
             },
             {
-              "title": "Guided example",
-              "body": "Build a tiny synthetic fixture with one success and one deliberate failure. Record command, input digest, output, and diagnostic."
+              "title": "Guided safe example",
+              "body": "Build a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation in a temporary directory with synthetic inputs. Predict normal and negative outcomes, then capture commands, exit statuses, output, and an input or artifact identifier. Never use production credentials, public targets, or irreversible resources."
             },
             {
-              "title": "Failure boundary",
-              "body": "A test double teaches sequencing and evidence, but does not prove provider, network, registry, or production behavior."
+              "title": "Diagnostics",
+              "body": "Start with read-only observations and compare expected with observed state at the earliest boundary. Use python3, the local fixture runner, sha256sum or hashlib, and diff; preserve the exact diagnostic, separate symptom from cause, and add a negative invariant check."
             },
             {
-              "title": "Transfer",
-              "body": "Name the smallest capstone slice rebuildable from source and identify the observation that would stop it."
+              "title": "Recovery and cleanup",
+              "body": "When the supplied failure appears, stop mutation, preserve evidence, apply the smallest repair, and rerun success and failure checks. Remove only the disposable fixture, verify no process, file, state record, or local listener remains, and record cleanup."
+            },
+            {
+              "title": "Analogy limits and capstone transfer",
+              "body": "A software-engineering test analogy helps, but delivery as a control loop also depends on identity, external state, permissions, timing, and recovery boundaries a unit test cannot model. Transfer only this evidence loop to the release pipeline that promotes and rolls back without rebuilding; defer provider, production, distributed, or destructive operations."
             }
           ],
           "exercises": [
@@ -200,9 +204,9 @@
             }
           ],
           "required_checks": [
-            "Run supplied success and failure fixtures.",
-            "Record commands, outputs, and artifact or plan identifiers.",
-            "Confirm scope, safety, and cleanup."
+            "Run supplied local success and failure fixtures, or document the exact command and expected output when a tool is unavailable.",
+            "Capture target, hypothesis, command, exit status, expected versus observed evidence, repair, and cleanup.",
+            "Verify repeatability, a safe negative path, and no external exposure or persistent residue."
           ],
           "mastery_gate": "All required questions are correct, checks pass, score is at least 70 percent, and no critical misconception remains.",
           "practice_intensity": "standard",
@@ -219,40 +223,40 @@
           },
           "practice_prompts": {
             "conceptual": [
-              "Explain the invariant for Delivery as a control loop using commit, test, artifact, deploy, observe and identify where a common analogy fails. Construct conceptual evidence for scenario 1.",
-              "Predict the observable result when commit, test, artifact, deploy, observe changes but its dependent boundary does not. Construct conceptual evidence for scenario 2.",
-              "Diagnose a superficially successful Delivery as a control loop that violates its safety contract. Construct conceptual evidence for scenario 3.",
-              "Explain the flow from commit, test, artifact, deploy, observe input to verified outcome and its stop condition. Construct conceptual evidence for scenario 4."
+              "Predict the observed result when the normal path for a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation is run twice; name the invariant that must remain unchanged.",
+              "Explain the difference between an observed fact, a hypothesis, and an authorized mutation while inspecting delivery as a control loop.",
+              "Draw the evidence boundary for delivery as a control loop and state which signal would make you stop before changing state.",
+              "Explain where the software-engineering analogy of a local unit test stops being valid for delivery as a control loop, especially around external state and cleanup."
             ],
             "implementation": [
-              "Explain the invariant for Delivery as a control loop using commit, test, artifact, deploy, observe and identify where a common analogy fails. Construct implementation evidence for scenario 1.",
-              "Predict the observable result when commit, test, artifact, deploy, observe changes but its dependent boundary does not. Construct implementation evidence for scenario 2.",
-              "Diagnose a superficially successful Delivery as a control loop that violates its safety contract. Construct implementation evidence for scenario 3.",
-              "Explain the flow from commit, test, artifact, deploy, observe input to verified outcome and its stop condition. Construct implementation evidence for scenario 4."
+              "Create a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation; include the target, owner, invariant, expected result, observed result, and explicit cleanup in the artifact.",
+              "Add a negative check to a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation that proves the unsafe or invalid case is rejected without touching an external target.",
+              "Make a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation repeatable from an empty temporary directory and record the command, exit status, and relevant output.",
+              "Extend a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation with one bounded recovery action and show evidence that the post-recovery state matches the stated invariant."
             ],
             "behavior_debug": [
-              "Explain the invariant for Delivery as a control loop using commit, test, artifact, deploy, observe and identify where a common analogy fails. Construct behavior_debug evidence for scenario 1.",
-              "Predict the observable result when commit, test, artifact, deploy, observe changes but its dependent boundary does not. Construct behavior_debug evidence for scenario 2.",
-              "Diagnose a superficially successful Delivery as a control loop that violates its safety contract. Construct behavior_debug evidence for scenario 3.",
-              "Explain the flow from commit, test, artifact, deploy, observe input to verified outcome and its stop condition. Construct behavior_debug evidence for scenario 4."
+              "Run the supplied failure: a supplied fixture that marks deployment successful without checking the artifact digest. Separate symptom from cause, identify the first trustworthy observation, and propose one bounded repair.",
+              "Compare the expected and observed outputs from python3, the local fixture runner, sha256sum or hashlib, and diff; identify which boundary is wrong and what evidence would confirm the diagnosis.",
+              "Diagnose a fixture that reports success but violates its contract for delivery as a control loop; add a check that exposes the mismatch.",
+              "After repairing the supplied behavior failure for delivery as a control loop, repeat the negative test and explain why the failure cannot silently recur."
             ],
             "execution_repair": [
-              "Explain the invariant for Delivery as a control loop using commit, test, artifact, deploy, observe and identify where a common analogy fails. Construct execution_repair evidence for scenario 1.",
-              "Predict the observable result when commit, test, artifact, deploy, observe changes but its dependent boundary does not. Construct execution_repair evidence for scenario 2.",
-              "Diagnose a superficially successful Delivery as a control loop that violates its safety contract. Construct execution_repair evidence for scenario 3.",
-              "Explain the flow from commit, test, artifact, deploy, observe input to verified outcome and its stop condition. Construct execution_repair evidence for scenario 4."
+              "Repair the supplied command or configuration so python3, the local fixture runner, sha256sum or hashlib, and diff runs locally and safely; capture the original diagnostic and the corrected exit status.",
+              "Given a malformed delivery as a control loop fixture, identify the exact parser, validation, or startup error, make the smallest repair, and rerun the check.",
+              "Write the command sequence that validates inputs before mutation for delivery as a control loop; include a safe failure path and cleanup command.",
+              "Recover from a failed local run of a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation without reusing stale state; show how you identify and remove only the disposable residue."
             ],
             "static_analysis": [
-              "Explain the invariant for Delivery as a control loop using commit, test, artifact, deploy, observe and identify where a common analogy fails. Construct static_analysis evidence for scenario 1.",
-              "Predict the observable result when commit, test, artifact, deploy, observe changes but its dependent boundary does not. Construct static_analysis evidence for scenario 2.",
-              "Diagnose a superficially successful Delivery as a control loop that violates its safety contract. Construct static_analysis evidence for scenario 3.",
-              "Explain the flow from commit, test, artifact, deploy, observe input to verified outcome and its stop condition. Construct static_analysis evidence for scenario 4."
+              "Repair this supplied finding: a policy finding for a mutable latest artifact tag or a missing failed-test gate. Show the corrected local artifact and the command or documentary check that verifies it.",
+              "Inspect a local Python standard-library pipeline fixture that records source digest, test result, artifact digest, deployment decision, and observation for an unquoted, unbounded, or ambiguous target; document the finding, patch it, and rerun the relevant static check.",
+              "Add a documentation or policy check that prevents the most dangerous misuse of delivery as a control loop; state what it cannot detect.",
+              "Review the final artifact for least privilege, reproducibility, and cleanup; record one finding, its repair, and the evidence of closure."
             ],
             "application": [
-              "Explain the invariant for Delivery as a control loop using commit, test, artifact, deploy, observe and identify where a common analogy fails. Construct application evidence for scenario 1.",
-              "Predict the observable result when commit, test, artifact, deploy, observe changes but its dependent boundary does not. Construct application evidence for scenario 2.",
-              "Diagnose a superficially successful Delivery as a control loop that violates its safety contract. Construct application evidence for scenario 3.",
-              "Explain the flow from commit, test, artifact, deploy, observe input to verified outcome and its stop condition. Construct application evidence for scenario 4."
+              "Transfer delivery as a control loop to the release pipeline that promotes and rolls back without rebuilding: define one local disposable slice, its owner and trust boundary, and the evidence required before handoff.",
+              "Design a capstone-adjacent failure drill for the release pipeline that promotes and rolls back without rebuilding using only local synthetic inputs; state the stop condition and recovery evidence.",
+              "Produce a short runbook for the release pipeline that promotes and rolls back without rebuilding that uses the delivery as a control loop mental model and explicitly defers constructs not taught in this lesson.",
+              "Explain how your local artifact would change at the capstone boundary, and identify one assumption that must be revalidated before any real deployment."
             ]
           }
         },

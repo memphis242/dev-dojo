@@ -108,24 +108,24 @@
           "capstone_connection": "This lesson contributes relational modeling and data boundaries to the databases local capstone.",
           "teaching": [
             {
-              "title": "Boundary mental model",
-              "body": "A database owns durable facts behind a schema and transaction boundary; it is not merely a dictionary."
+              "title": "Mental model",
+              "body": "Relational modeling and data boundaries is an evidence contract: define intended state, boundary, invariant, observation, and authorized mutation before acting. Keep the first experiment local and disposable so failure is reversible."
             },
             {
-              "title": "Safe local loop",
-              "body": "Use synthetic data, apply a schema, test success and rollback, inspect state, and reset deliberately."
+              "title": "Guided safe example",
+              "body": "Build a local SQLite schema with a primary key, foreign key, and transaction rollback fixture in a temporary directory with synthetic inputs. Predict normal and negative outcomes, then capture commands, exit statuses, output, and an input or artifact identifier. Never use production credentials, public targets, or irreversible resources."
             },
             {
-              "title": "Failure evidence",
-              "body": "Predict before running, capture commands and results, and include a negative test."
+              "title": "Diagnostics",
+              "body": "Start with read-only observations and compare expected with observed state at the earliest boundary. Use sqlite3 or the supplied Python sqlite3 fixture, .schema, SELECT, BEGIN, ROLLBACK, and PRAGMA foreign_keys; preserve the exact diagnostic, separate symptom from cause, and add a negative invariant check."
             },
             {
-              "title": "Destination connection",
-              "body": "Own migrations, transactions, backup, restore, RPO, and RTO; coordinated service recovery is later."
+              "title": "Recovery and cleanup",
+              "body": "When the supplied failure appears, stop mutation, preserve evidence, apply the smallest repair, and rerun success and failure checks. Remove only the disposable fixture, verify no process, file, state record, or local listener remains, and record cleanup."
             },
             {
-              "title": "Guided example",
-              "body": "Name inputs, outputs, invariants, and the first diagnostic boundary."
+              "title": "Analogy limits and capstone transfer",
+              "body": "A software-engineering test analogy helps, but relational modeling and data boundaries also depends on identity, external state, permissions, timing, and recovery boundaries a unit test cannot model. Transfer only this evidence loop to the persistent-data contract and measured restore evidence; defer provider, production, distributed, or destructive operations."
             }
           ],
           "exercises": [
@@ -189,10 +189,9 @@
             }
           ],
           "required_checks": [
-            "fixture validation",
-            "behavior check",
-            "failure-path check",
-            "static or documentation check"
+            "Run supplied local success and failure fixtures, or document the exact command and expected output when a tool is unavailable.",
+            "Capture target, hypothesis, command, exit status, expected versus observed evidence, repair, and cleanup.",
+            "Verify repeatability, a safe negative path, and no external exposure or persistent residue."
           ],
           "mastery_gate": [
             "All checks pass",
@@ -211,40 +210,40 @@
           },
           "practice_prompts": {
             "conceptual": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Predict the observed result when the normal path for a local SQLite schema with a primary key, foreign key, and transaction rollback fixture is run twice; name the invariant that must remain unchanged.",
+              "Explain the difference between an observed fact, a hypothesis, and an authorized mutation while inspecting relational modeling and data boundaries.",
+              "Draw the evidence boundary for relational modeling and data boundaries and state which signal would make you stop before changing state.",
+              "Explain where the software-engineering analogy of a local unit test stops being valid for relational modeling and data boundaries, especially around external state and cleanup."
             ],
             "implementation": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Create a local SQLite schema with a primary key, foreign key, and transaction rollback fixture; include the target, owner, invariant, expected result, observed result, and explicit cleanup in the artifact.",
+              "Add a negative check to a local SQLite schema with a primary key, foreign key, and transaction rollback fixture that proves the unsafe or invalid case is rejected without touching an external target.",
+              "Make a local SQLite schema with a primary key, foreign key, and transaction rollback fixture repeatable from an empty temporary directory and record the command, exit status, and relevant output.",
+              "Extend a local SQLite schema with a primary key, foreign key, and transaction rollback fixture with one bounded recovery action and show evidence that the post-recovery state matches the stated invariant."
             ],
             "behavior_debug": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Run the supplied failure: a supplied SQLite insert that reports an error after a transaction has partially changed an unchecked table. Separate symptom from cause, identify the first trustworthy observation, and propose one bounded repair.",
+              "Compare the expected and observed outputs from sqlite3 or the supplied Python sqlite3 fixture, .schema, SELECT, BEGIN, ROLLBACK, and PRAGMA foreign_keys; identify which boundary is wrong and what evidence would confirm the diagnosis.",
+              "Diagnose a fixture that reports success but violates its contract for relational modeling and data boundaries; add a check that exposes the mismatch.",
+              "After repairing the supplied behavior failure for relational modeling and data boundaries, repeat the negative test and explain why the failure cannot silently recur."
             ],
             "execution_repair": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Repair the supplied command or configuration so sqlite3 or the supplied Python sqlite3 fixture, .schema, SELECT, BEGIN, ROLLBACK, and PRAGMA foreign_keys runs locally and safely; capture the original diagnostic and the corrected exit status.",
+              "Given a malformed relational modeling and data boundaries fixture, identify the exact parser, validation, or startup error, make the smallest repair, and rerun the check.",
+              "Write the command sequence that validates inputs before mutation for relational modeling and data boundaries; include a safe failure path and cleanup command.",
+              "Recover from a failed local run of a local SQLite schema with a primary key, foreign key, and transaction rollback fixture without reusing stale state; show how you identify and remove only the disposable residue."
             ],
             "static_analysis": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Repair this supplied finding: a schema review finding for a nullable identity column or missing foreign-key enforcement. Show the corrected local artifact and the command or documentary check that verifies it.",
+              "Inspect a local SQLite schema with a primary key, foreign key, and transaction rollback fixture for an unquoted, unbounded, or ambiguous target; document the finding, patch it, and rerun the relevant static check.",
+              "Add a documentation or policy check that prevents the most dangerous misuse of relational modeling and data boundaries; state what it cannot detect.",
+              "Review the final artifact for least privilege, reproducibility, and cleanup; record one finding, its repair, and the evidence of closure."
             ],
             "application": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Transfer relational modeling and data boundaries to the persistent-data contract and measured restore evidence: define one local disposable slice, its owner and trust boundary, and the evidence required before handoff.",
+              "Design a capstone-adjacent failure drill for the persistent-data contract and measured restore evidence using only local synthetic inputs; state the stop condition and recovery evidence.",
+              "Produce a short runbook for the persistent-data contract and measured restore evidence that uses the relational modeling and data boundaries mental model and explicitly defers constructs not taught in this lesson.",
+              "Explain how your local artifact would change at the capstone boundary, and identify one assumption that must be revalidated before any real deployment."
             ]
           }
         },

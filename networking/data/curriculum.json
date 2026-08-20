@@ -107,21 +107,24 @@
           "capstone_connection": "Feeds phase 0 by making interfaces, addressing, and safe packet observation independently verifiable.",
           "teaching": [
             {
-              "title": "Authorized lab boundary",
-              "body": "Work only on disposable local systems or explicitly authorized lab targets. Identify target, owner, rollback path, and cleanup before mutation. Never use production credentials or public scans."
+              "title": "Mental model",
+              "body": "Interfaces, addressing, and safe packet observation is an evidence contract: define intended state, boundary, invariant, observation, and authorized mutation before acting. Keep the first experiment local and disposable so failure is reversible."
             },
             {
-              "title": "Read-only first",
-              "body": "Diagnosis starts with observation: establish identity, current directory, process and network context, and relevant logs before changing state."
+              "title": "Guided safe example",
+              "body": "Build a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name in a temporary directory with synthetic inputs. Predict normal and negative outcomes, then capture commands, exit statuses, output, and an input or artifact identifier. Never use production credentials, public targets, or irreversible resources."
             },
             {
-              "title": "Evidence loop",
-              "body": "Write a hypothesis, bounded action, expected observation, and recovery action. Capture exact commands and exit status."
+              "title": "Diagnostics",
+              "body": "Start with read-only observations and compare expected with observed state at the earliest boundary. Use ip addr show, ip route show, getent hosts localhost, and curl --max-time 2; preserve the exact diagnostic, separate symptom from cause, and add a negative invariant check."
             },
             {
-              "title": "Guided command pattern",
-              "body": "Use strict quoting, explicit paths, and a cleanup trap in a disposable workspace.",
-              "code": "set -eu\nworkdir=\"$(mktemp -d)\"\ncleanup() { rm -rf -- \"$workdir\"; }\ntrap cleanup EXIT\nprintf \"%s\\n\" target hypothesis check teardown > \"$workdir/runbook.txt\"\ncat \"$workdir/runbook.txt\""
+              "title": "Recovery and cleanup",
+              "body": "When the supplied failure appears, stop mutation, preserve evidence, apply the smallest repair, and rerun success and failure checks. Remove only the disposable fixture, verify no process, file, state record, or local listener remains, and record cleanup."
+            },
+            {
+              "title": "Analogy limits and capstone transfer",
+              "body": "A software-engineering test analogy helps, but interfaces, addressing, and safe packet observation also depends on identity, external state, permissions, timing, and recovery boundaries a unit test cannot model. Transfer only this evidence loop to the diagnosable HTTP and TLS topology; defer provider, production, distributed, or destructive operations."
             }
           ],
           "exercises": [
@@ -151,9 +154,9 @@
             }
           ],
           "required_checks": [
-            "Run supplied checks and capture output.",
-            "Explain expected invariant and observed evidence.",
-            "Verify cleanup and leave no external exposure."
+            "Run supplied local success and failure fixtures, or document the exact command and expected output when a tool is unavailable.",
+            "Capture target, hypothesis, command, exit status, expected versus observed evidence, repair, and cleanup.",
+            "Verify repeatability, a safe negative path, and no external exposure or persistent residue."
           ],
           "mastery_gate": [
             "All required checks pass.",
@@ -173,40 +176,40 @@
           },
           "practice_prompts": {
             "conceptual": [
-              "Interfaces, addressing, and safe packet observation: Explain and predict the mental model. Construct response 1 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Explain and predict the mental model. Construct response 2 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Explain and predict the mental model. Construct response 3 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Explain and predict the mental model. Construct response 4 using supplied lab context."
+              "Predict the observed result when the normal path for a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name is run twice; name the invariant that must remain unchanged.",
+              "Explain the difference between an observed fact, a hypothesis, and an authorized mutation while inspecting interfaces, addressing, and safe packet observation.",
+              "Draw the evidence boundary for interfaces, addressing, and safe packet observation and state which signal would make you stop before changing state.",
+              "Explain where the software-engineering analogy of a local unit test stops being valid for interfaces, addressing, and safe packet observation, especially around external state and cleanup."
             ],
             "implementation": [
-              "Interfaces, addressing, and safe packet observation: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+              "Create a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name; include the target, owner, invariant, expected result, observed result, and explicit cleanup in the artifact.",
+              "Add a negative check to a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name that proves the unsafe or invalid case is rejected without touching an external target.",
+              "Make a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name repeatable from an empty temporary directory and record the command, exit status, and relevant output.",
+              "Extend a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name with one bounded recovery action and show evidence that the post-recovery state matches the stated invariant."
             ],
             "behavior_debug": [
-              "Interfaces, addressing, and safe packet observation: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+              "Run the supplied failure: a supplied localhost HTTP fixture reached through the wrong loopback address and port. Separate symptom from cause, identify the first trustworthy observation, and propose one bounded repair.",
+              "Compare the expected and observed outputs from ip addr show, ip route show, getent hosts localhost, and curl --max-time 2; identify which boundary is wrong and what evidence would confirm the diagnosis.",
+              "Diagnose a fixture that reports success but violates its contract for interfaces, addressing, and safe packet observation; add a check that exposes the mismatch.",
+              "After repairing the supplied behavior failure for interfaces, addressing, and safe packet observation, repeat the negative test and explain why the failure cannot silently recur."
             ],
             "execution_repair": [
-              "Interfaces, addressing, and safe packet observation: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+              "Repair the supplied command or configuration so ip addr show, ip route show, getent hosts localhost, and curl --max-time 2 runs locally and safely; capture the original diagnostic and the corrected exit status.",
+              "Given a malformed interfaces, addressing, and safe packet observation fixture, identify the exact parser, validation, or startup error, make the smallest repair, and rerun the check.",
+              "Write the command sequence that validates inputs before mutation for interfaces, addressing, and safe packet observation; include a safe failure path and cleanup command.",
+              "Recover from a failed local run of a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name without reusing stale state; show how you identify and remove only the disposable residue."
             ],
             "static_analysis": [
-              "Interfaces, addressing, and safe packet observation: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+              "Repair this supplied finding: a capture policy finding that targets a public interface instead of loopback. Show the corrected local artifact and the command or documentary check that verifies it.",
+              "Inspect a local network inventory notebook using ip addr, ip route, and getent against loopback or an authorized local name for an unquoted, unbounded, or ambiguous target; document the finding, patch it, and rerun the relevant static check.",
+              "Add a documentation or policy check that prevents the most dangerous misuse of interfaces, addressing, and safe packet observation; state what it cannot detect.",
+              "Review the final artifact for least privilege, reproducibility, and cleanup; record one finding, its repair, and the evidence of closure."
             ],
             "application": [
-              "Interfaces, addressing, and safe packet observation: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
-              "Interfaces, addressing, and safe packet observation: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+              "Transfer interfaces, addressing, and safe packet observation to the diagnosable HTTP and TLS topology: define one local disposable slice, its owner and trust boundary, and the evidence required before handoff.",
+              "Design a capstone-adjacent failure drill for the diagnosable HTTP and TLS topology using only local synthetic inputs; state the stop condition and recovery evidence.",
+              "Produce a short runbook for the diagnosable HTTP and TLS topology that uses the interfaces, addressing, and safe packet observation mental model and explicitly defers constructs not taught in this lesson.",
+              "Explain how your local artifact would change at the capstone boundary, and identify one assumption that must be revalidated before any real deployment."
             ]
           }
         },

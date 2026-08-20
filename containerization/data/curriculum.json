@@ -108,24 +108,24 @@
           "capstone_connection": "This lesson contributes local process boundaries and container vocabulary to the containerization local capstone.",
           "teaching": [
             {
-              "title": "Boundary mental model",
-              "body": "A container is an isolated process sharing the host kernel; it is not a virtual machine."
+              "title": "Mental model",
+              "body": "Local process boundaries and container vocabulary is an evidence contract: define intended state, boundary, invariant, observation, and authorized mutation before acting. Keep the first experiment local and disposable so failure is reversible."
             },
             {
-              "title": "Safe local loop",
-              "body": "Inspect context, build, run, observe, and remove a disposable artifact."
+              "title": "Guided safe example",
+              "body": "Build a disposable local image fixture with a declared command, non-root user, and bounded output in a temporary directory with synthetic inputs. Predict normal and negative outcomes, then capture commands, exit statuses, output, and an input or artifact identifier. Never use production credentials, public targets, or irreversible resources."
             },
             {
-              "title": "Failure evidence",
-              "body": "Predict before running, capture commands and results, and include a negative test."
+              "title": "Diagnostics",
+              "body": "Start with read-only observations and compare expected with observed state at the earliest boundary. Use the available local container inspection, build, run, logs, and remove commands documented by the fixture; preserve the exact diagnostic, separate symptom from cause, and add a negative invariant check."
             },
             {
-              "title": "Destination connection",
-              "body": "Stop at local composition and provenance; orchestration and promotion are later."
+              "title": "Recovery and cleanup",
+              "body": "When the supplied failure appears, stop mutation, preserve evidence, apply the smallest repair, and rerun success and failure checks. Remove only the disposable fixture, verify no process, file, state record, or local listener remains, and record cleanup."
             },
             {
-              "title": "Guided example",
-              "body": "Name inputs, outputs, invariants, and the first diagnostic boundary."
+              "title": "Analogy limits and capstone transfer",
+              "body": "A software-engineering test analogy helps, but local process boundaries and container vocabulary also depends on identity, external state, permissions, timing, and recovery boundaries a unit test cannot model. Transfer only this evidence loop to the local multi-service application with a fake model and mock dependency; defer provider, production, distributed, or destructive operations."
             }
           ],
           "exercises": [
@@ -189,10 +189,9 @@
             }
           ],
           "required_checks": [
-            "fixture validation",
-            "behavior check",
-            "failure-path check",
-            "static or documentation check"
+            "Run supplied local success and failure fixtures, or document the exact command and expected output when a tool is unavailable.",
+            "Capture target, hypothesis, command, exit status, expected versus observed evidence, repair, and cleanup.",
+            "Verify repeatability, a safe negative path, and no external exposure or persistent residue."
           ],
           "mastery_gate": [
             "All checks pass",
@@ -211,40 +210,40 @@
           },
           "practice_prompts": {
             "conceptual": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Predict the observed result when the normal path for a disposable local image fixture with a declared command, non-root user, and bounded output is run twice; name the invariant that must remain unchanged.",
+              "Explain the difference between an observed fact, a hypothesis, and an authorized mutation while inspecting local process boundaries and container vocabulary.",
+              "Draw the evidence boundary for local process boundaries and container vocabulary and state which signal would make you stop before changing state.",
+              "Explain where the software-engineering analogy of a local unit test stops being valid for local process boundaries and container vocabulary, especially around external state and cleanup."
             ],
             "implementation": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Create a disposable local image fixture with a declared command, non-root user, and bounded output; include the target, owner, invariant, expected result, observed result, and explicit cleanup in the artifact.",
+              "Add a negative check to a disposable local image fixture with a declared command, non-root user, and bounded output that proves the unsafe or invalid case is rejected without touching an external target.",
+              "Make a disposable local image fixture with a declared command, non-root user, and bounded output repeatable from an empty temporary directory and record the command, exit status, and relevant output.",
+              "Extend a disposable local image fixture with a declared command, non-root user, and bounded output with one bounded recovery action and show evidence that the post-recovery state matches the stated invariant."
             ],
             "behavior_debug": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Run the supplied failure: a supplied local container fixture that exits immediately because its command names a missing file. Separate symptom from cause, identify the first trustworthy observation, and propose one bounded repair.",
+              "Compare the expected and observed outputs from the available local container inspection, build, run, logs, and remove commands documented by the fixture; identify which boundary is wrong and what evidence would confirm the diagnosis.",
+              "Diagnose a fixture that reports success but violates its contract for local process boundaries and container vocabulary; add a check that exposes the mismatch.",
+              "After repairing the supplied behavior failure for local process boundaries and container vocabulary, repeat the negative test and explain why the failure cannot silently recur."
             ],
             "execution_repair": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Repair the supplied command or configuration so the available local container inspection, build, run, logs, and remove commands documented by the fixture runs locally and safely; capture the original diagnostic and the corrected exit status.",
+              "Given a malformed local process boundaries and container vocabulary fixture, identify the exact parser, validation, or startup error, make the smallest repair, and rerun the check.",
+              "Write the command sequence that validates inputs before mutation for local process boundaries and container vocabulary; include a safe failure path and cleanup command.",
+              "Recover from a failed local run of a disposable local image fixture with a declared command, non-root user, and bounded output without reusing stale state; show how you identify and remove only the disposable residue."
             ],
             "static_analysis": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Repair this supplied finding: a policy finding for a root user or an unbounded host bind mount. Show the corrected local artifact and the command or documentary check that verifies it.",
+              "Inspect a disposable local image fixture with a declared command, non-root user, and bounded output for an unquoted, unbounded, or ambiguous target; document the finding, patch it, and rerun the relevant static check.",
+              "Add a documentation or policy check that prevents the most dangerous misuse of local process boundaries and container vocabulary; state what it cannot detect.",
+              "Review the final artifact for least privilege, reproducibility, and cleanup; record one finding, its repair, and the evidence of closure."
             ],
             "application": [
-              "Explain the boundary and one analogy limit.",
-              "Predict the smallest fixture before running it.",
-              "Describe the invariant that makes it repeatable.",
-              "Identify the first diagnostic when it fails."
+              "Transfer local process boundaries and container vocabulary to the local multi-service application with a fake model and mock dependency: define one local disposable slice, its owner and trust boundary, and the evidence required before handoff.",
+              "Design a capstone-adjacent failure drill for the local multi-service application with a fake model and mock dependency using only local synthetic inputs; state the stop condition and recovery evidence.",
+              "Produce a short runbook for the local multi-service application with a fake model and mock dependency that uses the local process boundaries and container vocabulary mental model and explicitly defers constructs not taught in this lesson.",
+              "Explain how your local artifact would change at the capstone boundary, and identify one assumption that must be revalidated before any real deployment."
             ]
           }
         },
