@@ -1,0 +1,2723 @@
+{
+  "schema_version": 1,
+  "dojo": {
+    "id": "containerization",
+    "title": "Containerization Dojo",
+    "short_title": "containerization",
+    "description": "Deliberate containerization mastery environment.",
+    "scope": "containerization",
+    "entry_requirements": [
+      "Experienced software engineer",
+      "Local shell and synthetic lab data"
+    ],
+    "safety_boundary": "Local disposable fixtures only; no production credentials, irreplaceable data, public targets, or externally visible destructive actions."
+  },
+  "grading": {
+    "pass_percent": 70,
+    "dimensions": [
+      {
+        "id": "correctness",
+        "name": "correctness",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "mental_model",
+        "name": "mental_model",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "safe_practice",
+        "name": "safe_practice",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "workflow",
+        "name": "workflow",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "independence",
+        "name": "independence",
+        "description": "Evidence for this dimension."
+      }
+    ]
+  },
+  "practice": {
+    "generator_version": 1,
+    "categories": [
+      {
+        "id": "conceptual",
+        "title": "conceptual",
+        "description": "containerization practice."
+      },
+      {
+        "id": "implementation",
+        "title": "implementation",
+        "description": "containerization practice."
+      },
+      {
+        "id": "behavior_debug",
+        "title": "behavior_debug",
+        "description": "containerization practice."
+      },
+      {
+        "id": "execution_repair",
+        "title": "execution_repair",
+        "description": "containerization practice."
+      },
+      {
+        "id": "static_analysis",
+        "title": "static_analysis",
+        "description": "containerization practice."
+      },
+      {
+        "id": "application",
+        "title": "application",
+        "description": "containerization practice."
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Foundations and safe boundaries",
+      "outcome": "Build and explain containerization capability for phase 0.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L00",
+          "title": "Local process boundaries and container vocabulary",
+          "duration": "75-100 minutes",
+          "prerequisites": [],
+          "objectives": [
+            "Explain local process boundaries and container vocabulary and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Local process boundaries and container vocabulary",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes local process boundaries and container vocabulary to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Boundary mental model",
+              "body": "A container is an isolated process sharing the host kernel; it is not a virtual machine."
+            },
+            {
+              "title": "Safe local loop",
+              "body": "Inspect context, build, run, observe, and remove a disposable artifact."
+            },
+            {
+              "title": "Failure evidence",
+              "body": "Predict before running, capture commands and results, and include a negative test."
+            },
+            {
+              "title": "Destination connection",
+              "body": "Stop at local composition and provenance; orchestration and promotion are later."
+            },
+            {
+              "title": "Guided example",
+              "body": "Name inputs, outputs, invariants, and the first diagnostic boundary."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L00-E1",
+              "title": "Local process boundaries and container vocabulary lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L00-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            },
+            {
+              "id": "L00-E3",
+              "title": "Destination slice",
+              "brief": "Apply the boundary to a synthetic capstone slice.",
+              "steps": [
+                "Choose a local scenario.",
+                "Test success and failure.",
+                "Explain deferred ownership."
+              ],
+              "checks": [
+                "local only",
+                "reproducible",
+                "failure observable"
+              ],
+              "submission_questions": [
+                "How does this connect to the capstone?",
+                "What is deliberately deferred?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "implementation": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "behavior_debug": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "execution_repair": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "static_analysis": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "application": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ]
+          }
+        },
+        {
+          "id": "L01",
+          "title": "Images, layers, context, and deterministic builds",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L00"
+          ],
+          "objectives": [
+            "Explain images, layers, context, and deterministic builds and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Images, layers, context, and deterministic builds",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes images, layers, context, and deterministic builds to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for images, layers, context, and deterministic builds before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply images, layers, context, and deterministic builds to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L01-E1",
+              "title": "Images, layers, context, and deterministic builds lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L01-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Images, layers, context, and deterministic builds, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L02",
+          "title": "Container lifecycle, signals, and exit status",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L01"
+          ],
+          "objectives": [
+            "Explain container lifecycle, signals, and exit status and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Container lifecycle, signals, and exit status",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes container lifecycle, signals, and exit status to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for container lifecycle, signals, and exit status before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply container lifecycle, signals, and exit status to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L02-E1",
+              "title": "Container lifecycle, signals, and exit status lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L02-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Container lifecycle, signals, and exit status, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L03",
+          "title": "Filesystem views, mounts, and ephemeral state",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L02"
+          ],
+          "objectives": [
+            "Explain filesystem views, mounts, and ephemeral state and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Filesystem views, mounts, and ephemeral state",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes filesystem views, mounts, and ephemeral state to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for filesystem views, mounts, and ephemeral state before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply filesystem views, mounts, and ephemeral state to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L03-E1",
+              "title": "Filesystem views, mounts, and ephemeral state lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L03-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Filesystem views, mounts, and ephemeral state, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Tested subsystem construction",
+      "outcome": "Build and explain containerization capability for phase 1.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L04",
+          "title": "Non-root identity and least privilege",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L03"
+          ],
+          "objectives": [
+            "Explain non-root identity and least privilege and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Non-root identity and least privilege",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes non-root identity and least privilege to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for non-root identity and least privilege before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply non-root identity and least privilege to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04-E1",
+              "title": "Non-root identity and least privilege lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L04-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Non-root identity and least privilege, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L05",
+          "title": "Environment, configuration, and secret boundaries",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Explain environment, configuration, and secret boundaries and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Environment, configuration, and secret boundaries",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes environment, configuration, and secret boundaries to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for environment, configuration, and secret boundaries before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply environment, configuration, and secret boundaries to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L05-E1",
+              "title": "Environment, configuration, and secret boundaries lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L05-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Environment, configuration, and secret boundaries, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L06",
+          "title": "Ports, localhost networking, and health signals",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L05"
+          ],
+          "objectives": [
+            "Explain ports, localhost networking, and health signals and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Ports, localhost networking, and health signals",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes ports, localhost networking, and health signals to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for ports, localhost networking, and health signals before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply ports, localhost networking, and health signals to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L06-E1",
+              "title": "Ports, localhost networking, and health signals lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L06-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Ports, localhost networking, and health signals, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L07",
+          "title": "Local multi-service composition",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L06"
+          ],
+          "objectives": [
+            "Explain local multi-service composition and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Local multi-service composition",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes local multi-service composition to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for local multi-service composition before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply local multi-service composition to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07-E1",
+              "title": "Local multi-service composition lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L07-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Local multi-service composition, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Hardening and recovery",
+      "outcome": "Build and explain containerization capability for phase 2.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L08",
+          "title": "Resource limits and failure containment",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Explain resource limits and failure containment and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Resource limits and failure containment",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes resource limits and failure containment to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for resource limits and failure containment before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply resource limits and failure containment to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L08-E1",
+              "title": "Resource limits and failure containment lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L08-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Resource limits and failure containment, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L09",
+          "title": "Logging, inspection, and troubleshooting",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L08"
+          ],
+          "objectives": [
+            "Explain logging, inspection, and troubleshooting and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Logging, inspection, and troubleshooting",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes logging, inspection, and troubleshooting to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for logging, inspection, and troubleshooting before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply logging, inspection, and troubleshooting to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L09-E1",
+              "title": "Logging, inspection, and troubleshooting lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L09-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Logging, inspection, and troubleshooting, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L10",
+          "title": "Test doubles and dependency contracts",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L09"
+          ],
+          "objectives": [
+            "Explain test doubles and dependency contracts and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Test doubles and dependency contracts",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes test doubles and dependency contracts to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for test doubles and dependency contracts before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply test doubles and dependency contracts to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10-E1",
+              "title": "Test doubles and dependency contracts lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L10-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Test doubles and dependency contracts, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L11",
+          "title": "Container-aware application packaging",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L10"
+          ],
+          "objectives": [
+            "Explain container-aware application packaging and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Container-aware application packaging",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes container-aware application packaging to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for container-aware application packaging before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply container-aware application packaging to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L11-E1",
+              "title": "Container-aware application packaging lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L11-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Container-aware application packaging, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Operational capstone",
+      "outcome": "Build and explain containerization capability for phase 3.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L12",
+          "title": "Reproducible builds and dependency provenance",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L11"
+          ],
+          "objectives": [
+            "Explain reproducible builds and dependency provenance and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Reproducible builds and dependency provenance",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes reproducible builds and dependency provenance to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for reproducible builds and dependency provenance before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply reproducible builds and dependency provenance to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12-E1",
+              "title": "Reproducible builds and dependency provenance lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L12-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Reproducible builds and dependency provenance, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L13",
+          "title": "Security scanning and policy repair",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L12"
+          ],
+          "objectives": [
+            "Explain security scanning and policy repair and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Security scanning and policy repair",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes security scanning and policy repair to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for security scanning and policy repair before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply security scanning and policy repair to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L13-E1",
+              "title": "Security scanning and policy repair lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L13-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Security scanning and policy repair, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L14",
+          "title": "Artifact digests and local release evidence",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L13"
+          ],
+          "objectives": [
+            "Explain artifact digests and local release evidence and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Artifact digests and local release evidence",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes artifact digests and local release evidence to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for artifact digests and local release evidence before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply artifact digests and local release evidence to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L14-E1",
+              "title": "Artifact digests and local release evidence lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L14-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Artifact digests and local release evidence, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L15",
+          "title": "Capstone local composition defense",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L14"
+          ],
+          "objectives": [
+            "Explain capstone local composition defense and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Capstone local composition defense",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes capstone local composition defense to the containerization local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for capstone local composition defense before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply capstone local composition defense to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L15-E1",
+              "title": "Capstone local composition defense lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L15-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Capstone local composition defense, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "dojo_id": "networking",
+  "title": "Diagnosable HTTP and TLS topology",
+  "purpose": "Operate an authorized, observable, recoverable service through measured labs.",
+  "system_context": "Synthetic local service, disposable boundary, controlled failures, evidence, and verified teardown.",
+  "principles": [
+    "least privilege",
+    "reversible changes",
+    "evidence before mutation",
+    "isolation",
+    "measured recovery"
+  ],
+  "subsystems": [
+    {
+      "id": "phase-0",
+      "phase_id": "P0",
+      "name": "Network mental models and local tools",
+      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+    },
+    {
+      "id": "phase-1",
+      "phase_id": "P1",
+      "name": "Transport and application protocols",
+      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+    },
+    {
+      "id": "phase-2",
+      "phase_id": "P2",
+      "name": "Trust, encryption, and intermediaries",
+      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+    },
+    {
+      "id": "phase-3",
+      "phase_id": "P3",
+      "name": "Resilient topology and defense",
+      "evidence": "Checked artifact, failure diagnosis, recovery observation, and teardown record."
+    }
+  ],
+  "acceptance_criteria": [
+    "No public exposure by default.",
+    "Required behavior is observable and bounded.",
+    "Failure and recovery are tested, not assumed.",
+    "Teardown leaves no lab resources behind."
+  ],
+  "deferred_decisions": [
+    "cloud provider",
+    "production identity provider",
+    "multi-host topology"
+  ],
+  "handoff": "Pass a reproducible operational artifact to the next deployment dojo."
+}
+

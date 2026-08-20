@@ -1,0 +1,2264 @@
+{
+  "schema_version": 1,
+  "dojo": {
+    "id": "linux-sysadmin",
+    "title": "Linux System Administration Dojo",
+    "short_title": "Linux Sysadmin",
+    "description": "A safe, evidence-driven dojo for production-shaped operations.",
+    "scope": "Linux hosts, shell, processes, services, storage, virtualization lab boundaries, resource limits, hardening, and recovery.",
+    "entry_requirements": [
+      "Experienced software engineer willing to learn the target operational domain.",
+      "Local authorized lab; no production credentials or public targets."
+    ],
+    "safety_boundary": "Use disposable local fixtures or explicitly authorized systems only. Confirm targets before mutation, avoid public exposure, and verify cleanup."
+  },
+  "grading": {
+    "pass_percent": 70,
+    "dimensions": [
+      {
+        "id": "correctness",
+        "name": "correctness",
+        "description": "Trainer evaluates this dimension from artifacts and explanation."
+      },
+      {
+        "id": "mental_model",
+        "name": "mental_model",
+        "description": "Trainer evaluates this dimension from artifacts and explanation."
+      },
+      {
+        "id": "safe_practice",
+        "name": "safe_practice",
+        "description": "Trainer evaluates this dimension from artifacts and explanation."
+      },
+      {
+        "id": "workflow",
+        "name": "workflow",
+        "description": "Trainer evaluates this dimension from artifacts and explanation."
+      },
+      {
+        "id": "independence",
+        "name": "independence",
+        "description": "Trainer evaluates this dimension from artifacts and explanation."
+      }
+    ]
+  },
+  "practice": {
+    "generator_version": "1",
+    "categories": [
+      {
+        "id": "conceptual",
+        "name": "conceptual",
+        "description": "Explain and predict the mental model."
+      },
+      {
+        "id": "implementation",
+        "name": "implementation",
+        "description": "Create an authorized lab artifact."
+      },
+      {
+        "id": "behavior_debug",
+        "name": "behavior_debug",
+        "description": "Diagnose a running incorrect fixture."
+      },
+      {
+        "id": "execution_repair",
+        "name": "execution_repair",
+        "description": "Repair a command or runtime failure."
+      },
+      {
+        "id": "static_analysis",
+        "name": "static_analysis",
+        "description": "Repair a policy, test, lint, or configuration finding."
+      },
+      {
+        "id": "application",
+        "name": "application",
+        "description": "Transfer to the capstone with a safety boundary."
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Host foundations and safe shell operation",
+      "outcome": "Build capability in host foundations and safe shell operation.",
+      "gate": "Integrate lessons 0-3 with evidence and teardown.",
+      "lessons": [
+        {
+          "id": "L00",
+          "title": "Safe shell operation and diagnostic evidence",
+          "duration": "60-90 minutes",
+          "prerequisites": [],
+          "objectives": [
+            "Explain the operating model for safe shell operation and diagnostic evidence.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Safe shell operation and diagnostic evidence",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 0 by making safe shell operation and diagnostic evidence independently verifiable.",
+          "teaching": [
+            {
+              "title": "Authorized lab boundary",
+              "body": "Work only on disposable local systems or explicitly authorized lab targets. Identify target, owner, rollback path, and cleanup before mutation. Never use production credentials or public scans."
+            },
+            {
+              "title": "Read-only first",
+              "body": "Diagnosis starts with observation: establish identity, current directory, process and network context, and relevant logs before changing state."
+            },
+            {
+              "title": "Evidence loop",
+              "body": "Write a hypothesis, bounded action, expected observation, and recovery action. Capture exact commands and exit status."
+            },
+            {
+              "title": "Guided command pattern",
+              "body": "Use strict quoting, explicit paths, and a cleanup trap in a disposable workspace.",
+              "code": "set -eu\nworkdir=\"$(mktemp -d)\"\ncleanup() { rm -rf -- \"$workdir\"; }\ntrap cleanup EXIT\nprintf \"%s\\n\" target hypothesis check teardown > \"$workdir/runbook.txt\"\ncat \"$workdir/runbook.txt\""
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L00-E1",
+              "title": "First safe diagnostic notebook",
+              "brief": "Demonstrate an inspect-change-verify-teardown loop.",
+              "steps": [
+                "Create a disposable workspace.",
+                "Record target, starting state, hypothesis, command, expected and observed result, and cleanup.",
+                "Run identity checks, make one harmless fixture change, and verify it.",
+                "Run one malformed command, explain its diagnostic, then execute cleanup."
+              ],
+              "checks": [
+                "test -d /tmp",
+                "id",
+                "pwd",
+                "sh -n exercises/first-lab.sh 2>/dev/null || true",
+                "test -f exercises/first-lab.sh"
+              ],
+              "submission_questions": [
+                "Why must target identification precede mutation?",
+                "What distinguishes an observed fact from a hypothesis?",
+                "How does a cleanup trap reduce risk?",
+                "Which malformed command did you repair and what did its diagnostic mean?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Safe shell operation and diagnostic evidence: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Safe shell operation and diagnostic evidence: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Safe shell operation and diagnostic evidence: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Safe shell operation and diagnostic evidence: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Safe shell operation and diagnostic evidence: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Safe shell operation and diagnostic evidence: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Safe shell operation and diagnostic evidence: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L01",
+          "title": "Processes, signals, and exit status",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L00"
+          ],
+          "objectives": [
+            "Explain the operating model for processes, signals, and exit status.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Processes, signals, and exit status",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 0 by making processes, signals, and exit status independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Processes, signals, and exit status is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L01-E1",
+              "title": "Processes, signals, and exit status lab",
+              "brief": "Apply processes, signals, and exit status in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does processes, signals, and exit status protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "Processes, signals, and exit status: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "Processes, signals, and exit status: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "Processes, signals, and exit status: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "Processes, signals, and exit status: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "Processes, signals, and exit status: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L02",
+          "title": "Filesystems, paths, and durable data",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L01"
+          ],
+          "objectives": [
+            "Explain the operating model for filesystems, paths, and durable data.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Filesystems, paths, and durable data",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 0 by making filesystems, paths, and durable data independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Filesystems, paths, and durable data is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L02-E1",
+              "title": "Filesystems, paths, and durable data lab",
+              "brief": "Apply filesystems, paths, and durable data in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does filesystems, paths, and durable data protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Filesystems, paths, and durable data: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Filesystems, paths, and durable data: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Filesystems, paths, and durable data: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Filesystems, paths, and durable data: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Filesystems, paths, and durable data: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Filesystems, paths, and durable data: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Filesystems, paths, and durable data: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Filesystems, paths, and durable data: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Filesystems, paths, and durable data: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Filesystems, paths, and durable data: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Filesystems, paths, and durable data: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Filesystems, paths, and durable data: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Filesystems, paths, and durable data: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Filesystems, paths, and durable data: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Filesystems, paths, and durable data: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Filesystems, paths, and durable data: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Filesystems, paths, and durable data: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Filesystems, paths, and durable data: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Filesystems, paths, and durable data: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Filesystems, paths, and durable data: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Filesystems, paths, and durable data: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Filesystems, paths, and durable data: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Filesystems, paths, and durable data: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Filesystems, paths, and durable data: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L03",
+          "title": "Users, groups, permissions, and least privilege",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L02"
+          ],
+          "objectives": [
+            "Explain the operating model for users, groups, permissions, and least privilege.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Users, groups, permissions, and least privilege",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 0 by making users, groups, permissions, and least privilege independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Users, groups, permissions, and least privilege is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L03-E1",
+              "title": "Users, groups, permissions, and least privilege lab",
+              "brief": "Apply users, groups, permissions, and least privilege in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does users, groups, permissions, and least privilege protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Users, groups, permissions, and least privilege: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Users, groups, permissions, and least privilege: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Users, groups, permissions, and least privilege: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Users, groups, permissions, and least privilege: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Users, groups, permissions, and least privilege: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Users, groups, permissions, and least privilege: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Users, groups, permissions, and least privilege: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Virtualization as disposable lab substrate",
+      "outcome": "Build capability in virtualization as disposable lab substrate.",
+      "gate": "Integrate lessons 4-7 with evidence and teardown.",
+      "lessons": [
+        {
+          "id": "L04",
+          "title": "Virtual machine lifecycle and lab inventory",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L03"
+          ],
+          "objectives": [
+            "Explain the operating model for virtual machine lifecycle and lab inventory.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Virtual machine lifecycle and lab inventory",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 1 by making virtual machine lifecycle and lab inventory independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Virtual machine lifecycle and lab inventory is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04-E1",
+              "title": "Virtual machine lifecycle and lab inventory lab",
+              "brief": "Apply virtual machine lifecycle and lab inventory in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does virtual machine lifecycle and lab inventory protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "Virtual machine lifecycle and lab inventory: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L05",
+          "title": "Isolation boundaries and disposable guests",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Explain the operating model for isolation boundaries and disposable guests.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Isolation boundaries and disposable guests",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 1 by making isolation boundaries and disposable guests independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Isolation boundaries and disposable guests is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L05-E1",
+              "title": "Isolation boundaries and disposable guests lab",
+              "brief": "Apply isolation boundaries and disposable guests in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does isolation boundaries and disposable guests protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Isolation boundaries and disposable guests: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Isolation boundaries and disposable guests: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Isolation boundaries and disposable guests: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Isolation boundaries and disposable guests: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Isolation boundaries and disposable guests: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Isolation boundaries and disposable guests: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Isolation boundaries and disposable guests: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L06",
+          "title": "Virtual networking, bridges, and NAT",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L05"
+          ],
+          "objectives": [
+            "Explain the operating model for virtual networking, bridges, and nat.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Virtual networking, bridges, and NAT",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 1 by making virtual networking, bridges, and nat independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Virtual networking, bridges, and NAT is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L06-E1",
+              "title": "Virtual networking, bridges, and NAT lab",
+              "brief": "Apply virtual networking, bridges, and nat in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does virtual networking, bridges, and nat protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "Virtual networking, bridges, and NAT: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L07",
+          "title": "Snapshots, restore points, and verified teardown",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L06"
+          ],
+          "objectives": [
+            "Explain the operating model for snapshots, restore points, and verified teardown.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Snapshots, restore points, and verified teardown",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 1 by making snapshots, restore points, and verified teardown independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Snapshots, restore points, and verified teardown is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07-E1",
+              "title": "Snapshots, restore points, and verified teardown lab",
+              "brief": "Apply snapshots, restore points, and verified teardown in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does snapshots, restore points, and verified teardown protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "Snapshots, restore points, and verified teardown: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Services, storage, and host resources",
+      "outcome": "Build capability in services, storage, and host resources.",
+      "gate": "Integrate lessons 8-11 with evidence and teardown.",
+      "lessons": [
+        {
+          "id": "L08",
+          "title": "systemd services and service supervision",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Explain the operating model for systemd services and service supervision.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "systemd services and service supervision",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 2 by making systemd services and service supervision independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "systemd services and service supervision is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L08-E1",
+              "title": "systemd services and service supervision lab",
+              "brief": "Apply systemd services and service supervision in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does systemd services and service supervision protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "systemd services and service supervision: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "systemd services and service supervision: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "systemd services and service supervision: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "systemd services and service supervision: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "systemd services and service supervision: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "systemd services and service supervision: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L09",
+          "title": "Mounts, storage pressure, and recovery",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L08"
+          ],
+          "objectives": [
+            "Explain the operating model for mounts, storage pressure, and recovery.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Mounts, storage pressure, and recovery",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 2 by making mounts, storage pressure, and recovery independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Mounts, storage pressure, and recovery is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L09-E1",
+              "title": "Mounts, storage pressure, and recovery lab",
+              "brief": "Apply mounts, storage pressure, and recovery in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does mounts, storage pressure, and recovery protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Mounts, storage pressure, and recovery: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Mounts, storage pressure, and recovery: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Mounts, storage pressure, and recovery: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Mounts, storage pressure, and recovery: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Mounts, storage pressure, and recovery: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Mounts, storage pressure, and recovery: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Mounts, storage pressure, and recovery: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L10",
+          "title": "Resource limits, cgroups, and capacity evidence",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L09"
+          ],
+          "objectives": [
+            "Explain the operating model for resource limits, cgroups, and capacity evidence.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Resource limits, cgroups, and capacity evidence",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 2 by making resource limits, cgroups, and capacity evidence independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Resource limits, cgroups, and capacity evidence is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10-E1",
+              "title": "Resource limits, cgroups, and capacity evidence lab",
+              "brief": "Apply resource limits, cgroups, and capacity evidence in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does resource limits, cgroups, and capacity evidence protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "Resource limits, cgroups, and capacity evidence: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L11",
+          "title": "Logs, timers, and operational signals",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L10"
+          ],
+          "objectives": [
+            "Explain the operating model for logs, timers, and operational signals.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Logs, timers, and operational signals",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 2 by making logs, timers, and operational signals independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Logs, timers, and operational signals is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L11-E1",
+              "title": "Logs, timers, and operational signals lab",
+              "brief": "Apply logs, timers, and operational signals in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does logs, timers, and operational signals protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Logs, timers, and operational signals: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Logs, timers, and operational signals: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Logs, timers, and operational signals: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Logs, timers, and operational signals: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Logs, timers, and operational signals: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Logs, timers, and operational signals: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Logs, timers, and operational signals: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Logs, timers, and operational signals: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Logs, timers, and operational signals: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Logs, timers, and operational signals: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Logs, timers, and operational signals: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Logs, timers, and operational signals: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Logs, timers, and operational signals: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Logs, timers, and operational signals: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Logs, timers, and operational signals: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Logs, timers, and operational signals: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Logs, timers, and operational signals: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Logs, timers, and operational signals: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Logs, timers, and operational signals: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Logs, timers, and operational signals: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Logs, timers, and operational signals: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Logs, timers, and operational signals: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Logs, timers, and operational signals: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Logs, timers, and operational signals: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Hardening, recovery, and capstone defense",
+      "outcome": "Build capability in hardening, recovery, and capstone defense.",
+      "gate": "Integrate lessons 12-15 with evidence and teardown.",
+      "lessons": [
+        {
+          "id": "L12",
+          "title": "Host hardening and exposure review",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L11"
+          ],
+          "objectives": [
+            "Explain the operating model for host hardening and exposure review.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Host hardening and exposure review",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 3 by making host hardening and exposure review independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Host hardening and exposure review is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12-E1",
+              "title": "Host hardening and exposure review lab",
+              "brief": "Apply host hardening and exposure review in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does host hardening and exposure review protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Host hardening and exposure review: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Host hardening and exposure review: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Host hardening and exposure review: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Host hardening and exposure review: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Host hardening and exposure review: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Host hardening and exposure review: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Host hardening and exposure review: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Host hardening and exposure review: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Host hardening and exposure review: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Host hardening and exposure review: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Host hardening and exposure review: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Host hardening and exposure review: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Host hardening and exposure review: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Host hardening and exposure review: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Host hardening and exposure review: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Host hardening and exposure review: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Host hardening and exposure review: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Host hardening and exposure review: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Host hardening and exposure review: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Host hardening and exposure review: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Host hardening and exposure review: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Host hardening and exposure review: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Host hardening and exposure review: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Host hardening and exposure review: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L13",
+          "title": "Backups, restore drills, and recovery objectives",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L12"
+          ],
+          "objectives": [
+            "Explain the operating model for backups, restore drills, and recovery objectives.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Backups, restore drills, and recovery objectives",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 3 by making backups, restore drills, and recovery objectives independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Backups, restore drills, and recovery objectives is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L13-E1",
+              "title": "Backups, restore drills, and recovery objectives lab",
+              "brief": "Apply backups, restore drills, and recovery objectives in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does backups, restore drills, and recovery objectives protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "Backups, restore drills, and recovery objectives: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L14",
+          "title": "Incident diagnosis and runbook execution",
+          "duration": "90-150 minutes",
+          "prerequisites": [
+            "L13"
+          ],
+          "objectives": [
+            "Explain the operating model for incident diagnosis and runbook execution.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Incident diagnosis and runbook execution",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 3 by making incident diagnosis and runbook execution independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Incident diagnosis and runbook execution is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L14-E1",
+              "title": "Incident diagnosis and runbook execution lab",
+              "brief": "Apply incident diagnosis and runbook execution in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does incident diagnosis and runbook execution protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 4 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 5 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 6 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 7 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 8 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 9 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Explain and predict the mental model. Construct response 10 using supplied lab context."
+            ],
+            "implementation": [
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 4 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 5 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 6 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 7 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 8 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 9 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Create an authorized lab artifact. Construct response 10 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 5 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 6 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 7 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 8 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 9 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Diagnose a running incorrect fixture. Construct response 10 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 4 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 5 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 6 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 7 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 8 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 9 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a command or runtime failure. Construct response 10 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 5 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 6 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 7 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 8 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 9 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Repair a policy, test, lint, or configuration finding. Construct response 10 using supplied lab context."
+            ],
+            "application": [
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 5 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 6 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 7 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 8 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 9 using supplied lab context.",
+              "Incident diagnosis and runbook execution: Transfer to the capstone with a safety boundary. Construct response 10 using supplied lab context."
+            ]
+          }
+        },
+        {
+          "id": "L15",
+          "title": "Single-host service capstone defense",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L14"
+          ],
+          "objectives": [
+            "Explain the operating model for single-host service capstone defense.",
+            "Implement and test a bounded lab artifact.",
+            "Diagnose a realistic failure and document safe recovery."
+          ],
+          "topics": [
+            "Single-host service capstone defense",
+            "diagnostics",
+            "safety boundary"
+          ],
+          "tools": [
+            "Linux command line",
+            "man pages",
+            "Git"
+          ],
+          "capstone_connection": "Feeds phase 3 by making single-host service capstone defense independently verifiable.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "Single-host service capstone defense is an explicit boundary: identify inputs, state, observable effects, and recovery before changing it."
+            },
+            {
+              "title": "Guided example",
+              "body": "Use a disposable fixture, inspect read-only state, make one controlled change, then verify success, failure behavior, and teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L15-E1",
+              "title": "Single-host service capstone defense lab",
+              "brief": "Apply single-host service capstone defense in an isolated authorized lab.",
+              "steps": [
+                "Record a prediction and safety boundary.",
+                "Build or modify a disposable fixture.",
+                "Inject one supplied failure, diagnose it, repair it, and capture evidence.",
+                "Restore or remove the fixture using documented teardown."
+              ],
+              "checks": [
+                "id -u",
+                "printf record-checks",
+                "test -d /tmp"
+              ],
+              "submission_questions": [
+                "What invariant does single-host service capstone defense protect?",
+                "Which observation distinguished the primary failure from a symptom?",
+                "What is the least-destructive repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run supplied checks and capture output.",
+            "Explain expected invariant and observed evidence.",
+            "Verify cleanup and leave no external exposure."
+          ],
+          "mastery_gate": [
+            "All required checks pass.",
+            "All current-epoch practice evidence is correct.",
+            "The learner explains diagnosis, safety, and recovery."
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Linux userland baseline; exact tools checked at lesson start"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Single-host service capstone defense: Explain and predict the mental model. Construct response 1 using supplied lab context.",
+              "Single-host service capstone defense: Explain and predict the mental model. Construct response 2 using supplied lab context.",
+              "Single-host service capstone defense: Explain and predict the mental model. Construct response 3 using supplied lab context.",
+              "Single-host service capstone defense: Explain and predict the mental model. Construct response 4 using supplied lab context."
+            ],
+            "implementation": [
+              "Single-host service capstone defense: Create an authorized lab artifact. Construct response 1 using supplied lab context.",
+              "Single-host service capstone defense: Create an authorized lab artifact. Construct response 2 using supplied lab context.",
+              "Single-host service capstone defense: Create an authorized lab artifact. Construct response 3 using supplied lab context.",
+              "Single-host service capstone defense: Create an authorized lab artifact. Construct response 4 using supplied lab context."
+            ],
+            "behavior_debug": [
+              "Single-host service capstone defense: Diagnose a running incorrect fixture. Construct response 1 using supplied lab context.",
+              "Single-host service capstone defense: Diagnose a running incorrect fixture. Construct response 2 using supplied lab context.",
+              "Single-host service capstone defense: Diagnose a running incorrect fixture. Construct response 3 using supplied lab context.",
+              "Single-host service capstone defense: Diagnose a running incorrect fixture. Construct response 4 using supplied lab context."
+            ],
+            "execution_repair": [
+              "Single-host service capstone defense: Repair a command or runtime failure. Construct response 1 using supplied lab context.",
+              "Single-host service capstone defense: Repair a command or runtime failure. Construct response 2 using supplied lab context.",
+              "Single-host service capstone defense: Repair a command or runtime failure. Construct response 3 using supplied lab context.",
+              "Single-host service capstone defense: Repair a command or runtime failure. Construct response 4 using supplied lab context."
+            ],
+            "static_analysis": [
+              "Single-host service capstone defense: Repair a policy, test, lint, or configuration finding. Construct response 1 using supplied lab context.",
+              "Single-host service capstone defense: Repair a policy, test, lint, or configuration finding. Construct response 2 using supplied lab context.",
+              "Single-host service capstone defense: Repair a policy, test, lint, or configuration finding. Construct response 3 using supplied lab context.",
+              "Single-host service capstone defense: Repair a policy, test, lint, or configuration finding. Construct response 4 using supplied lab context."
+            ],
+            "application": [
+              "Single-host service capstone defense: Transfer to the capstone with a safety boundary. Construct response 1 using supplied lab context.",
+              "Single-host service capstone defense: Transfer to the capstone with a safety boundary. Construct response 2 using supplied lab context.",
+              "Single-host service capstone defense: Transfer to the capstone with a safety boundary. Construct response 3 using supplied lab context.",
+              "Single-host service capstone defense: Transfer to the capstone with a safety boundary. Construct response 4 using supplied lab context."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

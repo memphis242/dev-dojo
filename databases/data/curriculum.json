@@ -1,0 +1,2867 @@
+{
+  "schema_version": 1,
+  "dojo": {
+    "id": "databases",
+    "title": "Databases Dojo",
+    "short_title": "databases",
+    "description": "Deliberate databases mastery environment.",
+    "scope": "databases",
+    "entry_requirements": [
+      "Experienced software engineer",
+      "Local shell and synthetic lab data"
+    ],
+    "safety_boundary": "Local disposable fixtures only; no production credentials, irreplaceable data, public targets, or externally visible destructive actions."
+  },
+  "grading": {
+    "pass_percent": 70,
+    "dimensions": [
+      {
+        "id": "correctness",
+        "name": "correctness",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "mental_model",
+        "name": "mental_model",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "safe_practice",
+        "name": "safe_practice",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "workflow",
+        "name": "workflow",
+        "description": "Evidence for this dimension."
+      },
+      {
+        "id": "independence",
+        "name": "independence",
+        "description": "Evidence for this dimension."
+      }
+    ]
+  },
+  "practice": {
+    "generator_version": 1,
+    "categories": [
+      {
+        "id": "conceptual",
+        "title": "conceptual",
+        "description": "databases practice."
+      },
+      {
+        "id": "implementation",
+        "title": "implementation",
+        "description": "databases practice."
+      },
+      {
+        "id": "behavior_debug",
+        "title": "behavior_debug",
+        "description": "databases practice."
+      },
+      {
+        "id": "execution_repair",
+        "title": "execution_repair",
+        "description": "databases practice."
+      },
+      {
+        "id": "static_analysis",
+        "title": "static_analysis",
+        "description": "databases practice."
+      },
+      {
+        "id": "application",
+        "title": "application",
+        "description": "databases practice."
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Foundations and safe boundaries",
+      "outcome": "Build and explain databases capability for phase 0.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L00",
+          "title": "Relational modeling and data boundaries",
+          "duration": "75-100 minutes",
+          "prerequisites": [],
+          "objectives": [
+            "Explain relational modeling and data boundaries and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Relational modeling and data boundaries",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes relational modeling and data boundaries to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Boundary mental model",
+              "body": "A database owns durable facts behind a schema and transaction boundary; it is not merely a dictionary."
+            },
+            {
+              "title": "Safe local loop",
+              "body": "Use synthetic data, apply a schema, test success and rollback, inspect state, and reset deliberately."
+            },
+            {
+              "title": "Failure evidence",
+              "body": "Predict before running, capture commands and results, and include a negative test."
+            },
+            {
+              "title": "Destination connection",
+              "body": "Own migrations, transactions, backup, restore, RPO, and RTO; coordinated service recovery is later."
+            },
+            {
+              "title": "Guided example",
+              "body": "Name inputs, outputs, invariants, and the first diagnostic boundary."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L00-E1",
+              "title": "Relational modeling and data boundaries lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L00-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            },
+            {
+              "id": "L00-E3",
+              "title": "Destination slice",
+              "brief": "Apply the boundary to a synthetic capstone slice.",
+              "steps": [
+                "Choose a local scenario.",
+                "Test success and failure.",
+                "Explain deferred ownership."
+              ],
+              "checks": [
+                "local only",
+                "reproducible",
+                "failure observable"
+              ],
+              "submission_questions": [
+                "How does this connect to the capstone?",
+                "What is deliberately deferred?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "implementation": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "behavior_debug": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "execution_repair": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "static_analysis": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ],
+            "application": [
+              "Explain the boundary and one analogy limit.",
+              "Predict the smallest fixture before running it.",
+              "Describe the invariant that makes it repeatable.",
+              "Identify the first diagnostic when it fails."
+            ]
+          }
+        },
+        {
+          "id": "L01",
+          "title": "SQL selection, projection, and constraints",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L00"
+          ],
+          "objectives": [
+            "Explain sql selection, projection, and constraints and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "SQL selection, projection, and constraints",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes sql selection, projection, and constraints to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for sql selection, projection, and constraints before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply sql selection, projection, and constraints to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L01-E1",
+              "title": "SQL selection, projection, and constraints lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L01-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For SQL selection, projection, and constraints, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L02",
+          "title": "Joins, nullability, and cardinality",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L01"
+          ],
+          "objectives": [
+            "Explain joins, nullability, and cardinality and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Joins, nullability, and cardinality",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes joins, nullability, and cardinality to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for joins, nullability, and cardinality before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply joins, nullability, and cardinality to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L02-E1",
+              "title": "Joins, nullability, and cardinality lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L02-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Joins, nullability, and cardinality, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L03",
+          "title": "Indexes, plans, and measured access paths",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L02"
+          ],
+          "objectives": [
+            "Explain indexes, plans, and measured access paths and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Indexes, plans, and measured access paths",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes indexes, plans, and measured access paths to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for indexes, plans, and measured access paths before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply indexes, plans, and measured access paths to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L03-E1",
+              "title": "Indexes, plans, and measured access paths lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L03-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Indexes, plans, and measured access paths, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Tested subsystem construction",
+      "outcome": "Build and explain databases capability for phase 1.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L04",
+          "title": "Local database tooling and reproducible fixtures",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L03"
+          ],
+          "objectives": [
+            "Explain local database tooling and reproducible fixtures and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Local database tooling and reproducible fixtures",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes local database tooling and reproducible fixtures to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for local database tooling and reproducible fixtures before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply local database tooling and reproducible fixtures to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04-E1",
+              "title": "Local database tooling and reproducible fixtures lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L04-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Local database tooling and reproducible fixtures, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L05",
+          "title": "Transactions and atomicity",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Explain transactions and atomicity and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Transactions and atomicity",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes transactions and atomicity to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for transactions and atomicity before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply transactions and atomicity to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L05-E1",
+              "title": "Transactions and atomicity lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L05-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Transactions and atomicity, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L06",
+          "title": "Isolation, locks, and concurrency anomalies",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L05"
+          ],
+          "objectives": [
+            "Explain isolation, locks, and concurrency anomalies and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Isolation, locks, and concurrency anomalies",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes isolation, locks, and concurrency anomalies to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for isolation, locks, and concurrency anomalies before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply isolation, locks, and concurrency anomalies to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L06-E1",
+              "title": "Isolation, locks, and concurrency anomalies lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L06-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Isolation, locks, and concurrency anomalies, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L07",
+          "title": "Migrations and compatibility",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L06"
+          ],
+          "objectives": [
+            "Explain migrations and compatibility and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Migrations and compatibility",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes migrations and compatibility to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for migrations and compatibility before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply migrations and compatibility to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07-E1",
+              "title": "Migrations and compatibility lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L07-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Migrations and compatibility, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Hardening and recovery",
+      "outcome": "Build and explain databases capability for phase 2.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L08",
+          "title": "Application data contracts and validation",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Explain application data contracts and validation and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Application data contracts and validation",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes application data contracts and validation to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for application data contracts and validation before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply application data contracts and validation to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L08-E1",
+              "title": "Application data contracts and validation lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L08-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Application data contracts and validation, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L09",
+          "title": "Durability, errors, and idempotent writes",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L08"
+          ],
+          "objectives": [
+            "Explain durability, errors, and idempotent writes and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Durability, errors, and idempotent writes",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes durability, errors, and idempotent writes to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for durability, errors, and idempotent writes before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply durability, errors, and idempotent writes to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L09-E1",
+              "title": "Durability, errors, and idempotent writes lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L09-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Durability, errors, and idempotent writes, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L10",
+          "title": "Backup types and retention policy",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L09"
+          ],
+          "objectives": [
+            "Explain backup types and retention policy and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Backup types and retention policy",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes backup types and retention policy to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for backup types and retention policy before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply backup types and retention policy to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10-E1",
+              "title": "Backup types and retention policy lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L10-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Backup types and retention policy, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L11",
+          "title": "Restore drills and verification",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L10"
+          ],
+          "objectives": [
+            "Explain restore drills and verification and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Restore drills and verification",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes restore drills and verification to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for restore drills and verification before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply restore drills and verification to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L11-E1",
+              "title": "Restore drills and verification lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L11-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Restore drills and verification, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Operational capstone",
+      "outcome": "Build and explain databases capability for phase 3.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "lessons": [
+        {
+          "id": "L12",
+          "title": "RPO, RTO, and recovery runbooks",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L11"
+          ],
+          "objectives": [
+            "Explain rpo, rto, and recovery runbooks and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "RPO, RTO, and recovery runbooks",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes rpo, rto, and recovery runbooks to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for rpo, rto, and recovery runbooks before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply rpo, rto, and recovery runbooks to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12-E1",
+              "title": "RPO, RTO, and recovery runbooks lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L12-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For RPO, RTO, and recovery runbooks, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L13",
+          "title": "Security, roles, classification, and redaction",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L12"
+          ],
+          "objectives": [
+            "Explain security, roles, classification, and redaction and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Security, roles, classification, and redaction",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes security, roles, classification, and redaction to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for security, roles, classification, and redaction before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply security, roles, classification, and redaction to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L13-E1",
+              "title": "Security, roles, classification, and redaction lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L13-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Security, roles, classification, and redaction, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L14",
+          "title": "Performance evidence and operational limits",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L13"
+          ],
+          "objectives": [
+            "Explain performance evidence and operational limits and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Performance evidence and operational limits",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes performance evidence and operational limits to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for performance evidence and operational limits before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply performance evidence and operational limits to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L14-E1",
+              "title": "Performance evidence and operational limits lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L14-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Performance evidence and operational limits, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        },
+        {
+          "id": "L15",
+          "title": "Capstone persistence and recovery defense",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "L14"
+          ],
+          "objectives": [
+            "Explain capstone persistence and recovery defense and its boundary",
+            "Create a repeatable local artifact",
+            "Diagnose and repair a realistic failure",
+            "Transfer the lesson with explicit limits"
+          ],
+          "topics": [
+            "Capstone persistence and recovery defense",
+            "invariants",
+            "failure evidence"
+          ],
+          "tools": [
+            "shell",
+            "local synthetic fixture",
+            "inspection tool"
+          ],
+          "capstone_connection": "This lesson contributes capstone persistence and recovery defense to the databases local capstone.",
+          "teaching": [
+            {
+              "title": "Core model",
+              "body": "Build the mental model for capstone persistence and recovery defense before relying on a tool."
+            },
+            {
+              "title": "Guided failure",
+              "body": "Predict a failure, identify its boundary, and repair the smallest safe change."
+            },
+            {
+              "title": "Capstone link",
+              "body": "Apply capstone persistence and recovery defense to a bounded local capstone slice."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L15-E1",
+              "title": "Capstone persistence and recovery defense lab",
+              "brief": "Practice the lesson in a bounded synthetic fixture.",
+              "steps": [
+                "Predict behavior.",
+                "Implement or repair the smallest artifact.",
+                "Run checks and record evidence."
+              ],
+              "checks": [
+                "local synthetic fixture",
+                "happy path",
+                "negative path",
+                "evidence captured"
+              ],
+              "submission_questions": [
+                "What invariant does this protect?",
+                "Which diagnostic comes first?"
+              ]
+            },
+            {
+              "id": "L15-E2",
+              "title": "Unseen transfer",
+              "brief": "Apply the lesson to a new taught scenario.",
+              "steps": [
+                "State safety assumptions.",
+                "Create or repair the artifact.",
+                "Explain trade-offs."
+              ],
+              "checks": [
+                "prerequisites only",
+                "repeatable artifact",
+                "trade-off justified"
+              ],
+              "submission_questions": [
+                "What would make this unsafe?",
+                "What evidence is required before handoff?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "fixture validation",
+            "behavior check",
+            "failure-path check",
+            "static or documentation check"
+          ],
+          "mastery_gate": [
+            "All checks pass",
+            "All required practice evidence is current and correct",
+            "Invariant and failure boundary are explained",
+            "No unsafe external or destructive action is used"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "conceptual prompt 1: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 2: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 3: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 4: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 5: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 6: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 7: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 8: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 9: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "conceptual prompt 10: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "implementation": [
+              "implementation prompt 1: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 2: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 3: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 4: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 5: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 6: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 7: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 8: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 9: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "implementation prompt 10: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "behavior_debug": [
+              "behavior_debug prompt 1: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 2: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 3: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 4: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 5: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 6: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 7: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 8: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 9: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "behavior_debug prompt 10: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "execution_repair": [
+              "execution_repair prompt 1: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 2: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 3: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 4: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 5: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 6: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 7: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 8: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 9: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "execution_repair prompt 10: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "static_analysis": [
+              "static_analysis prompt 1: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 2: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 3: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 4: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 5: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 6: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 7: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 8: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 9: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "static_analysis prompt 10: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary."
+            ],
+            "application": [
+              "application prompt 1: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 2: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 3: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 4: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 5: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 6: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 7: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 8: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 9: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary.",
+              "application prompt 10: For Capstone persistence and recovery defense, explain the invariant, evidence, and safe failure boundary."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

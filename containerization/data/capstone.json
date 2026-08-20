@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "dojo_id": "containerization",
+  "title": "containerization local capstone",
+  "purpose": "Supply a tested observable recoverable subsystem for the shared service.",
+  "system_context": "Local synthetic deployment lab.",
+  "principles": [
+    "local-only synthetic data",
+    "least privilege",
+    "reproducibility",
+    "failure evidence",
+    "explicit ownership boundaries"
+  ],
+  "subsystems": [
+    {
+      "id": "S0",
+      "title": "Phase 0",
+      "phase_id": "P0",
+      "evidence": "Acceptance and failure evidence."
+    },
+    {
+      "id": "S1",
+      "title": "Phase 1",
+      "phase_id": "P1",
+      "evidence": "Acceptance and failure evidence."
+    },
+    {
+      "id": "S2",
+      "title": "Phase 2",
+      "phase_id": "P2",
+      "evidence": "Acceptance and failure evidence."
+    },
+    {
+      "id": "S3",
+      "title": "Phase 3",
+      "phase_id": "P3",
+      "evidence": "Acceptance and failure evidence."
+    }
+  ],
+  "acceptance_criteria": [
+    "Clean setup passes",
+    "Failure behavior is observable",
+    "No public target or secret is used",
+    "Deferred ownership is documented"
+  ],
+  "deferred_decisions": [
+    "remote deployment",
+    "cross-system recovery"
+  ],
+  "handoff": "Next dojo revalidates assumptions."
+}
