@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "dojo_id": "continuous-deployment",
+  "title": "Continuous Deployment Dojo capstone",
+  "purpose": "Promote an immutable web-service release through tested gates and recover safely from a failed release.",
+  "system_context": "Synthetic internet-facing web service with bounded model inference and external dependency; local substitutes are authoritative early.",
+  "principles": [
+    "Build once, promote many",
+    "Evidence before advancement",
+    "Compatibility before rollout",
+    "Rollback is tested",
+    "Supply-chain provenance is explicit"
+  ],
+  "subsystems": [
+    {
+      "id": "cd-phase-1",
+      "name": "Delivery foundations",
+      "curriculum_phase_id": "cd-phase-1",
+      "contract": "Demonstrate delivery foundations capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    },
+    {
+      "id": "cd-phase-2",
+      "name": "Artifact integrity",
+      "curriculum_phase_id": "cd-phase-2",
+      "contract": "Demonstrate artifact integrity capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    },
+    {
+      "id": "cd-phase-3",
+      "name": "Promotion and compatibility",
+      "curriculum_phase_id": "cd-phase-3",
+      "contract": "Demonstrate promotion and compatibility capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    },
+    {
+      "id": "cd-phase-4",
+      "name": "Rollback and delivery defense",
+      "curriculum_phase_id": "cd-phase-4",
+      "contract": "Demonstrate rollback and delivery defense capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    "The release is built once and promoted by digest.",
+    "Compatibility, provenance, and policy gates can reject a release.",
+    "A failed rollout is aborted or rolled back using evidence."
+  ],
+  "deferred_decisions": [
+    "Provider-specific production work follows a current preparation gate.",
+    "Cloud services require a measured product requirement."
+  ],
+  "handoff": "Pass evidence forward without transferring learner mastery records."
+}

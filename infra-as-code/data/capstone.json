@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "dojo_id": "infra-as-code",
+  "title": "Infrastructure as Code Dojo capstone",
+  "purpose": "Provision and retire an isolated web-service environment from declarative source while recovering state and controlling cost.",
+  "system_context": "Synthetic internet-facing web service with bounded model inference and external dependency; local substitutes are authoritative early.",
+  "principles": [
+    "Desired state is reviewable",
+    "State is protected and recoverable",
+    "Least privilege and isolation",
+    "Drift is detected before convergence",
+    "Every billable resource has an owner and teardown path"
+  ],
+  "subsystems": [
+    {
+      "id": "iac-phase-1",
+      "name": "Declarative foundations",
+      "curriculum_phase_id": "iac-phase-1",
+      "contract": "Demonstrate declarative foundations capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    },
+    {
+      "id": "iac-phase-2",
+      "name": "State and convergence",
+      "curriculum_phase_id": "iac-phase-2",
+      "contract": "Demonstrate state and convergence capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    },
+    {
+      "id": "iac-phase-3",
+      "name": "Platform primitives",
+      "curriculum_phase_id": "iac-phase-3",
+      "contract": "Demonstrate platform primitives capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    },
+    {
+      "id": "iac-phase-4",
+      "name": "Cost, recovery, and teardown",
+      "curriculum_phase_id": "iac-phase-4",
+      "contract": "Demonstrate cost, recovery, and teardown capability.",
+      "evidence": [
+        "Passing phase checks",
+        "Bounded artifact, plan, or recovery record."
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    "Plans identify resources and least-privilege boundaries.",
+    "State backup and recovery work on a disposable fixture.",
+    "Controlled drift is detected and reconciled.",
+    "Cost, scope, and teardown checks pass."
+  ],
+  "deferred_decisions": [
+    "Provider-specific production work follows a current preparation gate.",
+    "Cloud services require a measured product requirement."
+  ],
+  "handoff": "Pass evidence forward without transferring learner mastery records."
+}
