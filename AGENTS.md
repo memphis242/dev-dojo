@@ -12,8 +12,10 @@ the learner explicitly revises them.
 - Each top-level dojo directory is an independent learning environment. The
   current collection includes `rust/`, `containerization/`,
   `continuous-deployment/`, `databases/`, `deployment-operations/`,
-  `distributed-infra/`, `infra-as-code/`, `linux-sysadmin/`, `networking/`,
-  `security-engineering/`, and `virtualization/`.
+  `distributed-infra/`, `infra-as-code/`, `linux-sysadmin/`, `ml-ops/`,
+  `networking/`, and `security-engineering/`. Virtualization is taught as a
+  lab substrate within `linux-sysadmin/` rather than as a separate mastery
+  track.
 - Select the relevant dojo before beginning work. Read and write its
   curriculum, learner state, reviews, submissions, evaluations, practice
   sessions, exercises, tests, and capstone data within that dojo's directory.
