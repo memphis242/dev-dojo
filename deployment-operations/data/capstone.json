@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dojo_id": "deployment-operations",
+  "title": "deployment-operations production defense capstone",
+  "purpose": "Operate and defend the complete production-shaped deployment.",
+  "system_context": "Internet-facing web service represented only by local synthetic, disposable fixtures.",
+  "principles": [
+    "least privilege",
+    "explicit ownership",
+    "reversible change",
+    "observable failure",
+    "tested recovery",
+    "local authorization boundary"
+  ],
+  "subsystems": [
+    {
+      "id": "S0",
+      "title": "Deployment Operations Dojo",
+      "phase_id": "P0",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Operational foundations."
+    },
+    {
+      "id": "S1",
+      "title": "Deployment Operations Dojo",
+      "phase_id": "P1",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Reliability controls."
+    },
+    {
+      "id": "S2",
+      "title": "Deployment Operations Dojo",
+      "phase_id": "P2",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Incident practice."
+    },
+    {
+      "id": "S3",
+      "title": "Deployment Operations Dojo",
+      "phase_id": "P3",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Recovery operations."
+    },
+    {
+      "id": "S4",
+      "title": "Deployment Operations Dojo",
+      "phase_id": "P4",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Operational defense."
+    }
+  ],
+  "acceptance_criteria": [
+    "Every phase gate has artifact and explanation evidence",
+    "Clean and degraded paths are observable",
+    "Recovery is measured and repeatable",
+    "No unauthorized target or secret is used",
+    "Residual risks and deferred decisions are explicit"
+  ],
+  "deferred_decisions": [
+    "provider-specific production controls",
+    "live traffic and third-party testing"
+  ],
+  "handoff": "The next dojo receives only documented contracts and independently revalidates evidence."
+}

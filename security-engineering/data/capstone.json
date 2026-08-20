@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "dojo_id": "security-engineering",
+  "title": "security-engineering production defense capstone",
+  "purpose": "Synthesize tested security controls for the deployment capstone.",
+  "system_context": "Internet-facing web service represented only by local synthetic, disposable fixtures.",
+  "principles": [
+    "least privilege",
+    "explicit ownership",
+    "reversible change",
+    "observable failure",
+    "tested recovery",
+    "local authorization boundary"
+  ],
+  "subsystems": [
+    {
+      "id": "S0",
+      "title": "Security Engineering Dojo",
+      "phase_id": "P0",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Foundations and boundaries."
+    },
+    {
+      "id": "S1",
+      "title": "Security Engineering Dojo",
+      "phase_id": "P1",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Controls and evidence."
+    },
+    {
+      "id": "S2",
+      "title": "Security Engineering Dojo",
+      "phase_id": "P2",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Adversarial response."
+    },
+    {
+      "id": "S3",
+      "title": "Security Engineering Dojo",
+      "phase_id": "P3",
+      "evidence": "Measured acceptance, failure, recovery, and handoff evidence for Defense and handoff."
+    }
+  ],
+  "acceptance_criteria": [
+    "Every phase gate has artifact and explanation evidence",
+    "Clean and degraded paths are observable",
+    "Recovery is measured and repeatable",
+    "No unauthorized target or secret is used",
+    "Residual risks and deferred decisions are explicit"
+  ],
+  "deferred_decisions": [
+    "provider-specific production controls",
+    "live traffic and third-party testing"
+  ],
+  "handoff": "The next dojo receives only documented contracts and independently revalidates evidence."
+}
