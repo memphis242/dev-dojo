@@ -1,0 +1,2194 @@
+{
+  "schema_version": 1,
+  "dojo": {
+    "id": "distributed-infra",
+    "title": "Distributed Infrastructure Dojo",
+    "short_title": "Distributed Infrastructure",
+    "description": "Independent mastery environment.",
+    "scope": "safe evidence desired state placement lifecycle discovery ingress failure domains replicas persistent state identity limits rollouts observability recovery capacity resilience",
+    "entry_requirements": [
+      "Experienced engineer learning from first principles",
+      "Authorized synthetic local lab"
+    ],
+    "safety_boundary": "Authorized disposable localhost fixtures, synthetic data, least privilege, verified teardown."
+  },
+  "grading": {
+    "pass_percent": 70,
+    "dimensions": [
+      {
+        "id": "correctness",
+        "name": "correctness",
+        "description": "Trainer-evaluated dimension."
+      },
+      {
+        "id": "mental_model",
+        "name": "mental_model",
+        "description": "Trainer-evaluated dimension."
+      },
+      {
+        "id": "safe_practice",
+        "name": "safe_practice",
+        "description": "Trainer-evaluated dimension."
+      },
+      {
+        "id": "workflow",
+        "name": "workflow",
+        "description": "Trainer-evaluated dimension."
+      },
+      {
+        "id": "independence",
+        "name": "independence",
+        "description": "Trainer-evaluated dimension."
+      }
+    ]
+  },
+  "practice": {
+    "generator_version": "1",
+    "categories": [
+      {
+        "id": "conceptual",
+        "name": "conceptual",
+        "description": "Constructed evidence."
+      },
+      {
+        "id": "implementation",
+        "name": "implementation",
+        "description": "Constructed evidence."
+      },
+      {
+        "id": "behavior_debug",
+        "name": "behavior_debug",
+        "description": "Constructed evidence."
+      },
+      {
+        "id": "execution_repair",
+        "name": "execution_repair",
+        "description": "Constructed evidence."
+      },
+      {
+        "id": "static_analysis",
+        "name": "static_analysis",
+        "description": "Constructed evidence."
+      },
+      {
+        "id": "application",
+        "name": "application",
+        "description": "Constructed evidence."
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Foundations",
+      "outcome": "Build foundations capability.",
+      "gate": "Integrate four lessons with checks and recovery evidence.",
+      "lessons": [
+        {
+          "id": "D00",
+          "title": "Safe Evidence",
+          "duration": "90-120 minutes",
+          "prerequisites": [],
+          "objectives": [
+            "Explain safe evidence.",
+            "Implement a bounded safe evidence fixture.",
+            "Diagnose and recover a safe evidence failure."
+          ],
+          "topics": [
+            "safe evidence",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "safe evidence is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic safe evidence fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D00-E1",
+              "title": "First bounded operational notebook",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "safe evidence: conceptual response 1 using the synthetic lab.",
+              "safe evidence: conceptual response 2 using the synthetic lab.",
+              "safe evidence: conceptual response 3 using the synthetic lab.",
+              "safe evidence: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "safe evidence: implementation response 1 using the synthetic lab.",
+              "safe evidence: implementation response 2 using the synthetic lab.",
+              "safe evidence: implementation response 3 using the synthetic lab.",
+              "safe evidence: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "safe evidence: behavior_debug response 1 using the synthetic lab.",
+              "safe evidence: behavior_debug response 2 using the synthetic lab.",
+              "safe evidence: behavior_debug response 3 using the synthetic lab.",
+              "safe evidence: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "safe evidence: execution_repair response 1 using the synthetic lab.",
+              "safe evidence: execution_repair response 2 using the synthetic lab.",
+              "safe evidence: execution_repair response 3 using the synthetic lab.",
+              "safe evidence: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "safe evidence: static_analysis response 1 using the synthetic lab.",
+              "safe evidence: static_analysis response 2 using the synthetic lab.",
+              "safe evidence: static_analysis response 3 using the synthetic lab.",
+              "safe evidence: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "safe evidence: application response 1 using the synthetic lab.",
+              "safe evidence: application response 2 using the synthetic lab.",
+              "safe evidence: application response 3 using the synthetic lab.",
+              "safe evidence: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D01",
+          "title": "Desired State",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D00"
+          ],
+          "objectives": [
+            "Explain desired state.",
+            "Implement a bounded desired state fixture.",
+            "Diagnose and recover a desired state failure."
+          ],
+          "topics": [
+            "desired state",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "desired state is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic desired state fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D01-E1",
+              "title": "Applied desired state",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "desired state: conceptual response 1 using the synthetic lab.",
+              "desired state: conceptual response 2 using the synthetic lab.",
+              "desired state: conceptual response 3 using the synthetic lab.",
+              "desired state: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "desired state: implementation response 1 using the synthetic lab.",
+              "desired state: implementation response 2 using the synthetic lab.",
+              "desired state: implementation response 3 using the synthetic lab.",
+              "desired state: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "desired state: behavior_debug response 1 using the synthetic lab.",
+              "desired state: behavior_debug response 2 using the synthetic lab.",
+              "desired state: behavior_debug response 3 using the synthetic lab.",
+              "desired state: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "desired state: execution_repair response 1 using the synthetic lab.",
+              "desired state: execution_repair response 2 using the synthetic lab.",
+              "desired state: execution_repair response 3 using the synthetic lab.",
+              "desired state: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "desired state: static_analysis response 1 using the synthetic lab.",
+              "desired state: static_analysis response 2 using the synthetic lab.",
+              "desired state: static_analysis response 3 using the synthetic lab.",
+              "desired state: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "desired state: application response 1 using the synthetic lab.",
+              "desired state: application response 2 using the synthetic lab.",
+              "desired state: application response 3 using the synthetic lab.",
+              "desired state: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D02",
+          "title": "Placement",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D01"
+          ],
+          "objectives": [
+            "Explain placement.",
+            "Implement a bounded placement fixture.",
+            "Diagnose and recover a placement failure."
+          ],
+          "topics": [
+            "placement",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "placement is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic placement fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D02-E1",
+              "title": "Applied placement",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "placement: conceptual response 1 using the synthetic lab.",
+              "placement: conceptual response 2 using the synthetic lab.",
+              "placement: conceptual response 3 using the synthetic lab.",
+              "placement: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "placement: implementation response 1 using the synthetic lab.",
+              "placement: implementation response 2 using the synthetic lab.",
+              "placement: implementation response 3 using the synthetic lab.",
+              "placement: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "placement: behavior_debug response 1 using the synthetic lab.",
+              "placement: behavior_debug response 2 using the synthetic lab.",
+              "placement: behavior_debug response 3 using the synthetic lab.",
+              "placement: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "placement: execution_repair response 1 using the synthetic lab.",
+              "placement: execution_repair response 2 using the synthetic lab.",
+              "placement: execution_repair response 3 using the synthetic lab.",
+              "placement: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "placement: static_analysis response 1 using the synthetic lab.",
+              "placement: static_analysis response 2 using the synthetic lab.",
+              "placement: static_analysis response 3 using the synthetic lab.",
+              "placement: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "placement: application response 1 using the synthetic lab.",
+              "placement: application response 2 using the synthetic lab.",
+              "placement: application response 3 using the synthetic lab.",
+              "placement: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D03",
+          "title": "Lifecycle",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D02"
+          ],
+          "objectives": [
+            "Explain lifecycle.",
+            "Implement a bounded lifecycle fixture.",
+            "Diagnose and recover a lifecycle failure."
+          ],
+          "topics": [
+            "lifecycle",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "lifecycle is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic lifecycle fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D03-E1",
+              "title": "Applied lifecycle",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "lifecycle: conceptual response 1 using the synthetic lab.",
+              "lifecycle: conceptual response 2 using the synthetic lab.",
+              "lifecycle: conceptual response 3 using the synthetic lab.",
+              "lifecycle: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "lifecycle: implementation response 1 using the synthetic lab.",
+              "lifecycle: implementation response 2 using the synthetic lab.",
+              "lifecycle: implementation response 3 using the synthetic lab.",
+              "lifecycle: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "lifecycle: behavior_debug response 1 using the synthetic lab.",
+              "lifecycle: behavior_debug response 2 using the synthetic lab.",
+              "lifecycle: behavior_debug response 3 using the synthetic lab.",
+              "lifecycle: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "lifecycle: execution_repair response 1 using the synthetic lab.",
+              "lifecycle: execution_repair response 2 using the synthetic lab.",
+              "lifecycle: execution_repair response 3 using the synthetic lab.",
+              "lifecycle: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "lifecycle: static_analysis response 1 using the synthetic lab.",
+              "lifecycle: static_analysis response 2 using the synthetic lab.",
+              "lifecycle: static_analysis response 3 using the synthetic lab.",
+              "lifecycle: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "lifecycle: application response 1 using the synthetic lab.",
+              "lifecycle: application response 2 using the synthetic lab.",
+              "lifecycle: application response 3 using the synthetic lab.",
+              "lifecycle: application response 4 using the synthetic lab."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Runtime boundaries",
+      "outcome": "Build runtime boundaries capability.",
+      "gate": "Integrate four lessons with checks and recovery evidence.",
+      "lessons": [
+        {
+          "id": "D04",
+          "title": "Discovery",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D03"
+          ],
+          "objectives": [
+            "Explain discovery.",
+            "Implement a bounded discovery fixture.",
+            "Diagnose and recover a discovery failure."
+          ],
+          "topics": [
+            "discovery",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "discovery is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic discovery fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D04-E1",
+              "title": "Applied discovery",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "discovery: conceptual response 1 using the synthetic lab.",
+              "discovery: conceptual response 2 using the synthetic lab.",
+              "discovery: conceptual response 3 using the synthetic lab.",
+              "discovery: conceptual response 4 using the synthetic lab.",
+              "discovery: conceptual response 5 using the synthetic lab.",
+              "discovery: conceptual response 6 using the synthetic lab.",
+              "discovery: conceptual response 7 using the synthetic lab.",
+              "discovery: conceptual response 8 using the synthetic lab.",
+              "discovery: conceptual response 9 using the synthetic lab.",
+              "discovery: conceptual response 10 using the synthetic lab."
+            ],
+            "implementation": [
+              "discovery: implementation response 1 using the synthetic lab.",
+              "discovery: implementation response 2 using the synthetic lab.",
+              "discovery: implementation response 3 using the synthetic lab.",
+              "discovery: implementation response 4 using the synthetic lab.",
+              "discovery: implementation response 5 using the synthetic lab.",
+              "discovery: implementation response 6 using the synthetic lab.",
+              "discovery: implementation response 7 using the synthetic lab.",
+              "discovery: implementation response 8 using the synthetic lab.",
+              "discovery: implementation response 9 using the synthetic lab.",
+              "discovery: implementation response 10 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "discovery: behavior_debug response 1 using the synthetic lab.",
+              "discovery: behavior_debug response 2 using the synthetic lab.",
+              "discovery: behavior_debug response 3 using the synthetic lab.",
+              "discovery: behavior_debug response 4 using the synthetic lab.",
+              "discovery: behavior_debug response 5 using the synthetic lab.",
+              "discovery: behavior_debug response 6 using the synthetic lab.",
+              "discovery: behavior_debug response 7 using the synthetic lab.",
+              "discovery: behavior_debug response 8 using the synthetic lab.",
+              "discovery: behavior_debug response 9 using the synthetic lab.",
+              "discovery: behavior_debug response 10 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "discovery: execution_repair response 1 using the synthetic lab.",
+              "discovery: execution_repair response 2 using the synthetic lab.",
+              "discovery: execution_repair response 3 using the synthetic lab.",
+              "discovery: execution_repair response 4 using the synthetic lab.",
+              "discovery: execution_repair response 5 using the synthetic lab.",
+              "discovery: execution_repair response 6 using the synthetic lab.",
+              "discovery: execution_repair response 7 using the synthetic lab.",
+              "discovery: execution_repair response 8 using the synthetic lab.",
+              "discovery: execution_repair response 9 using the synthetic lab.",
+              "discovery: execution_repair response 10 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "discovery: static_analysis response 1 using the synthetic lab.",
+              "discovery: static_analysis response 2 using the synthetic lab.",
+              "discovery: static_analysis response 3 using the synthetic lab.",
+              "discovery: static_analysis response 4 using the synthetic lab.",
+              "discovery: static_analysis response 5 using the synthetic lab.",
+              "discovery: static_analysis response 6 using the synthetic lab.",
+              "discovery: static_analysis response 7 using the synthetic lab.",
+              "discovery: static_analysis response 8 using the synthetic lab.",
+              "discovery: static_analysis response 9 using the synthetic lab.",
+              "discovery: static_analysis response 10 using the synthetic lab."
+            ],
+            "application": [
+              "discovery: application response 1 using the synthetic lab.",
+              "discovery: application response 2 using the synthetic lab.",
+              "discovery: application response 3 using the synthetic lab.",
+              "discovery: application response 4 using the synthetic lab.",
+              "discovery: application response 5 using the synthetic lab.",
+              "discovery: application response 6 using the synthetic lab.",
+              "discovery: application response 7 using the synthetic lab.",
+              "discovery: application response 8 using the synthetic lab.",
+              "discovery: application response 9 using the synthetic lab.",
+              "discovery: application response 10 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D05",
+          "title": "Ingress",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D04"
+          ],
+          "objectives": [
+            "Explain ingress.",
+            "Implement a bounded ingress fixture.",
+            "Diagnose and recover a ingress failure."
+          ],
+          "topics": [
+            "ingress",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "ingress is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic ingress fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D05-E1",
+              "title": "Applied ingress",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "ingress: conceptual response 1 using the synthetic lab.",
+              "ingress: conceptual response 2 using the synthetic lab.",
+              "ingress: conceptual response 3 using the synthetic lab.",
+              "ingress: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "ingress: implementation response 1 using the synthetic lab.",
+              "ingress: implementation response 2 using the synthetic lab.",
+              "ingress: implementation response 3 using the synthetic lab.",
+              "ingress: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "ingress: behavior_debug response 1 using the synthetic lab.",
+              "ingress: behavior_debug response 2 using the synthetic lab.",
+              "ingress: behavior_debug response 3 using the synthetic lab.",
+              "ingress: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "ingress: execution_repair response 1 using the synthetic lab.",
+              "ingress: execution_repair response 2 using the synthetic lab.",
+              "ingress: execution_repair response 3 using the synthetic lab.",
+              "ingress: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "ingress: static_analysis response 1 using the synthetic lab.",
+              "ingress: static_analysis response 2 using the synthetic lab.",
+              "ingress: static_analysis response 3 using the synthetic lab.",
+              "ingress: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "ingress: application response 1 using the synthetic lab.",
+              "ingress: application response 2 using the synthetic lab.",
+              "ingress: application response 3 using the synthetic lab.",
+              "ingress: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D06",
+          "title": "Failure Domains",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D05"
+          ],
+          "objectives": [
+            "Explain failure domains.",
+            "Implement a bounded failure domains fixture.",
+            "Diagnose and recover a failure domains failure."
+          ],
+          "topics": [
+            "failure domains",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "failure domains is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic failure domains fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D06-E1",
+              "title": "Applied failure domains",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "failure domains: conceptual response 1 using the synthetic lab.",
+              "failure domains: conceptual response 2 using the synthetic lab.",
+              "failure domains: conceptual response 3 using the synthetic lab.",
+              "failure domains: conceptual response 4 using the synthetic lab.",
+              "failure domains: conceptual response 5 using the synthetic lab.",
+              "failure domains: conceptual response 6 using the synthetic lab.",
+              "failure domains: conceptual response 7 using the synthetic lab.",
+              "failure domains: conceptual response 8 using the synthetic lab.",
+              "failure domains: conceptual response 9 using the synthetic lab.",
+              "failure domains: conceptual response 10 using the synthetic lab."
+            ],
+            "implementation": [
+              "failure domains: implementation response 1 using the synthetic lab.",
+              "failure domains: implementation response 2 using the synthetic lab.",
+              "failure domains: implementation response 3 using the synthetic lab.",
+              "failure domains: implementation response 4 using the synthetic lab.",
+              "failure domains: implementation response 5 using the synthetic lab.",
+              "failure domains: implementation response 6 using the synthetic lab.",
+              "failure domains: implementation response 7 using the synthetic lab.",
+              "failure domains: implementation response 8 using the synthetic lab.",
+              "failure domains: implementation response 9 using the synthetic lab.",
+              "failure domains: implementation response 10 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "failure domains: behavior_debug response 1 using the synthetic lab.",
+              "failure domains: behavior_debug response 2 using the synthetic lab.",
+              "failure domains: behavior_debug response 3 using the synthetic lab.",
+              "failure domains: behavior_debug response 4 using the synthetic lab.",
+              "failure domains: behavior_debug response 5 using the synthetic lab.",
+              "failure domains: behavior_debug response 6 using the synthetic lab.",
+              "failure domains: behavior_debug response 7 using the synthetic lab.",
+              "failure domains: behavior_debug response 8 using the synthetic lab.",
+              "failure domains: behavior_debug response 9 using the synthetic lab.",
+              "failure domains: behavior_debug response 10 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "failure domains: execution_repair response 1 using the synthetic lab.",
+              "failure domains: execution_repair response 2 using the synthetic lab.",
+              "failure domains: execution_repair response 3 using the synthetic lab.",
+              "failure domains: execution_repair response 4 using the synthetic lab.",
+              "failure domains: execution_repair response 5 using the synthetic lab.",
+              "failure domains: execution_repair response 6 using the synthetic lab.",
+              "failure domains: execution_repair response 7 using the synthetic lab.",
+              "failure domains: execution_repair response 8 using the synthetic lab.",
+              "failure domains: execution_repair response 9 using the synthetic lab.",
+              "failure domains: execution_repair response 10 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "failure domains: static_analysis response 1 using the synthetic lab.",
+              "failure domains: static_analysis response 2 using the synthetic lab.",
+              "failure domains: static_analysis response 3 using the synthetic lab.",
+              "failure domains: static_analysis response 4 using the synthetic lab.",
+              "failure domains: static_analysis response 5 using the synthetic lab.",
+              "failure domains: static_analysis response 6 using the synthetic lab.",
+              "failure domains: static_analysis response 7 using the synthetic lab.",
+              "failure domains: static_analysis response 8 using the synthetic lab.",
+              "failure domains: static_analysis response 9 using the synthetic lab.",
+              "failure domains: static_analysis response 10 using the synthetic lab."
+            ],
+            "application": [
+              "failure domains: application response 1 using the synthetic lab.",
+              "failure domains: application response 2 using the synthetic lab.",
+              "failure domains: application response 3 using the synthetic lab.",
+              "failure domains: application response 4 using the synthetic lab.",
+              "failure domains: application response 5 using the synthetic lab.",
+              "failure domains: application response 6 using the synthetic lab.",
+              "failure domains: application response 7 using the synthetic lab.",
+              "failure domains: application response 8 using the synthetic lab.",
+              "failure domains: application response 9 using the synthetic lab.",
+              "failure domains: application response 10 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D07",
+          "title": "Replicas",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D06"
+          ],
+          "objectives": [
+            "Explain replicas.",
+            "Implement a bounded replicas fixture.",
+            "Diagnose and recover a replicas failure."
+          ],
+          "topics": [
+            "replicas",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "replicas is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic replicas fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D07-E1",
+              "title": "Applied replicas",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "replicas: conceptual response 1 using the synthetic lab.",
+              "replicas: conceptual response 2 using the synthetic lab.",
+              "replicas: conceptual response 3 using the synthetic lab.",
+              "replicas: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "replicas: implementation response 1 using the synthetic lab.",
+              "replicas: implementation response 2 using the synthetic lab.",
+              "replicas: implementation response 3 using the synthetic lab.",
+              "replicas: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "replicas: behavior_debug response 1 using the synthetic lab.",
+              "replicas: behavior_debug response 2 using the synthetic lab.",
+              "replicas: behavior_debug response 3 using the synthetic lab.",
+              "replicas: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "replicas: execution_repair response 1 using the synthetic lab.",
+              "replicas: execution_repair response 2 using the synthetic lab.",
+              "replicas: execution_repair response 3 using the synthetic lab.",
+              "replicas: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "replicas: static_analysis response 1 using the synthetic lab.",
+              "replicas: static_analysis response 2 using the synthetic lab.",
+              "replicas: static_analysis response 3 using the synthetic lab.",
+              "replicas: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "replicas: application response 1 using the synthetic lab.",
+              "replicas: application response 2 using the synthetic lab.",
+              "replicas: application response 3 using the synthetic lab.",
+              "replicas: application response 4 using the synthetic lab."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Promotion and failure",
+      "outcome": "Build promotion and failure capability.",
+      "gate": "Integrate four lessons with checks and recovery evidence.",
+      "lessons": [
+        {
+          "id": "D08",
+          "title": "Persistent State",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D07"
+          ],
+          "objectives": [
+            "Explain persistent state.",
+            "Implement a bounded persistent state fixture.",
+            "Diagnose and recover a persistent state failure."
+          ],
+          "topics": [
+            "persistent state",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "persistent state is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic persistent state fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D08-E1",
+              "title": "Applied persistent state",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "persistent state: conceptual response 1 using the synthetic lab.",
+              "persistent state: conceptual response 2 using the synthetic lab.",
+              "persistent state: conceptual response 3 using the synthetic lab.",
+              "persistent state: conceptual response 4 using the synthetic lab.",
+              "persistent state: conceptual response 5 using the synthetic lab.",
+              "persistent state: conceptual response 6 using the synthetic lab.",
+              "persistent state: conceptual response 7 using the synthetic lab.",
+              "persistent state: conceptual response 8 using the synthetic lab.",
+              "persistent state: conceptual response 9 using the synthetic lab.",
+              "persistent state: conceptual response 10 using the synthetic lab."
+            ],
+            "implementation": [
+              "persistent state: implementation response 1 using the synthetic lab.",
+              "persistent state: implementation response 2 using the synthetic lab.",
+              "persistent state: implementation response 3 using the synthetic lab.",
+              "persistent state: implementation response 4 using the synthetic lab.",
+              "persistent state: implementation response 5 using the synthetic lab.",
+              "persistent state: implementation response 6 using the synthetic lab.",
+              "persistent state: implementation response 7 using the synthetic lab.",
+              "persistent state: implementation response 8 using the synthetic lab.",
+              "persistent state: implementation response 9 using the synthetic lab.",
+              "persistent state: implementation response 10 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "persistent state: behavior_debug response 1 using the synthetic lab.",
+              "persistent state: behavior_debug response 2 using the synthetic lab.",
+              "persistent state: behavior_debug response 3 using the synthetic lab.",
+              "persistent state: behavior_debug response 4 using the synthetic lab.",
+              "persistent state: behavior_debug response 5 using the synthetic lab.",
+              "persistent state: behavior_debug response 6 using the synthetic lab.",
+              "persistent state: behavior_debug response 7 using the synthetic lab.",
+              "persistent state: behavior_debug response 8 using the synthetic lab.",
+              "persistent state: behavior_debug response 9 using the synthetic lab.",
+              "persistent state: behavior_debug response 10 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "persistent state: execution_repair response 1 using the synthetic lab.",
+              "persistent state: execution_repair response 2 using the synthetic lab.",
+              "persistent state: execution_repair response 3 using the synthetic lab.",
+              "persistent state: execution_repair response 4 using the synthetic lab.",
+              "persistent state: execution_repair response 5 using the synthetic lab.",
+              "persistent state: execution_repair response 6 using the synthetic lab.",
+              "persistent state: execution_repair response 7 using the synthetic lab.",
+              "persistent state: execution_repair response 8 using the synthetic lab.",
+              "persistent state: execution_repair response 9 using the synthetic lab.",
+              "persistent state: execution_repair response 10 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "persistent state: static_analysis response 1 using the synthetic lab.",
+              "persistent state: static_analysis response 2 using the synthetic lab.",
+              "persistent state: static_analysis response 3 using the synthetic lab.",
+              "persistent state: static_analysis response 4 using the synthetic lab.",
+              "persistent state: static_analysis response 5 using the synthetic lab.",
+              "persistent state: static_analysis response 6 using the synthetic lab.",
+              "persistent state: static_analysis response 7 using the synthetic lab.",
+              "persistent state: static_analysis response 8 using the synthetic lab.",
+              "persistent state: static_analysis response 9 using the synthetic lab.",
+              "persistent state: static_analysis response 10 using the synthetic lab."
+            ],
+            "application": [
+              "persistent state: application response 1 using the synthetic lab.",
+              "persistent state: application response 2 using the synthetic lab.",
+              "persistent state: application response 3 using the synthetic lab.",
+              "persistent state: application response 4 using the synthetic lab.",
+              "persistent state: application response 5 using the synthetic lab.",
+              "persistent state: application response 6 using the synthetic lab.",
+              "persistent state: application response 7 using the synthetic lab.",
+              "persistent state: application response 8 using the synthetic lab.",
+              "persistent state: application response 9 using the synthetic lab.",
+              "persistent state: application response 10 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D09",
+          "title": "Identity",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D08"
+          ],
+          "objectives": [
+            "Explain identity.",
+            "Implement a bounded identity fixture.",
+            "Diagnose and recover a identity failure."
+          ],
+          "topics": [
+            "identity",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "identity is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic identity fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D09-E1",
+              "title": "Applied identity",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "identity: conceptual response 1 using the synthetic lab.",
+              "identity: conceptual response 2 using the synthetic lab.",
+              "identity: conceptual response 3 using the synthetic lab.",
+              "identity: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "identity: implementation response 1 using the synthetic lab.",
+              "identity: implementation response 2 using the synthetic lab.",
+              "identity: implementation response 3 using the synthetic lab.",
+              "identity: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "identity: behavior_debug response 1 using the synthetic lab.",
+              "identity: behavior_debug response 2 using the synthetic lab.",
+              "identity: behavior_debug response 3 using the synthetic lab.",
+              "identity: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "identity: execution_repair response 1 using the synthetic lab.",
+              "identity: execution_repair response 2 using the synthetic lab.",
+              "identity: execution_repair response 3 using the synthetic lab.",
+              "identity: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "identity: static_analysis response 1 using the synthetic lab.",
+              "identity: static_analysis response 2 using the synthetic lab.",
+              "identity: static_analysis response 3 using the synthetic lab.",
+              "identity: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "identity: application response 1 using the synthetic lab.",
+              "identity: application response 2 using the synthetic lab.",
+              "identity: application response 3 using the synthetic lab.",
+              "identity: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D10",
+          "title": "Limits",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D09"
+          ],
+          "objectives": [
+            "Explain limits.",
+            "Implement a bounded limits fixture.",
+            "Diagnose and recover a limits failure."
+          ],
+          "topics": [
+            "limits",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "limits is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic limits fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D10-E1",
+              "title": "Applied limits",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "limits: conceptual response 1 using the synthetic lab.",
+              "limits: conceptual response 2 using the synthetic lab.",
+              "limits: conceptual response 3 using the synthetic lab.",
+              "limits: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "limits: implementation response 1 using the synthetic lab.",
+              "limits: implementation response 2 using the synthetic lab.",
+              "limits: implementation response 3 using the synthetic lab.",
+              "limits: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "limits: behavior_debug response 1 using the synthetic lab.",
+              "limits: behavior_debug response 2 using the synthetic lab.",
+              "limits: behavior_debug response 3 using the synthetic lab.",
+              "limits: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "limits: execution_repair response 1 using the synthetic lab.",
+              "limits: execution_repair response 2 using the synthetic lab.",
+              "limits: execution_repair response 3 using the synthetic lab.",
+              "limits: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "limits: static_analysis response 1 using the synthetic lab.",
+              "limits: static_analysis response 2 using the synthetic lab.",
+              "limits: static_analysis response 3 using the synthetic lab.",
+              "limits: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "limits: application response 1 using the synthetic lab.",
+              "limits: application response 2 using the synthetic lab.",
+              "limits: application response 3 using the synthetic lab.",
+              "limits: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D11",
+          "title": "Rollouts",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D10"
+          ],
+          "objectives": [
+            "Explain rollouts.",
+            "Implement a bounded rollouts fixture.",
+            "Diagnose and recover a rollouts failure."
+          ],
+          "topics": [
+            "rollouts",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "rollouts is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic rollouts fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D11-E1",
+              "title": "Applied rollouts",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "rollouts: conceptual response 1 using the synthetic lab.",
+              "rollouts: conceptual response 2 using the synthetic lab.",
+              "rollouts: conceptual response 3 using the synthetic lab.",
+              "rollouts: conceptual response 4 using the synthetic lab.",
+              "rollouts: conceptual response 5 using the synthetic lab.",
+              "rollouts: conceptual response 6 using the synthetic lab.",
+              "rollouts: conceptual response 7 using the synthetic lab.",
+              "rollouts: conceptual response 8 using the synthetic lab.",
+              "rollouts: conceptual response 9 using the synthetic lab.",
+              "rollouts: conceptual response 10 using the synthetic lab."
+            ],
+            "implementation": [
+              "rollouts: implementation response 1 using the synthetic lab.",
+              "rollouts: implementation response 2 using the synthetic lab.",
+              "rollouts: implementation response 3 using the synthetic lab.",
+              "rollouts: implementation response 4 using the synthetic lab.",
+              "rollouts: implementation response 5 using the synthetic lab.",
+              "rollouts: implementation response 6 using the synthetic lab.",
+              "rollouts: implementation response 7 using the synthetic lab.",
+              "rollouts: implementation response 8 using the synthetic lab.",
+              "rollouts: implementation response 9 using the synthetic lab.",
+              "rollouts: implementation response 10 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "rollouts: behavior_debug response 1 using the synthetic lab.",
+              "rollouts: behavior_debug response 2 using the synthetic lab.",
+              "rollouts: behavior_debug response 3 using the synthetic lab.",
+              "rollouts: behavior_debug response 4 using the synthetic lab.",
+              "rollouts: behavior_debug response 5 using the synthetic lab.",
+              "rollouts: behavior_debug response 6 using the synthetic lab.",
+              "rollouts: behavior_debug response 7 using the synthetic lab.",
+              "rollouts: behavior_debug response 8 using the synthetic lab.",
+              "rollouts: behavior_debug response 9 using the synthetic lab.",
+              "rollouts: behavior_debug response 10 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "rollouts: execution_repair response 1 using the synthetic lab.",
+              "rollouts: execution_repair response 2 using the synthetic lab.",
+              "rollouts: execution_repair response 3 using the synthetic lab.",
+              "rollouts: execution_repair response 4 using the synthetic lab.",
+              "rollouts: execution_repair response 5 using the synthetic lab.",
+              "rollouts: execution_repair response 6 using the synthetic lab.",
+              "rollouts: execution_repair response 7 using the synthetic lab.",
+              "rollouts: execution_repair response 8 using the synthetic lab.",
+              "rollouts: execution_repair response 9 using the synthetic lab.",
+              "rollouts: execution_repair response 10 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "rollouts: static_analysis response 1 using the synthetic lab.",
+              "rollouts: static_analysis response 2 using the synthetic lab.",
+              "rollouts: static_analysis response 3 using the synthetic lab.",
+              "rollouts: static_analysis response 4 using the synthetic lab.",
+              "rollouts: static_analysis response 5 using the synthetic lab.",
+              "rollouts: static_analysis response 6 using the synthetic lab.",
+              "rollouts: static_analysis response 7 using the synthetic lab.",
+              "rollouts: static_analysis response 8 using the synthetic lab.",
+              "rollouts: static_analysis response 9 using the synthetic lab.",
+              "rollouts: static_analysis response 10 using the synthetic lab."
+            ],
+            "application": [
+              "rollouts: application response 1 using the synthetic lab.",
+              "rollouts: application response 2 using the synthetic lab.",
+              "rollouts: application response 3 using the synthetic lab.",
+              "rollouts: application response 4 using the synthetic lab.",
+              "rollouts: application response 5 using the synthetic lab.",
+              "rollouts: application response 6 using the synthetic lab.",
+              "rollouts: application response 7 using the synthetic lab.",
+              "rollouts: application response 8 using the synthetic lab.",
+              "rollouts: application response 9 using the synthetic lab.",
+              "rollouts: application response 10 using the synthetic lab."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Operational defense",
+      "outcome": "Build operational defense capability.",
+      "gate": "Integrate four lessons with checks and recovery evidence.",
+      "lessons": [
+        {
+          "id": "D12",
+          "title": "Observability",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D11"
+          ],
+          "objectives": [
+            "Explain observability.",
+            "Implement a bounded observability fixture.",
+            "Diagnose and recover a observability failure."
+          ],
+          "topics": [
+            "observability",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "observability is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic observability fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D12-E1",
+              "title": "Applied observability",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "observability: conceptual response 1 using the synthetic lab.",
+              "observability: conceptual response 2 using the synthetic lab.",
+              "observability: conceptual response 3 using the synthetic lab.",
+              "observability: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "observability: implementation response 1 using the synthetic lab.",
+              "observability: implementation response 2 using the synthetic lab.",
+              "observability: implementation response 3 using the synthetic lab.",
+              "observability: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "observability: behavior_debug response 1 using the synthetic lab.",
+              "observability: behavior_debug response 2 using the synthetic lab.",
+              "observability: behavior_debug response 3 using the synthetic lab.",
+              "observability: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "observability: execution_repair response 1 using the synthetic lab.",
+              "observability: execution_repair response 2 using the synthetic lab.",
+              "observability: execution_repair response 3 using the synthetic lab.",
+              "observability: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "observability: static_analysis response 1 using the synthetic lab.",
+              "observability: static_analysis response 2 using the synthetic lab.",
+              "observability: static_analysis response 3 using the synthetic lab.",
+              "observability: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "observability: application response 1 using the synthetic lab.",
+              "observability: application response 2 using the synthetic lab.",
+              "observability: application response 3 using the synthetic lab.",
+              "observability: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D13",
+          "title": "Recovery",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D12"
+          ],
+          "objectives": [
+            "Explain recovery.",
+            "Implement a bounded recovery fixture.",
+            "Diagnose and recover a recovery failure."
+          ],
+          "topics": [
+            "recovery",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "recovery is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic recovery fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D13-E1",
+              "title": "Applied recovery",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "recovery: conceptual response 1 using the synthetic lab.",
+              "recovery: conceptual response 2 using the synthetic lab.",
+              "recovery: conceptual response 3 using the synthetic lab.",
+              "recovery: conceptual response 4 using the synthetic lab.",
+              "recovery: conceptual response 5 using the synthetic lab.",
+              "recovery: conceptual response 6 using the synthetic lab.",
+              "recovery: conceptual response 7 using the synthetic lab.",
+              "recovery: conceptual response 8 using the synthetic lab.",
+              "recovery: conceptual response 9 using the synthetic lab.",
+              "recovery: conceptual response 10 using the synthetic lab."
+            ],
+            "implementation": [
+              "recovery: implementation response 1 using the synthetic lab.",
+              "recovery: implementation response 2 using the synthetic lab.",
+              "recovery: implementation response 3 using the synthetic lab.",
+              "recovery: implementation response 4 using the synthetic lab.",
+              "recovery: implementation response 5 using the synthetic lab.",
+              "recovery: implementation response 6 using the synthetic lab.",
+              "recovery: implementation response 7 using the synthetic lab.",
+              "recovery: implementation response 8 using the synthetic lab.",
+              "recovery: implementation response 9 using the synthetic lab.",
+              "recovery: implementation response 10 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "recovery: behavior_debug response 1 using the synthetic lab.",
+              "recovery: behavior_debug response 2 using the synthetic lab.",
+              "recovery: behavior_debug response 3 using the synthetic lab.",
+              "recovery: behavior_debug response 4 using the synthetic lab.",
+              "recovery: behavior_debug response 5 using the synthetic lab.",
+              "recovery: behavior_debug response 6 using the synthetic lab.",
+              "recovery: behavior_debug response 7 using the synthetic lab.",
+              "recovery: behavior_debug response 8 using the synthetic lab.",
+              "recovery: behavior_debug response 9 using the synthetic lab.",
+              "recovery: behavior_debug response 10 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "recovery: execution_repair response 1 using the synthetic lab.",
+              "recovery: execution_repair response 2 using the synthetic lab.",
+              "recovery: execution_repair response 3 using the synthetic lab.",
+              "recovery: execution_repair response 4 using the synthetic lab.",
+              "recovery: execution_repair response 5 using the synthetic lab.",
+              "recovery: execution_repair response 6 using the synthetic lab.",
+              "recovery: execution_repair response 7 using the synthetic lab.",
+              "recovery: execution_repair response 8 using the synthetic lab.",
+              "recovery: execution_repair response 9 using the synthetic lab.",
+              "recovery: execution_repair response 10 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "recovery: static_analysis response 1 using the synthetic lab.",
+              "recovery: static_analysis response 2 using the synthetic lab.",
+              "recovery: static_analysis response 3 using the synthetic lab.",
+              "recovery: static_analysis response 4 using the synthetic lab.",
+              "recovery: static_analysis response 5 using the synthetic lab.",
+              "recovery: static_analysis response 6 using the synthetic lab.",
+              "recovery: static_analysis response 7 using the synthetic lab.",
+              "recovery: static_analysis response 8 using the synthetic lab.",
+              "recovery: static_analysis response 9 using the synthetic lab.",
+              "recovery: static_analysis response 10 using the synthetic lab."
+            ],
+            "application": [
+              "recovery: application response 1 using the synthetic lab.",
+              "recovery: application response 2 using the synthetic lab.",
+              "recovery: application response 3 using the synthetic lab.",
+              "recovery: application response 4 using the synthetic lab.",
+              "recovery: application response 5 using the synthetic lab.",
+              "recovery: application response 6 using the synthetic lab.",
+              "recovery: application response 7 using the synthetic lab.",
+              "recovery: application response 8 using the synthetic lab.",
+              "recovery: application response 9 using the synthetic lab.",
+              "recovery: application response 10 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D14",
+          "title": "Capacity",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D13"
+          ],
+          "objectives": [
+            "Explain capacity.",
+            "Implement a bounded capacity fixture.",
+            "Diagnose and recover a capacity failure."
+          ],
+          "topics": [
+            "capacity",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "capacity is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic capacity fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D14-E1",
+              "title": "Applied capacity",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "standard",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "capacity: conceptual response 1 using the synthetic lab.",
+              "capacity: conceptual response 2 using the synthetic lab.",
+              "capacity: conceptual response 3 using the synthetic lab.",
+              "capacity: conceptual response 4 using the synthetic lab."
+            ],
+            "implementation": [
+              "capacity: implementation response 1 using the synthetic lab.",
+              "capacity: implementation response 2 using the synthetic lab.",
+              "capacity: implementation response 3 using the synthetic lab.",
+              "capacity: implementation response 4 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "capacity: behavior_debug response 1 using the synthetic lab.",
+              "capacity: behavior_debug response 2 using the synthetic lab.",
+              "capacity: behavior_debug response 3 using the synthetic lab.",
+              "capacity: behavior_debug response 4 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "capacity: execution_repair response 1 using the synthetic lab.",
+              "capacity: execution_repair response 2 using the synthetic lab.",
+              "capacity: execution_repair response 3 using the synthetic lab.",
+              "capacity: execution_repair response 4 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "capacity: static_analysis response 1 using the synthetic lab.",
+              "capacity: static_analysis response 2 using the synthetic lab.",
+              "capacity: static_analysis response 3 using the synthetic lab.",
+              "capacity: static_analysis response 4 using the synthetic lab."
+            ],
+            "application": [
+              "capacity: application response 1 using the synthetic lab.",
+              "capacity: application response 2 using the synthetic lab.",
+              "capacity: application response 3 using the synthetic lab.",
+              "capacity: application response 4 using the synthetic lab."
+            ]
+          }
+        },
+        {
+          "id": "D15",
+          "title": "Resilience",
+          "duration": "60-90 minutes",
+          "prerequisites": [
+            "D14"
+          ],
+          "objectives": [
+            "Explain resilience.",
+            "Implement a bounded resilience fixture.",
+            "Diagnose and recover a resilience failure."
+          ],
+          "topics": [
+            "resilience",
+            "failure evidence",
+            "recovery"
+          ],
+          "tools": [
+            "Python 3",
+            "local fixture",
+            "shell diagnostics"
+          ],
+          "capstone_connection": "Feeds the Distributed Infrastructure capstone.",
+          "teaching": [
+            {
+              "title": "Mental model",
+              "body": "resilience is a contract between intended and observed state; define its invariant and boundary."
+            },
+            {
+              "title": "Guided lab",
+              "body": "Build a synthetic resilience fixture, inject one controlled failure, capture the signal, repair it, and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "D15-E1",
+              "title": "Applied resilience",
+              "brief": "Create, fail, repair, verify, and teardown a deterministic fixture.",
+              "steps": [
+                "Record target, owner, invariant, and cleanup.",
+                "Build the normal path.",
+                "Inject and diagnose the controlled failure.",
+                "Repair, verify, and teardown."
+              ],
+              "checks": [
+                "Run normal and failure checks",
+                "Run a negative boundary check",
+                "Verify cleanup"
+              ],
+              "submission_questions": [
+                "Why precede mutation with target and invariant?",
+                "Which observation is fact versus hypothesis?",
+                "What signal distinguishes failure from health?",
+                "How did you verify cleanup and reversibility?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Run checks and capture output",
+            "Explain expected versus observed behavior",
+            "Verify cleanup and no exposure"
+          ],
+          "mastery_gate": [
+            "Checks pass",
+            "Current-epoch practice is correct",
+            "Failure and recovery are explained"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": false,
+          "preparation": {
+            "status": "ready",
+            "prepared_on": "2026-08-20",
+            "max_age_days": 90,
+            "context": {
+              "toolchain": "Python 3 and synthetic fixtures"
+            },
+            "context_digest": "static-curriculum-context-v1"
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "resilience: conceptual response 1 using the synthetic lab.",
+              "resilience: conceptual response 2 using the synthetic lab.",
+              "resilience: conceptual response 3 using the synthetic lab.",
+              "resilience: conceptual response 4 using the synthetic lab.",
+              "resilience: conceptual response 5 using the synthetic lab.",
+              "resilience: conceptual response 6 using the synthetic lab.",
+              "resilience: conceptual response 7 using the synthetic lab.",
+              "resilience: conceptual response 8 using the synthetic lab.",
+              "resilience: conceptual response 9 using the synthetic lab.",
+              "resilience: conceptual response 10 using the synthetic lab."
+            ],
+            "implementation": [
+              "resilience: implementation response 1 using the synthetic lab.",
+              "resilience: implementation response 2 using the synthetic lab.",
+              "resilience: implementation response 3 using the synthetic lab.",
+              "resilience: implementation response 4 using the synthetic lab.",
+              "resilience: implementation response 5 using the synthetic lab.",
+              "resilience: implementation response 6 using the synthetic lab.",
+              "resilience: implementation response 7 using the synthetic lab.",
+              "resilience: implementation response 8 using the synthetic lab.",
+              "resilience: implementation response 9 using the synthetic lab.",
+              "resilience: implementation response 10 using the synthetic lab."
+            ],
+            "behavior_debug": [
+              "resilience: behavior_debug response 1 using the synthetic lab.",
+              "resilience: behavior_debug response 2 using the synthetic lab.",
+              "resilience: behavior_debug response 3 using the synthetic lab.",
+              "resilience: behavior_debug response 4 using the synthetic lab.",
+              "resilience: behavior_debug response 5 using the synthetic lab.",
+              "resilience: behavior_debug response 6 using the synthetic lab.",
+              "resilience: behavior_debug response 7 using the synthetic lab.",
+              "resilience: behavior_debug response 8 using the synthetic lab.",
+              "resilience: behavior_debug response 9 using the synthetic lab.",
+              "resilience: behavior_debug response 10 using the synthetic lab."
+            ],
+            "execution_repair": [
+              "resilience: execution_repair response 1 using the synthetic lab.",
+              "resilience: execution_repair response 2 using the synthetic lab.",
+              "resilience: execution_repair response 3 using the synthetic lab.",
+              "resilience: execution_repair response 4 using the synthetic lab.",
+              "resilience: execution_repair response 5 using the synthetic lab.",
+              "resilience: execution_repair response 6 using the synthetic lab.",
+              "resilience: execution_repair response 7 using the synthetic lab.",
+              "resilience: execution_repair response 8 using the synthetic lab.",
+              "resilience: execution_repair response 9 using the synthetic lab.",
+              "resilience: execution_repair response 10 using the synthetic lab."
+            ],
+            "static_analysis": [
+              "resilience: static_analysis response 1 using the synthetic lab.",
+              "resilience: static_analysis response 2 using the synthetic lab.",
+              "resilience: static_analysis response 3 using the synthetic lab.",
+              "resilience: static_analysis response 4 using the synthetic lab.",
+              "resilience: static_analysis response 5 using the synthetic lab.",
+              "resilience: static_analysis response 6 using the synthetic lab.",
+              "resilience: static_analysis response 7 using the synthetic lab.",
+              "resilience: static_analysis response 8 using the synthetic lab.",
+              "resilience: static_analysis response 9 using the synthetic lab.",
+              "resilience: static_analysis response 10 using the synthetic lab."
+            ],
+            "application": [
+              "resilience: application response 1 using the synthetic lab.",
+              "resilience: application response 2 using the synthetic lab.",
+              "resilience: application response 3 using the synthetic lab.",
+              "resilience: application response 4 using the synthetic lab.",
+              "resilience: application response 5 using the synthetic lab.",
+              "resilience: application response 6 using the synthetic lab.",
+              "resilience: application response 7 using the synthetic lab.",
+              "resilience: application response 8 using the synthetic lab.",
+              "resilience: application response 9 using the synthetic lab.",
+              "resilience: application response 10 using the synthetic lab."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

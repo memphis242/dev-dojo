@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "dojo_id": "ml-ops",
+  "title": "ML Operations capstone",
+  "purpose": "Operate the production-shaped system safely.",
+  "system_context": "Synthetic localhost fixtures; no unmeasured infrastructure.",
+  "principles": [
+    "bounded change",
+    "immutable evidence",
+    "least privilege",
+    "measured recovery"
+  ],
+  "subsystems": [
+    {
+      "id": "P0",
+      "phase_id": "P0",
+      "name": "Foundations",
+      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+    },
+    {
+      "id": "P1",
+      "phase_id": "P1",
+      "name": "Runtime boundaries",
+      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+    },
+    {
+      "id": "P2",
+      "phase_id": "P2",
+      "name": "Promotion and failure",
+      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+    },
+    {
+      "id": "P3",
+      "phase_id": "P3",
+      "name": "Operational defense",
+      "evidence": "Artifact, checks, failure diagnosis, recovery, teardown."
+    }
+  ],
+  "acceptance_criteria": [
+    "Normal and failure behavior measured",
+    "Unsafe change rejected",
+    "Rollback verified",
+    "No public exposure"
+  ],
+  "deferred_decisions": [
+    "provider",
+    "platform",
+    "optional infrastructure"
+  ],
+  "handoff": "Pass evidence onward."
+}
