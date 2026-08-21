@@ -199,6 +199,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(dojo_root: str | Path, argv: list[str] | None = None) -> None:
     arguments = parse_args(argv)
     server = DojoHTTPServer((arguments.host, arguments.port), dojo_root)
+    print(
+        f"Serving {Path(dojo_root).name} dojo at http://{arguments.host}:{arguments.port}",
+        flush=True,
+    )
     try:
         server.serve_forever()
     except KeyboardInterrupt:

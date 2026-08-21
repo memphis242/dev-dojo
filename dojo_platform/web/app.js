@@ -5,7 +5,7 @@
   let model = null;
   const lessons = () => (model?.curriculum?.phases || []).flatMap((phase) => phase.lessons || []);
   const current = () => model?.current_lesson || lessons().find((item) => item.id === model?.state?.current_lesson_id);
-  const el = (tag, content, attrs = {}) => { const node = document.createElement(tag); Object.entries(attrs).forEach(([key, value]) => { if (key === "className") node.className = value; else if (key === "dataset") Object.assign(node.dataset, value); else node.setAttribute(key, value); }); (Array.isArray(content) ? content : [content]).forEach((child) => { if (child === null || child === undefined || child === false) return; node.append(child instanceof Node ? child : document.createTextNode(String(child ?? ""))); }); return node; };
+  const el = (tag, content, attrs = {}) => { const node = document.createElement(tag); Object.entries(attrs).forEach(([key, value]) => { if (key === "className") node.className = value; else if (key === "dataset") Object.assign(node.dataset, value); else node.setAttribute(key, value); }); (Array.isArray(content) ? content : [content]).flat(Infinity).forEach((child) => { if (child === null || child === undefined || child === false) return; node.append(child instanceof Node ? child : document.createTextNode(String(child ?? ""))); }); return node; };
   const fragment = (...children) => el("div", children);
   const card = (title, content, className = "") => el("section", [el("h2", title), content], {className: `card ${className}`.trim()});
   const list = (items, render, empty = "Nothing recorded yet.") => items.length ? el("ul", items.map(render)) : el("p", empty, {className: "muted"});

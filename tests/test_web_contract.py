@@ -162,6 +162,7 @@ class WebContractTests(unittest.TestCase):
 
     def test_static_app_declares_safe_views_and_exact_maintenance_submission_contract(self):
         source = (ROOT / "dojo_platform" / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertIn(".flat(Infinity)", source)
         for view in ("dashboard", "lesson", "curriculum", "reviews", "maintenance", "submissions", "progress", "calendar", "evaluations", "capstone"):
             self.assertIn(view, source)
         for unsafe_sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("):
