@@ -172,6 +172,38 @@ class WebContractTests(unittest.TestCase):
         self.assertIn('explanation: data.get("explanation")', source)
         self.assertIn('Object.fromEntries(questions.map((question) => [question.id, data.get(`answer-${question.id}`)]))', source)
 
+    def test_one_shared_stylesheet_serves_every_dojo(self):
+        shared = ROOT / "web_shared" / "styles.css"
+        self.assertTrue(shared.is_file(), "the shared dark theme must exist")
+        for forked in (ROOT / "dojo_platform" / "web" / "styles.css", ROOT / "rust" / "web" / "styles.css"):
+            self.assertFalse(forked.exists(), f"{forked} would fork the shared theme")
+
+        server = DojoHTTPServer(("127.0.0.1", 0), self.dojo_root)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+        try:
+            with urllib.request.urlopen(base + "/styles.css") as response:
+                self.assertEqual(shared.read_bytes(), response.read())
+            for traversal in ("/../web_shared/styles.css", "/%2e%2e/AGENTS.md"):
+                with self.assertRaises(urllib.error.HTTPError) as caught:
+                    urllib.request.urlopen(base + traversal)
+                self.assertEqual(404, caught.exception.code)
+                caught.exception.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
+    def test_learner_pages_declare_the_shared_shell(self):
+        for page in (ROOT / "dojo_platform" / "web" / "index.html", ROOT / "rust" / "web" / "index.html"):
+            markup = page.read_text(encoding="utf-8")
+            with self.subTest(page=page.name):
+                self.assertIn('href="/styles.css"', markup)
+                for marker in ('class="shell"', 'class="sidebar"', 'class="topbar"', 'skip-link'):
+                    self.assertIn(marker, markup)
+                self.assertNotIn("<style", markup)
+
 
 if __name__ == "__main__":
     unittest.main()

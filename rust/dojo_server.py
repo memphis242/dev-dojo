@@ -31,6 +31,7 @@ from dojo_core import (
 
 ROOT = Path(__file__).resolve().parent
 WEB_DIR = ROOT / "web"
+SHARED_WEB_DIR = ROOT.parent / "web_shared"
 DATA_DIR = ROOT / "data"
 MAX_BODY_BYTES = 256 * 1024
 DATA_LOCK = threading.Lock()
@@ -1120,13 +1121,8 @@ class DojoHandler(BaseHTTPRequestHandler):
 
     def serve_static(self, request_path: str) -> None:
         relative = "index.html" if request_path == "/" else unquote(request_path.lstrip("/"))
-        target = (WEB_DIR / relative).resolve()
-        try:
-            target.relative_to(WEB_DIR.resolve())
-        except ValueError:
-            self.send_error_json(HTTPStatus.NOT_FOUND, "file not found")
-            return
-        if not target.is_file():
+        target = resolve_web_asset(relative)
+        if target is None:
             self.send_error_json(HTTPStatus.NOT_FOUND, "file not found")
             return
         content = target.read_bytes()
@@ -1137,6 +1133,26 @@ class DojoHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(content)
+
+
+def resolve_web_asset(relative: str) -> Path | None:
+    """Resolve a static request against this dojo's web root, then the shared theme.
+
+    Each candidate is confined to its own root so an encoded traversal segment
+    cannot escape either directory.
+    """
+    if relative.startswith("/") or any(part in ("", ".", "..") for part in relative.split("/")):
+        return None
+    for root in (WEB_DIR, SHARED_WEB_DIR):
+        resolved_root = root.resolve()
+        candidate = (resolved_root / relative).resolve()
+        try:
+            candidate.relative_to(resolved_root)
+        except ValueError:
+            continue
+        if candidate.is_file():
+            return candidate
+    return None
 
 
 def require_text(body: dict, key: str, maximum: int) -> str:

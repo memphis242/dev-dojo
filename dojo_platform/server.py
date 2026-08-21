@@ -18,6 +18,28 @@ from .service import DojoService
 
 MAX_BODY_BYTES = 256 * 1024
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+WEB_DIR = Path(__file__).resolve().parent / "web"
+SHARED_WEB_DIR = Path(__file__).resolve().parent.parent / "web_shared"
+
+
+def resolve_web_asset(relative: str) -> Path | None:
+    """Resolve a static request against the platform web root, then the shared theme.
+
+    Each candidate is confined to its own root so an encoded traversal segment
+    cannot escape either directory.
+    """
+    if relative.startswith("/") or any(part in ("", ".", "..") for part in relative.split("/")):
+        return None
+    for root in (WEB_DIR, SHARED_WEB_DIR):
+        resolved_root = root.resolve()
+        candidate = (resolved_root / relative).resolve()
+        try:
+            candidate.relative_to(resolved_root)
+        except ValueError:
+            continue
+        if candidate.is_file():
+            return candidate
+    return None
 
 
 def _public(value: Any) -> Any:
@@ -155,15 +177,9 @@ class DojoHandler(BaseHTTPRequestHandler):
             self.send_server_error()
 
     def serve_static(self, request_path: str) -> None:
-        web_root = (Path(__file__).resolve().parent / "web").resolve()
         relative = "index.html" if request_path == "/" else unquote(request_path.lstrip("/"))
-        target = (web_root / relative).resolve()
-        try:
-            target.relative_to(web_root)
-        except ValueError:
-            self.send_client_error("file not found", HTTPStatus.NOT_FOUND)
-            return
-        if not target.is_file():
+        target = resolve_web_asset(relative)
+        if target is None:
             self.send_client_error("file not found", HTTPStatus.NOT_FOUND)
             return
         content = target.read_bytes()

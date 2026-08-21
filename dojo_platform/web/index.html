@@ -1,17 +1,60 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deployment Dojo</title>
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#app">Skip to content</a>
-  <header class="topbar"><a class="brand" href="#dashboard">Deployment Dojo</a><nav id="nav" aria-label="Primary navigation"></nav></header>
-  <main id="app" aria-live="polite"><p class="loading">Loading dojo state...</p></main>
-  <footer><span>Local learner interface</span><span id="health"></span></footer>
-  <noscript><p class="notice error">JavaScript is required for the learner interface.</p></noscript>
-  <script src="/app.js" defer></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A deliberate-practice deployment dojo">
+    <title>Deployment Dojo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to content</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" id="brand-link" href="#dashboard" aria-label="Deployment Dojo dashboard">
+          <span class="brand-mark" id="brand-mark" aria-hidden="true">D</span>
+          <span>
+            <strong id="brand-title">Deployment Dojo</strong>
+            <small id="brand-subtitle">Evidence before progress</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#dashboard" data-route="dashboard">Dashboard</a>
+          <a href="#lesson" data-route="lesson">Current lesson</a>
+          <a href="#curriculum" data-route="curriculum">Curriculum</a>
+          <a href="#reviews" data-route="reviews">Reviews <span id="review-badge" class="badge" hidden></span></a>
+          <a href="#maintenance" data-route="maintenance">Practice gym</a>
+          <a href="#submissions" data-route="submissions">Submissions</a>
+          <a href="#evaluations" data-route="evaluations">Evaluations</a>
+          <a href="#progress" data-route="progress">Progress</a>
+          <a href="#calendar" data-route="calendar">Calendar</a>
+          <a href="#capstone" data-route="capstone">Capstone</a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <span>Local and private<br><small>Data stays in this dojo directory</small></span>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="page-eyebrow">Deployment training</p>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="date-chip" id="today"></span>
+            <a class="button compact" id="continue-button" href="#lesson">Continue lesson</a>
+          </div>
+        </header>
+        <main id="app" tabindex="-1" aria-live="polite">
+          <noscript>
+            <p class="callout">JavaScript is required for the learner interface.</p>
+          </noscript>
+        </main>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
 </html>
