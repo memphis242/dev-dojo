@@ -73,6 +73,20 @@ concern and preserve the links between them. Markdown is operational
 documentation for maintainers and agent handoff; new learner-facing content
 belongs in structured data and must be rendered by that dojo's web UI.
 
+Every dojo presents the same interface: a sidebar shell, a dashboard, a phased
+curriculum, a lesson view carrying teaching material, exercise, practice bank
+and submission form, reviews, a maintenance gym, progress, evaluations, and the
+capstone contract. All of them load one stylesheet, `web_shared/styles.css`,
+which each server resolves after its own `web/` directory. That file is the
+single source of the dark visual language. Do not fork it per dojo, do not add
+per-dojo `<style>` blocks or inline `style` attributes for presentation, and do
+not introduce a second theme. A dojo that needs a new visual element adds a
+class to the shared stylesheet so every dojo gains it.
+
+Build learner-facing DOM through `document.createElement` and `textContent`.
+Curriculum text is data, so string-built markup would make lesson content an
+injection surface into the learner's own browser.
+
 ## Beginning every dojo interaction
 
 1. Inspect the durable learner state.

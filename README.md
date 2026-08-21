@@ -24,23 +24,76 @@ realistic system with evidence.
 
 ## Dojos
 
-| Dojo | Focus |
-| --- | --- |
-| `rust/` | Rust foundations and a path toward an ML-backed HTTP service. |
-| `linux-sysadmin/` | Safe host operation, services, identities, storage, limits, and recovery. |
-| `networking/` | IP networking, DNS, HTTP, TLS, proxies, firewalls, and packet diagnosis. |
-| `containerization/` | Images, build contexts, runtime identity, local composition, and provenance. |
-| `databases/` | Data modeling, transactions, migrations, backup, restore, RPO, and RTO. |
-| `continuous-deployment/` | CI gates, immutable artifacts, promotion, provenance, and rollback. |
-| `infra-as-code/` | Declarative infrastructure, plans, state, drift, identity, and teardown. |
-| `distributed-infra/` | Scheduling, discovery, ingress, rollout, failure domains, and multi-node recovery. |
-| `ml-ops/` | Model artifacts, inference runtimes, provenance, promotion, quality gates, and rollback. |
-| `security-engineering/` | Threat modeling, identity, authorization, hardening, auditability, and credential response. |
-| `deployment-operations/` | Observability, SLOs, incidents, capacity, runbooks, and system recovery. |
+| Dojo | Lessons | Focus |
+| --- | --- | --- |
+| `rust/` | 36 | Rust foundations and a path toward an ML-backed HTTP service. |
+| `linux-sysadmin/` | 16 | Safe host operation, services, identities, storage, limits, and recovery. |
+| `networking/` | 16 | IP networking, DNS, HTTP, TLS, proxies, firewalls, and packet diagnosis. |
+| `containerization/` | 16 | Images, build contexts, runtime identity, local composition, and provenance. |
+| `databases/` | 16 | Data modeling, transactions, migrations, backup, restore, RPO, and RTO. |
+| `continuous-deployment/` | 16 | CI gates, immutable artifacts, promotion, provenance, and rollback. |
+| `infra-as-code/` | 16 | Declarative infrastructure, plans, state, drift, identity, and teardown. |
+| `distributed-infra/` | 16 | Scheduling, discovery, ingress, rollout, failure domains, and multi-node recovery. |
+| `ml-ops/` | 16 | Model artifacts, inference runtimes, provenance, promotion, quality gates, and rollback. |
+| `security-engineering/` | 16 | Threat modeling, identity, authorization, hardening, auditability, and credential response. |
+| `deployment-operations/` | 20 | Observability, SLOs, incidents, capacity, runbooks, and system recovery. |
 
 Virtualization is taught as a lab boundary within `linux-sysadmin/`, not as a
-separate dojo. The recommended deployment sequence and ownership boundaries are
-described in [DEPLOYMENT_DOJOS.md](DEPLOYMENT_DOJOS.md).
+separate dojo.
+
+## Recommended order
+
+Dojos are independent environments, so nothing in the software enforces an
+order across them. The order below is a learning recommendation: it puts each
+discipline after the disciplines whose vocabulary and lab substrate it assumes.
+Cross-dojo prerequisites are guidance for choosing what to study next. They
+never transfer mastery evidence, and no dojo reads another dojo's state.
+
+### Prerequisites
+
+| Dojo | Study after | Because it assumes |
+| --- | --- | --- |
+| `rust` | - | Nothing. It builds the application the deployment journey later ships. |
+| `linux-sysadmin` | - | Nothing. It establishes the safe, disposable lab every later dojo uses. |
+| `networking` | `linux-sysadmin` | Shell safety, processes, and privileges, so packet work is diagnosis rather than guesswork. |
+| `containerization` | `linux-sysadmin`, `networking` | Namespaces, users, and mounts from one side; published ports and name resolution from the other. |
+| `infra-as-code` | `linux-sysadmin`, `networking` | The resources being declared are hosts, addresses, routes, and identities. |
+| `databases` | `linux-sysadmin`, `containerization` | Durable storage and process supervision, plus a reproducible way to run an engine locally. |
+| `continuous-deployment` | `rust`, `containerization` | Something worth building and testing, and an immutable artifact format to promote. |
+| `distributed-infra` | `containerization`, `networking`, `infra-as-code` | Workloads to schedule, a network model to reason about, and declared infrastructure to run them on. |
+| `ml-ops` | `rust`, `containerization`, `continuous-deployment` | A service to embed inference in, a way to package a runtime, and a promotion and rollback mechanism to specialize. |
+| `security-engineering` | `networking`, `containerization`, `databases`, `infra-as-code` | The trust boundaries it synthesizes are introduced in those dojos as they first appear. |
+| `deployment-operations` | `continuous-deployment`, `databases`, `distributed-infra`, `ml-ops`, `security-engineering` | It operates and defends the whole system, so it needs every part of it to exist. |
+
+### Waves, four at a time
+
+Each wave lists what becomes eligible once the previous waves are complete. No
+wave exceeds four dojos, so a full slate is always workable. Dojos within a
+wave are independent of each other and may be studied in any order or
+concurrently.
+
+| Wave | Study in parallel | Newly unlocked by finishing this wave |
+| --- | --- | --- |
+| 1 | `rust`, `linux-sysadmin` | `networking` |
+| 2 | `networking` | `containerization`, `infra-as-code` |
+| 3 | `containerization`, `infra-as-code` | `databases`, `continuous-deployment`, `distributed-infra` |
+| 4 | `databases`, `continuous-deployment`, `distributed-infra` | `ml-ops`, `security-engineering` |
+| 5 | `ml-ops`, `security-engineering` | `deployment-operations` |
+| 6 | `deployment-operations` | The capstone is defended. |
+
+Waves 1 and 2 are deliberately narrow. `rust` is by far the longest dojo at 36
+lessons, so in practice it stays open across waves 1 and 2 while
+`linux-sysadmin` and then `networking` run beside it. That is the intended
+shape: two foundations first, then the slate widens.
+
+If you would rather keep four tracks busy from the start, the honest way to do
+it is depth rather than breadth: run `rust` and `linux-sysadmin` as the two
+study tracks, and use the remaining capacity for the maintenance practice and
+due reviews those two dojos generate. Starting a dojo whose prerequisites are
+unmet produces lessons you can read but cannot practice safely.
+
+Ownership boundaries between adjacent disciplines, and the artifact each dojo
+hands forward, are described in [DEPLOYMENT_DOJOS.md](DEPLOYMENT_DOJOS.md).
 
 ## How a dojo works
 
@@ -80,6 +133,7 @@ checklist completion.
 ├── security-engineering/
 ├── deployment-operations/
 ├── dojo_platform/            # Shared deployment-dojo server, state, and web UI
+├── web_shared/               # One dark stylesheet served by every dojo
 ├── tests/                    # Shared deployment-platform checks
 ├── DEPLOYMENT_DOJOS.md       # Deployment curriculum map and discipline boundaries
 ├── DOJO_BLUEPRINT.md         # Reference for designing future dojos
@@ -90,7 +144,14 @@ The deployment dojos use the shared `dojo_platform/` implementation for local
 HTTP serving, durable state transitions, grading records, pacing, reviews,
 rollback, maintenance practice, and the browser UI. Each deployment dojo has a
 small `dojo_server.py` and `dojo_admin.py` entrypoint that selects only that
-dojo's data. The Rust dojo currently has its own application implementation.
+dojo's data. The Rust dojo has its own application implementation.
+
+Both applications present the same interface: a sidebar shell, a dashboard, a
+phased curriculum, a lesson view with teaching, exercise, practice bank, and
+submission form, reviews, a maintenance gym, progress, evaluations, and the
+capstone contract. They share one stylesheet, `web_shared/styles.css`, which
+each server resolves after its own `web/` directory. Editing that single file
+restyles every dojo at once.
 
 There is no central browser hub yet. Start the specific dojo you want to use.
 
@@ -105,7 +166,8 @@ python3 dojo_server.py
 
 The server prints its local URL, normally
 <http://127.0.0.1:8000>. Open it in a browser. Only one dojo can use the
-default port at a time; choose another port when running multiple dojos:
+default port at a time; choose another port when running several dojos in
+parallel, which the recommended waves above assume you will:
 
 ```sh
 python3 dojo_server.py --port 8123
