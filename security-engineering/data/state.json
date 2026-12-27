@@ -95,6 +95,34 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "L10A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L10B": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L10C": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L10D": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "L11": {
       "status": "locked",
       "attempts": 0,
@@ -103,6 +131,13 @@
       "mastery_epoch": 0
     },
     "L12": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L12A": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,

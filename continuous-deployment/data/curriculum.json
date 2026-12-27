@@ -1115,11 +1115,186 @@
           }
         },
         {
+          "id": "cd-07A",
+          "title": "Pulling signed deploy tags from GitHub",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "cd-07"
+          ],
+          "objectives": [
+            "Explain and model Pulling signed deploy tags from GitHub",
+            "Distinguish unsigned tag from untrusted signer using observable evidence",
+            "Defend a recovery or escalation decision under health revision absent"
+          ],
+          "topics": [
+            "unsigned tag",
+            "untrusted signer",
+            "tag moved",
+            "off-main commit",
+            "CI for wrong SHA",
+            "CI pending",
+            "revoked key",
+            "already deployed",
+            "stale checkout",
+            "health revision absent"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Pulling signed deploy tags from GitHub in the cd-phase-2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "A signed annotated tag records approval of a specific object. Bind verification to a host-controlled SSH allowed_signers file outside the checkout. Founders checks main ancestry and compares the running revision. BetterFlash also gates on CI. Verify the candidate SHA throughout selection, build and activation."
+            },
+            {
+              "title": "Worked example",
+              "body": "Tag T resolves to commit X. CI reports success for Y. Even if Y is now main, the report covers different bytes. Record X as pending and pin every later check to X."
+            },
+            {
+              "title": "Reading the release gate",
+              "body": "Read git verify-tag output against the host key list. Use git merge-base --is-ancestor for ancestry and compare GitHub check conclusions for the peeled commit. Serialize activations and record an unchanged revision as a no-op."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: tag=T signer=trusted sha=X main=yes ci=X:pass running=Y. Copy it and replace only these fields: ci=Y:pass. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Trace a timer seeing newest tag B with an unknown signer, older approved A and running R. Give the decision and audit record. Repeat with trusted B off main, green CI for A only, and B already live. Explain why silently choosing A can reverse an operator decision."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: unsigned tag, untrusted signer, tag moved, off-main commit, CI for wrong SHA, CI pending, revoked key, already deployed, stale checkout, health revision absent. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-07A-E1",
+              "title": "Pulling signed deploy tags from GitHub lab",
+              "brief": "Trace a timer seeing newest tag B with an unknown signer, older approved A and running R. Give the decision and audit record. Repeat with trusted B off main, green CI for A only, and B already live. Explain why silently choosing A can reverse an operator decision.",
+              "steps": [
+                "Build a local release gate using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Pulling signed deploy tags from GitHub. Simulate unsigned tag offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate untrusted signer offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate tag moved offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate off-main commit offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate CI for wrong SHA offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate CI pending offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate revoked key offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate already deployed offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate stale checkout offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Pulling signed deploy tags from GitHub. Simulate health revision absent offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Pulling signed deploy tags from GitHub. Simulate unsigned tag offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate untrusted signer offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate tag moved offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate off-main commit offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate CI for wrong SHA offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate CI pending offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate revoked key offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate already deployed offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate stale checkout offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Pulling signed deploy tags from GitHub. Simulate health revision absent offline. Extend the release gate with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Pulling signed deploy tags from GitHub. Simulate unsigned tag offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate untrusted signer offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate tag moved offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate off-main commit offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate CI for wrong SHA offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate CI pending offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate revoked key offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate already deployed offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate stale checkout offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Pulling signed deploy tags from GitHub. Simulate health revision absent offline. The reviewer still accepts the altered record (ci=Y:pass) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Pulling signed deploy tags from GitHub. Simulate unsigned tag offline. The local validator stops at required field missing: tag. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate untrusted signer offline. The local validator stops at required field missing: signer. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate tag moved offline. The local validator stops at required field missing: sha. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate off-main commit offline. The local validator stops at required field missing: main. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate CI for wrong SHA offline. The local validator stops at required field missing: ci. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate CI pending offline. The local validator stops at required field missing: running. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate revoked key offline. The local validator stops at required field missing: tag. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate already deployed offline. The local validator stops at required field missing: signer. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate stale checkout offline. The local validator stops at required field missing: sha. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Pulling signed deploy tags from GitHub. Simulate health revision absent offline. The local validator stops at required field missing: main. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Pulling signed deploy tags from GitHub. Simulate unsigned tag offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate untrusted signer offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate tag moved offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate off-main commit offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate CI for wrong SHA offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate CI pending offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate revoked key offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate already deployed offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate stale checkout offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Pulling signed deploy tags from GitHub. Simulate health revision absent offline. A proposed rule accepts any nonempty release gate even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Pulling signed deploy tags from GitHub. Simulate unsigned tag offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate untrusted signer offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate tag moved offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate off-main commit offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate CI for wrong SHA offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate CI pending offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate revoked key offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate already deployed offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Pulling signed deploy tags from GitHub. Simulate stale checkout offline. A second operator inherits the release gate with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Trace a timer seeing newest tag B with an unknown signer, older approved A and running R. Give the decision and audit record. Repeat with trusted B off main, green CI for A only, and B already live. Explain why silently choosing A can reverse an operator decision."
+            ]
+          }
+        },
+        {
           "id": "cd-08",
           "title": "Registry promotion without rebuilding",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "cd-07"
+            "cd-07A"
           ],
           "objectives": [
             "Explain and apply Registry promotion without rebuilding.",
@@ -2046,11 +2221,186 @@
           }
         },
         {
+          "id": "cd-13A",
+          "title": "Release directories and rollback boundaries",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "cd-13"
+          ],
+          "objectives": [
+            "Explain and model Release directories and rollback boundaries",
+            "Distinguish bad digest from partial unpack using observable evidence",
+            "Defend a recovery or escalation decision under no rollback space"
+          ],
+          "topics": [
+            "bad digest",
+            "partial unpack",
+            "missing wheel",
+            "wrong symlink",
+            "worker still old",
+            "migration interrupted",
+            "incompatible reader",
+            "post-cutover writes",
+            "health timeout",
+            "no rollback space"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Release directories and rollback boundaries in the cd-phase-4 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "A workstation bundle can carry a Python wheel and web assets into a separate virtual environment. Verify the digest against trusted release metadata before switching current. A symlink switch changes future path resolution. Restart processes and verify their revision. BetterFlash rolls code back separately to preserve acknowledged sync events. Journal schema rollback may require a coordinated database restore."
+            },
+            {
+              "title": "Worked example",
+              "body": "A points at release 1 while a worker still holds release 2 in memory. Compare revision responses per process before re-enabling writes. Restoring an older database requires a separate loss assessment."
+            },
+            {
+              "title": "Reading the activation manifest",
+              "body": "Stage outside current. Check the bundle and compatible schema range before switching. Compare the symlink target, process start times and revision endpoints. Preserve the previous directory until independent probes pass."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: bundle=B digest=match schema=5 api=B worker=B. Copy it and replace only these fields: worker=A. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Release B migrated schema 4 to 5 and accepted 12 writes. A reads only 4. Draft a rollback decision with a write fence, preservation of new events, reconciliation, operator approval and a stop condition. Contrast a compatible schema and show how to detect a worker still running B."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: bad digest, partial unpack, missing wheel, wrong symlink, worker still old, migration interrupted, incompatible reader, post-cutover writes, health timeout, no rollback space. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-13A-E1",
+              "title": "Release directories and rollback boundaries lab",
+              "brief": "Release B migrated schema 4 to 5 and accepted 12 writes. A reads only 4. Draft a rollback decision with a write fence, preservation of new events, reconciliation, operator approval and a stop condition. Contrast a compatible schema and show how to detect a worker still running B.",
+              "steps": [
+                "Build a local activation manifest using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Release directories and rollback boundaries. Simulate bad digest offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate partial unpack offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate missing wheel offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate wrong symlink offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate worker still old offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate migration interrupted offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate incompatible reader offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate post-cutover writes offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate health timeout offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Release directories and rollback boundaries. Simulate no rollback space offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Release directories and rollback boundaries. Simulate bad digest offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate partial unpack offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate missing wheel offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate wrong symlink offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate worker still old offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate migration interrupted offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate incompatible reader offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate post-cutover writes offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate health timeout offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Release directories and rollback boundaries. Simulate no rollback space offline. Extend the activation manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Release directories and rollback boundaries. Simulate bad digest offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate partial unpack offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate missing wheel offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate wrong symlink offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate worker still old offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate migration interrupted offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate incompatible reader offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate post-cutover writes offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate health timeout offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Release directories and rollback boundaries. Simulate no rollback space offline. The reviewer still accepts the altered record (worker=A) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Release directories and rollback boundaries. Simulate bad digest offline. The local validator stops at required field missing: bundle. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate partial unpack offline. The local validator stops at required field missing: digest. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate missing wheel offline. The local validator stops at required field missing: schema. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate wrong symlink offline. The local validator stops at required field missing: api. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate worker still old offline. The local validator stops at required field missing: worker. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate migration interrupted offline. The local validator stops at required field missing: bundle. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate incompatible reader offline. The local validator stops at required field missing: digest. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate post-cutover writes offline. The local validator stops at required field missing: schema. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate health timeout offline. The local validator stops at required field missing: api. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Release directories and rollback boundaries. Simulate no rollback space offline. The local validator stops at required field missing: worker. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Release directories and rollback boundaries. Simulate bad digest offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate partial unpack offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate missing wheel offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate wrong symlink offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate worker still old offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate migration interrupted offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate incompatible reader offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate post-cutover writes offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate health timeout offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Release directories and rollback boundaries. Simulate no rollback space offline. A proposed rule accepts any nonempty activation manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Release directories and rollback boundaries. Simulate bad digest offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate partial unpack offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate missing wheel offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate wrong symlink offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate worker still old offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate migration interrupted offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate incompatible reader offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate post-cutover writes offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release directories and rollback boundaries. Simulate health timeout offline. A second operator inherits the activation manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Release B migrated schema 4 to 5 and accepted 12 writes. A reads only 4. Draft a rollback decision with a write fence, preservation of new events, reconciliation, operator approval and a stop condition. Contrast a compatible schema and show how to detect a worker still running B."
+            ]
+          }
+        },
+        {
           "id": "cd-14",
           "title": "Failure injection in delivery",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "cd-13"
+            "cd-13A"
           ],
           "objectives": [
             "Explain and apply Failure injection in delivery.",

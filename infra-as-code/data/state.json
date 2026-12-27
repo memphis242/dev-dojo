@@ -94,6 +94,20 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "iac-11A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "iac-11B": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "iac-12": {
       "status": "locked",
       "attempts": 0,
@@ -109,6 +123,13 @@
       "mastery_epoch": 0
     },
     "iac-14": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "iac-14A": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,

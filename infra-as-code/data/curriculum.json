@@ -1738,11 +1738,361 @@
           }
         },
         {
+          "id": "iac-11A",
+          "title": "Self-hosting on a DigitalOcean Droplet or Vultr instance",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "iac-11"
+          ],
+          "objectives": [
+            "Explain and model Self-hosting on a DigitalOcean Droplet or Vultr instance",
+            "Distinguish wrong region from duplicate label using observable evidence",
+            "Defend a recovery or escalation decision under unverified console"
+          ],
+          "topics": [
+            "wrong region",
+            "duplicate label",
+            "foreign SSH key",
+            "missing firewall",
+            "wrong OS image",
+            "attached disk",
+            "unknown owner",
+            "stale plan",
+            "quota exhausted",
+            "unverified console"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Self-hosting on a DigitalOcean Droplet or Vultr instance in the iac-phase-3 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "A VPS rents compute. You own the guest image, patches, keys, firewall, backups and recovery time. Map a Droplet with a Cloud Firewall and Volume to a Vultr instance, firewall group and block volume by purpose. Region, attachment IDs and boot disk lifetime are separate decisions. cloud-init handles first boot. A provider reporting running cannot prove bootstrap finished."
+            },
+            {
+              "title": "Worked example",
+              "body": "A plan is safe to repeat when resource identity survives retries. If disk D belongs to host H, a matching label on H2 does not authorize reassignment. Keep D untouched until ownership and detachment are proven."
+            },
+            {
+              "title": "Reading the VPS inventory",
+              "body": "Join provider inventory by immutable IDs. Compare the desired attachment against the observed owner before generating any mutation. Preserve an existing disk on teardown unless its removal is explicitly authorized."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: guest=v1 region=east disk=d1 attached=v1 firewall=f1 key=K1. Copy it and replace only these fields: disk=d1 attached=v2. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A mock vultr-cli plan lists region A, an existing data volume in B and an SSH key with an unfamiliar fingerprint. Write plan, apply and verify predicates. Show the refusal, then a corrected inventory and an idempotent second run. Translate the checks to a Droplet."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: wrong region, duplicate label, foreign SSH key, missing firewall, wrong OS image, attached disk, unknown owner, stale plan, quota exhausted, unverified console. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "iac-11A-E1",
+              "title": "Self-hosting on a DigitalOcean Droplet or Vultr instance lab",
+              "brief": "A mock vultr-cli plan lists region A, an existing data volume in B and an SSH key with an unfamiliar fingerprint. Write plan, apply and verify predicates. Show the refusal, then a corrected inventory and an idempotent second run. Translate the checks to a Droplet.",
+              "steps": [
+                "Build a local VPS inventory using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong region offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate duplicate label offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate foreign SSH key offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate missing firewall offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong OS image offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate attached disk offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unknown owner offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate stale plan offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate quota exhausted offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unverified console offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong region offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate duplicate label offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate foreign SSH key offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate missing firewall offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong OS image offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate attached disk offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unknown owner offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate stale plan offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate quota exhausted offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unverified console offline. Extend the VPS inventory with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong region offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate duplicate label offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate foreign SSH key offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate missing firewall offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong OS image offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate attached disk offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unknown owner offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate stale plan offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate quota exhausted offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unverified console offline. The reviewer still accepts the altered record (disk=d1 attached=v2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong region offline. The local validator stops at required field missing: guest. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate duplicate label offline. The local validator stops at required field missing: region. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate foreign SSH key offline. The local validator stops at required field missing: disk. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate missing firewall offline. The local validator stops at required field missing: attached. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong OS image offline. The local validator stops at required field missing: firewall. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate attached disk offline. The local validator stops at required field missing: key. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unknown owner offline. The local validator stops at required field missing: guest. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate stale plan offline. The local validator stops at required field missing: region. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate quota exhausted offline. The local validator stops at required field missing: disk. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unverified console offline. The local validator stops at required field missing: attached. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong region offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate duplicate label offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate foreign SSH key offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate missing firewall offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong OS image offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate attached disk offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unknown owner offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate stale plan offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate quota exhausted offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unverified console offline. A proposed rule accepts any nonempty VPS inventory even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong region offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate duplicate label offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate foreign SSH key offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate missing firewall offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate wrong OS image offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate attached disk offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate unknown owner offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate stale plan offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosting on a DigitalOcean Droplet or Vultr instance. Simulate quota exhausted offline. A second operator inherits the VPS inventory with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A mock vultr-cli plan lists region A, an existing data volume in B and an SSH key with an unfamiliar fingerprint. Write plan, apply and verify predicates. Show the refusal, then a corrected inventory and an idempotent second run. Translate the checks to a Droplet."
+            ]
+          }
+        },
+        {
+          "id": "iac-11B",
+          "title": "Cloud-init bootstrap and safe VPS reconciliation",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "iac-11A"
+          ],
+          "objectives": [
+            "Explain and model Cloud-init bootstrap and safe VPS reconciliation",
+            "Distinguish create timeout from duplicate guest using observable evidence",
+            "Defend a recovery or escalation decision under secret in console log"
+          ],
+          "topics": [
+            "create timeout",
+            "duplicate guest",
+            "missing user data",
+            "invalid YAML",
+            "package lock",
+            "bootstrap interrupted",
+            "host key mismatch",
+            "orphan disk",
+            "wrong firewall ID",
+            "secret in console log"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Cloud-init bootstrap and safe VPS reconciliation in the iac-phase-3 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Provisioning has two clocks. The provider can allocate an address while guest initialization is still installing packages. Bind the returned instance ID to a reviewed plan, wait for guest completion and verify SSH host identity through a trusted console. Keep long-lived secrets out of user data and logs. Reconcile partial resources before retrying."
+            },
+            {
+              "title": "Worked example",
+              "body": "If inventory returns one guest but its bootstrap result is pending, poll that guest within a deadline. Avoid a second create. On timeout, preserve the ID and inspect sanitized guest logs through the console."
+            },
+            {
+              "title": "Reading the bootstrap state machine",
+              "body": "Read cloud-init status and sanitized first-boot logs. Distinguish invalid user data from a package failure. Check which steps already committed before retrying. Preserve the console path until a separate private login succeeds."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: instance=V1 provider=running cloud_init=done host_key=verified. Copy it and replace only these fields: cloud_init=error. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A simulated Vultr create times out. Inventory now shows one matching label with an unknown ID and an unattached volume. Design a recovery plan that avoids duplicate spend, verifies ownership and preserves existing data. Map the sequence to DigitalOcean cloud-init."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: create timeout, duplicate guest, missing user data, invalid YAML, package lock, bootstrap interrupted, host key mismatch, orphan disk, wrong firewall ID, secret in console log. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "iac-11B-E1",
+              "title": "Cloud-init bootstrap and safe VPS reconciliation lab",
+              "brief": "A simulated Vultr create times out. Inventory now shows one matching label with an unknown ID and an unattached volume. Design a recovery plan that avoids duplicate spend, verifies ownership and preserves existing data. Map the sequence to DigitalOcean cloud-init.",
+              "steps": [
+                "Build a local bootstrap state machine using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate create timeout offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate duplicate guest offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate missing user data offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate invalid YAML offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate package lock offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate bootstrap interrupted offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate host key mismatch offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate orphan disk offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate wrong firewall ID offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate secret in console log offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate create timeout offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate duplicate guest offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate missing user data offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate invalid YAML offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate package lock offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate bootstrap interrupted offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate host key mismatch offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate orphan disk offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate wrong firewall ID offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate secret in console log offline. Extend the bootstrap state machine with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate create timeout offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate duplicate guest offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate missing user data offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate invalid YAML offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate package lock offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate bootstrap interrupted offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate host key mismatch offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate orphan disk offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate wrong firewall ID offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate secret in console log offline. The reviewer still accepts the altered record (cloud_init=error) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate create timeout offline. The local validator stops at required field missing: instance. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate duplicate guest offline. The local validator stops at required field missing: provider. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate missing user data offline. The local validator stops at required field missing: cloud_init. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate invalid YAML offline. The local validator stops at required field missing: host_key. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate package lock offline. The local validator stops at required field missing: instance. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate bootstrap interrupted offline. The local validator stops at required field missing: provider. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate host key mismatch offline. The local validator stops at required field missing: cloud_init. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate orphan disk offline. The local validator stops at required field missing: host_key. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate wrong firewall ID offline. The local validator stops at required field missing: instance. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate secret in console log offline. The local validator stops at required field missing: provider. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate create timeout offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate duplicate guest offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate missing user data offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate invalid YAML offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate package lock offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate bootstrap interrupted offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate host key mismatch offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate orphan disk offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate wrong firewall ID offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate secret in console log offline. A proposed rule accepts any nonempty bootstrap state machine even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate create timeout offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate duplicate guest offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate missing user data offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate invalid YAML offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate package lock offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate bootstrap interrupted offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate host key mismatch offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate orphan disk offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Cloud-init bootstrap and safe VPS reconciliation. Simulate wrong firewall ID offline. A second operator inherits the bootstrap state machine with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A simulated Vultr create times out. Inventory now shows one matching label with an unknown ID and an unattached volume. Design a recovery plan that avoids duplicate spend, verifies ownership and preserves existing data. Map the sequence to DigitalOcean cloud-init."
+            ]
+          }
+        },
+        {
           "id": "iac-12",
           "title": "Storage, encryption, and retention",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "iac-11"
+            "iac-11B"
           ],
           "objectives": [
             "Explain and apply Storage, encryption, and retention.",
@@ -2199,11 +2549,186 @@
           }
         },
         {
+          "id": "iac-14A",
+          "title": "VPS sizing and the bill after shutdown",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "iac-14"
+          ],
+          "objectives": [
+            "Explain and model VPS sizing and the bill after shutdown",
+            "Distinguish idle CPU but full RAM from burst CPU throttled using observable evidence",
+            "Defend a recovery or escalation decision under missing spend alert"
+          ],
+          "topics": [
+            "idle CPU but full RAM",
+            "burst CPU throttled",
+            "swap churn",
+            "orphan volume",
+            "retained snapshot",
+            "egress doubled",
+            "second worker",
+            "restore overlap",
+            "log growth",
+            "missing spend alert"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for VPS sizing and the bill after shutdown in the iac-phase-4 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Budget peak resident memory for concurrent services plus the OS and recovery jobs. Swap absorbs bursts at a latency cost. Model compute, retained volumes, snapshots and transfer separately. Track each resource by ID and owner through teardown."
+            },
+            {
+              "title": "Worked example",
+              "body": "A 1 GiB process plus 0.4 GiB system use leaves 0.6 GiB on a 2 GiB guest. A simultaneous 0.8 GiB restore exceeds that by 0.2 GiB before cache growth. Schedule separately or resize and measure again."
+            },
+            {
+              "title": "Reading the monthly cost model",
+              "body": "Sum concurrent peaks, reserve and drill demand. Separate fixed monthly cost from usage. Verify the remaining bill from inventory after simulated destruction."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: RAM=4096MiB peak=2700MiB drill=512MiB reserve=512MiB. Copy it and replace only these fields: peak=3400MiB. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "In a fictional monthly quote, compute costs 24, storage 6, snapshots 3 and excess transfer 0.02 per GB. Compare 100 GB excess with a deleted instance retaining both storage items and no traffic. Defend a 2 or 4 GiB guest for two 0.9 GiB processes and 0.6 GiB overhead before a 0.5 GiB drill."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: idle CPU but full RAM, burst CPU throttled, swap churn, orphan volume, retained snapshot, egress doubled, second worker, restore overlap, log growth, missing spend alert. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "iac-14A-E1",
+              "title": "VPS sizing and the bill after shutdown lab",
+              "brief": "In a fictional monthly quote, compute costs 24, storage 6, snapshots 3 and excess transfer 0.02 per GB. Compare 100 GB excess with a deleted instance retaining both storage items and no traffic. Defend a 2 or 4 GiB guest for two 0.9 GiB processes and 0.6 GiB overhead before a 0.5 GiB drill.",
+              "steps": [
+                "Build a local monthly cost model using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "VPS sizing and the bill after shutdown. Simulate idle CPU but full RAM offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate burst CPU throttled offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate swap churn offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate orphan volume offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate retained snapshot offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate egress doubled offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate second worker offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate restore overlap offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate log growth offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "VPS sizing and the bill after shutdown. Simulate missing spend alert offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "VPS sizing and the bill after shutdown. Simulate idle CPU but full RAM offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate burst CPU throttled offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate swap churn offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate orphan volume offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate retained snapshot offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate egress doubled offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate second worker offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate restore overlap offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate log growth offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "VPS sizing and the bill after shutdown. Simulate missing spend alert offline. Extend the monthly cost model with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "VPS sizing and the bill after shutdown. Simulate idle CPU but full RAM offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate burst CPU throttled offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate swap churn offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate orphan volume offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate retained snapshot offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate egress doubled offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate second worker offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate restore overlap offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate log growth offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "VPS sizing and the bill after shutdown. Simulate missing spend alert offline. The reviewer still accepts the altered record (peak=3400MiB) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "VPS sizing and the bill after shutdown. Simulate idle CPU but full RAM offline. The local validator stops at required field missing: RAM. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate burst CPU throttled offline. The local validator stops at required field missing: peak. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate swap churn offline. The local validator stops at required field missing: drill. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate orphan volume offline. The local validator stops at required field missing: reserve. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate retained snapshot offline. The local validator stops at required field missing: RAM. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate egress doubled offline. The local validator stops at required field missing: peak. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate second worker offline. The local validator stops at required field missing: drill. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate restore overlap offline. The local validator stops at required field missing: reserve. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate log growth offline. The local validator stops at required field missing: RAM. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "VPS sizing and the bill after shutdown. Simulate missing spend alert offline. The local validator stops at required field missing: peak. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "VPS sizing and the bill after shutdown. Simulate idle CPU but full RAM offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate burst CPU throttled offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate swap churn offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate orphan volume offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate retained snapshot offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate egress doubled offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate second worker offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate restore overlap offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate log growth offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "VPS sizing and the bill after shutdown. Simulate missing spend alert offline. A proposed rule accepts any nonempty monthly cost model even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "VPS sizing and the bill after shutdown. Simulate idle CPU but full RAM offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate burst CPU throttled offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate swap churn offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate orphan volume offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate retained snapshot offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate egress doubled offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate second worker offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate restore overlap offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "VPS sizing and the bill after shutdown. Simulate log growth offline. A second operator inherits the monthly cost model with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "In a fictional monthly quote, compute costs 24, storage 6, snapshots 3 and excess transfer 0.02 per GB. Compare 100 GB excess with a deleted instance retaining both storage items and no traffic. Defend a 2 or 4 GiB guest for two 0.9 GiB processes and 0.6 GiB overhead before a 0.5 GiB drill."
+            ]
+          }
+        },
+        {
           "id": "iac-15",
           "title": "Safe teardown and orphan recovery",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "iac-14"
+            "iac-14A"
           ],
           "objectives": [
             "Explain and apply Safe teardown and orphan recovery.",

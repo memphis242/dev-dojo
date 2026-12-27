@@ -95,7 +95,21 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "L10A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "L11": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L11A": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,

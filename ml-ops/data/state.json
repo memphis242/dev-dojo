@@ -80,6 +80,13 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "M08A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "M09": {
       "status": "locked",
       "attempts": 0,
@@ -95,6 +102,20 @@
       "mastery_epoch": 0
     },
     "M11": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "M11A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "M11B": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,

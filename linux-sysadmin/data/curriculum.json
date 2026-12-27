@@ -2123,11 +2123,186 @@
           }
         },
         {
+          "id": "L08A",
+          "title": "Starting services after a manual unlock",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L08"
+          ],
+          "objectives": [
+            "Explain and model Starting services after a manual unlock",
+            "Distinguish missing mount from wrong UUID using observable evidence",
+            "Defend a recovery or escalation decision under target stopped"
+          ],
+          "topics": [
+            "missing mount",
+            "wrong UUID",
+            "failed migration",
+            "missing environment file",
+            "dependency cycle",
+            "early readiness",
+            "worker restart loop",
+            "orphan process",
+            "stale unit definition",
+            "target stopped"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Starting services after a manual unlock in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "A systemd target groups services. Wants pulls units in, After orders jobs already scheduled, and PartOf propagates stops and restarts. None proves readiness. AssertPathIsMountPoint rejects a bare directory. Validate the expected volume identity separately and require migration success before admitting writers."
+            },
+            {
+              "title": "Worked example",
+              "body": "Suppose migrate exits 1 and serve has only After=migrate.service. Ordering is satisfied once the job finishes. Pair a requirement with ordering and test failure propagation. Inspect individual services even when the target is active."
+            },
+            {
+              "title": "Reading the systemd unit graph",
+              "body": "Trace Requires and After separately. Check the unit graph with systemd-analyze verify on supplied units and compare it with simulated systemctl show results. A valid unit file cannot prove that a migration ran."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: mount=expected migrate=0 api=ready worker=ready. Copy it and replace only these fields: migrate=1 api=ready. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Model msj.target with Caddy, API and worker. A boot trace shows an absent mount, then a mounted volume and a failed migration. Draw the unit dependencies and specify how to keep both writers stopped at each failure. Show the readiness evidence needed after repair."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: missing mount, wrong UUID, failed migration, missing environment file, dependency cycle, early readiness, worker restart loop, orphan process, stale unit definition, target stopped. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L08A-E1",
+              "title": "Starting services after a manual unlock lab",
+              "brief": "Model msj.target with Caddy, API and worker. A boot trace shows an absent mount, then a mounted volume and a failed migration. Draw the unit dependencies and specify how to keep both writers stopped at each failure. Show the readiness evidence needed after repair.",
+              "steps": [
+                "Build a local systemd unit graph using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Starting services after a manual unlock. Simulate missing mount offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate wrong UUID offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate failed migration offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate missing environment file offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate dependency cycle offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate early readiness offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate worker restart loop offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate orphan process offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate stale unit definition offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Starting services after a manual unlock. Simulate target stopped offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Starting services after a manual unlock. Simulate missing mount offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate wrong UUID offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate failed migration offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate missing environment file offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate dependency cycle offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate early readiness offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate worker restart loop offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate orphan process offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate stale unit definition offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Starting services after a manual unlock. Simulate target stopped offline. Extend the systemd unit graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Starting services after a manual unlock. Simulate missing mount offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate wrong UUID offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate failed migration offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate missing environment file offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate dependency cycle offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate early readiness offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate worker restart loop offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate orphan process offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate stale unit definition offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Starting services after a manual unlock. Simulate target stopped offline. The reviewer still accepts the altered record (migrate=1 api=ready) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Starting services after a manual unlock. Simulate missing mount offline. The local validator stops at required field missing: mount. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate wrong UUID offline. The local validator stops at required field missing: migrate. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate failed migration offline. The local validator stops at required field missing: api. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate missing environment file offline. The local validator stops at required field missing: worker. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate dependency cycle offline. The local validator stops at required field missing: mount. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate early readiness offline. The local validator stops at required field missing: migrate. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate worker restart loop offline. The local validator stops at required field missing: api. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate orphan process offline. The local validator stops at required field missing: worker. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate stale unit definition offline. The local validator stops at required field missing: mount. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Starting services after a manual unlock. Simulate target stopped offline. The local validator stops at required field missing: migrate. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Starting services after a manual unlock. Simulate missing mount offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate wrong UUID offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate failed migration offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate missing environment file offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate dependency cycle offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate early readiness offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate worker restart loop offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate orphan process offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate stale unit definition offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Starting services after a manual unlock. Simulate target stopped offline. A proposed rule accepts any nonempty systemd unit graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Starting services after a manual unlock. Simulate missing mount offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate wrong UUID offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate failed migration offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate missing environment file offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate dependency cycle offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate early readiness offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate worker restart loop offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate orphan process offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Starting services after a manual unlock. Simulate stale unit definition offline. A second operator inherits the systemd unit graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Model msj.target with Caddy, API and worker. A boot trace shows an absent mount, then a mounted volume and a failed migration. Draw the unit dependencies and specify how to keep both writers stopped at each failure. Show the readiness evidence needed after repair."
+            ]
+          }
+        },
+        {
           "id": "L09",
           "title": "Mounts, storage pressure, and recovery",
           "duration": "90-120 minutes",
           "prerequisites": [
-            "L08"
+            "L08A"
           ],
           "objectives": [
             "Given a write failure on a lab volume, name which of three causes applies (blocks exhausted, inodes exhausted, or space held by a deleted open file) and prove it with the paired output of df -h, df -i, and lsof +L1 before changing anything.",
@@ -2339,11 +2514,186 @@
           }
         },
         {
+          "id": "L09A",
+          "title": "LUKS and the empty database trap",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L09"
+          ],
+          "objectives": [
+            "Explain and model LUKS and the empty database trap",
+            "Distinguish locked mapper from empty mountpoint using observable evidence",
+            "Defend a recovery or escalation decision under missing key escrow"
+          ],
+          "topics": [
+            "locked mapper",
+            "empty mountpoint",
+            "wrong device",
+            "read-only mount",
+            "stale bind",
+            "root disk full",
+            "swap on root",
+            "temp files on root",
+            "open file blocks unmount",
+            "missing key escrow"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for LUKS and the empty database trap in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Unlocking a LUKS device exposes a mapping. Mounting its filesystem attaches it to the directory tree. A directory can exist on the root disk while the volume is locked. A bind mount there can initialize a fresh database and pass every connectivity probe. Compare the mount source and filesystem UUID with inventory before allowing writes."
+            },
+            {
+              "title": "Worked example",
+              "body": "A host reports /dev/root for both / and /srv/data. Stop writers before mounting anything over the directory. Preserve the unexpected tree separately. Compare the intended mapper and filesystem identity before reconciling records."
+            },
+            {
+              "title": "Reading the mount guard",
+              "body": "Compare findmnt target, source and filesystem UUID with lsblk inventory. Check mountpoint separately. Before locking, drain writers, stop services, inspect open handles, unmount and only then close the mapping."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: target=/srv/data source=/dev/mapper/data uuid=D1. Copy it and replace only these fields: source=/dev/root uuid=R1. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A synthetic findmnt trace resolves /srv/data to the root filesystem. Podman reports healthy and the expected tenant is absent. Draft a stop, preserve, inspect and recover sequence that keeps accidental writes visible for reconciliation. Include swap, SQLite temporary files and caches in the plaintext audit."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: locked mapper, empty mountpoint, wrong device, read-only mount, stale bind, root disk full, swap on root, temp files on root, open file blocks unmount, missing key escrow. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L09A-E1",
+              "title": "LUKS and the empty database trap lab",
+              "brief": "A synthetic findmnt trace resolves /srv/data to the root filesystem. Podman reports healthy and the expected tenant is absent. Draft a stop, preserve, inspect and recover sequence that keeps accidental writes visible for reconciliation. Include swap, SQLite temporary files and caches in the plaintext audit.",
+              "steps": [
+                "Build a local mount guard using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "LUKS and the empty database trap. Simulate locked mapper offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate empty mountpoint offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate wrong device offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate read-only mount offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate stale bind offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate root disk full offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate swap on root offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate temp files on root offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate open file blocks unmount offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "LUKS and the empty database trap. Simulate missing key escrow offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "LUKS and the empty database trap. Simulate locked mapper offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate empty mountpoint offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate wrong device offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate read-only mount offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate stale bind offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate root disk full offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate swap on root offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate temp files on root offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate open file blocks unmount offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "LUKS and the empty database trap. Simulate missing key escrow offline. Extend the mount guard with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "LUKS and the empty database trap. Simulate locked mapper offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate empty mountpoint offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate wrong device offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate read-only mount offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate stale bind offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate root disk full offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate swap on root offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate temp files on root offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate open file blocks unmount offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "LUKS and the empty database trap. Simulate missing key escrow offline. The reviewer still accepts the altered record (source=/dev/root uuid=R1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "LUKS and the empty database trap. Simulate locked mapper offline. The local validator stops at required field missing: target. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate empty mountpoint offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate wrong device offline. The local validator stops at required field missing: uuid. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate read-only mount offline. The local validator stops at required field missing: target. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate stale bind offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate root disk full offline. The local validator stops at required field missing: uuid. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate swap on root offline. The local validator stops at required field missing: target. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate temp files on root offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate open file blocks unmount offline. The local validator stops at required field missing: uuid. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "LUKS and the empty database trap. Simulate missing key escrow offline. The local validator stops at required field missing: target. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "LUKS and the empty database trap. Simulate locked mapper offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate empty mountpoint offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate wrong device offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate read-only mount offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate stale bind offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate root disk full offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate swap on root offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate temp files on root offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate open file blocks unmount offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "LUKS and the empty database trap. Simulate missing key escrow offline. A proposed rule accepts any nonempty mount guard even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "LUKS and the empty database trap. Simulate locked mapper offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate empty mountpoint offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate wrong device offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate read-only mount offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate stale bind offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate root disk full offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate swap on root offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate temp files on root offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "LUKS and the empty database trap. Simulate open file blocks unmount offline. A second operator inherits the mount guard with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A synthetic findmnt trace resolves /srv/data to the root filesystem. Podman reports healthy and the expected tenant is absent. Draft a stop, preserve, inspect and recover sequence that keeps accidental writes visible for reconciliation. Include swap, SQLite temporary files and caches in the plaintext audit."
+            ]
+          }
+        },
+        {
           "id": "L10",
           "title": "Resource limits, cgroups, and capacity evidence",
           "duration": "120-180 minutes",
           "prerequisites": [
-            "L09"
+            "L09A"
           ],
           "objectives": [
             "Given a process that has died, decide from Result, ExecMainCode, ExecMainStatus, memory.events, and the kernel journal whether a cgroup out-of-memory kill, a host-wide out-of-memory kill, an rlimit refusal, or an external kill -9 ended it, and name the one observation that separates each pair.",
@@ -2776,6 +3126,181 @@
               "Convert an existing crontab entry that mails its output into a timer and service pair. Name what the operator gains, what they lose, and the one habit that must change on the day of the switch."
             ]
           }
+        },
+        {
+          "id": "L11A",
+          "title": "Maintaining a VPS with systemd timers",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L11"
+          ],
+          "objectives": [
+            "Explain and model Maintaining a VPS with systemd timers",
+            "Distinguish missed boot from locked disk using observable evidence",
+            "Defend a recovery or escalation decision under failed heartbeat"
+          ],
+          "topics": [
+            "missed boot",
+            "locked disk",
+            "overlapping manual job",
+            "stale lock",
+            "user logged out",
+            "timezone error",
+            "jitter beyond deadline",
+            "masked service",
+            "missing environment",
+            "failed heartbeat"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Maintaining a VPS with systemd timers in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Pair each timer with a oneshot service. A persistent calendar timer can fire after downtime while storage is locked. A failed invocation needs an explicit retry path. Serialize scheduled and manual work. Inspect list-timers, the service result and journal in the correct manager. A rootless user manager needs a lifecycle that survives logout, such as lingering."
+            },
+            {
+              "title": "Worked example",
+              "body": "A timer last triggered at 04:00 and its service exited 1. The trigger is real but the backup is absent. Correlate journal invocation, exit code and snapshot ID. A catch-up must check the last successful snapshot under the same lock."
+            },
+            {
+              "title": "Reading the timer and service pair",
+              "body": "Use systemd-analyze calendar for the schedule and compare systemctl list-timers with journalctl -u output. Select the user manager for a rootless job. Use a shared lock for scheduled and manual invocations and preserve nonzero exit status on failure."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: scheduled=03:30 trigger=03:36 result=success snapshot=S2. Copy it and replace only these fields: result=failed snapshot=S1. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Replay a 03:30 UTC backup missed at boot, a locked refusal at 04:00 and unlock at 04:10. Design one catch-up with overlap protection. Supply a schedule and independent failure signals for health, certificate expiry, update checks, signed deployment, weekly verification and monthly restore. Contrast system units with Founders user timers."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: missed boot, locked disk, overlapping manual job, stale lock, user logged out, timezone error, jitter beyond deadline, masked service, missing environment, failed heartbeat. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L11A-E1",
+              "title": "Maintaining a VPS with systemd timers lab",
+              "brief": "Replay a 03:30 UTC backup missed at boot, a locked refusal at 04:00 and unlock at 04:10. Design one catch-up with overlap protection. Supply a schedule and independent failure signals for health, certificate expiry, update checks, signed deployment, weekly verification and monthly restore. Contrast system units with Founders user timers.",
+              "steps": [
+                "Build a local timer and service pair using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Maintaining a VPS with systemd timers. Simulate missed boot offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate locked disk offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate overlapping manual job offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate stale lock offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate user logged out offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate timezone error offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate jitter beyond deadline offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate masked service offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate missing environment offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Maintaining a VPS with systemd timers. Simulate failed heartbeat offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Maintaining a VPS with systemd timers. Simulate missed boot offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate locked disk offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate overlapping manual job offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate stale lock offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate user logged out offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate timezone error offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate jitter beyond deadline offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate masked service offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate missing environment offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Maintaining a VPS with systemd timers. Simulate failed heartbeat offline. Extend the timer and service pair with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Maintaining a VPS with systemd timers. Simulate missed boot offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate locked disk offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate overlapping manual job offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate stale lock offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate user logged out offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate timezone error offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate jitter beyond deadline offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate masked service offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate missing environment offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Maintaining a VPS with systemd timers. Simulate failed heartbeat offline. The reviewer still accepts the altered record (result=failed snapshot=S1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Maintaining a VPS with systemd timers. Simulate missed boot offline. The local validator stops at required field missing: scheduled. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate locked disk offline. The local validator stops at required field missing: trigger. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate overlapping manual job offline. The local validator stops at required field missing: result. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate stale lock offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate user logged out offline. The local validator stops at required field missing: scheduled. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate timezone error offline. The local validator stops at required field missing: trigger. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate jitter beyond deadline offline. The local validator stops at required field missing: result. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate masked service offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate missing environment offline. The local validator stops at required field missing: scheduled. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Maintaining a VPS with systemd timers. Simulate failed heartbeat offline. The local validator stops at required field missing: trigger. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Maintaining a VPS with systemd timers. Simulate missed boot offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate locked disk offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate overlapping manual job offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate stale lock offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate user logged out offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate timezone error offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate jitter beyond deadline offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate masked service offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate missing environment offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Maintaining a VPS with systemd timers. Simulate failed heartbeat offline. A proposed rule accepts any nonempty timer and service pair even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Maintaining a VPS with systemd timers. Simulate missed boot offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate locked disk offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate overlapping manual job offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate stale lock offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate user logged out offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate timezone error offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate jitter beyond deadline offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate masked service offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Maintaining a VPS with systemd timers. Simulate missing environment offline. A second operator inherits the timer and service pair with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Replay a 03:30 UTC backup missed at boot, a locked refusal at 04:00 and unlock at 04:10. Design one catch-up with overlap protection. Supply a schedule and independent failure signals for health, certificate expiry, update checks, signed deployment, weekly verification and monthly restore. Contrast system units with Founders user timers."
+            ]
+          }
         }
       ]
     },
@@ -2790,7 +3315,7 @@
           "title": "Host exposure review and reversible hardening",
           "duration": "90-120 minutes",
           "prerequisites": [
-            "L11"
+            "L11A"
           ],
           "objectives": [
             "Produce a five-part surface baseline of the disposable guest, covering listening sockets with their owning units, boot-enabled units, setuid and file-capability binaries, world-writable paths, and login-capable accounts, and mark every socket entry either with the consumer that requires it or with the reduction that will close it.",

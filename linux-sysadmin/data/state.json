@@ -81,7 +81,21 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "L08A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "L09": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L09A": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,
@@ -96,6 +110,13 @@
       "mastery_epoch": 0
     },
     "L11": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L11A": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,
@@ -134,4 +155,3 @@
   "concept_mastery": [],
   "activity_records": []
 }
-

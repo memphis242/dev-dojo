@@ -1956,11 +1956,186 @@
           }
         },
         {
+          "id": "M08A",
+          "title": "RunPod Serverless worker identity",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "M08"
+          ],
+          "objectives": [
+            "Explain and model RunPod Serverless worker identity",
+            "Distinguish wrong model digest from old image using observable evidence",
+            "Defend a recovery or escalation decision under endpoint mismatch"
+          ],
+          "topics": [
+            "wrong model digest",
+            "old image",
+            "new template",
+            "missing GPU",
+            "volume unavailable",
+            "cold start timeout",
+            "failed readiness",
+            "stale replica",
+            "benchmark drift",
+            "endpoint mismatch"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for RunPod Serverless worker identity in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "The journal batch worker submits work separately from the FastAPI service running under Uvicorn. Its RunPod image starts a CUDA llama.cpp server and waits for readiness before handling jobs. Track image digest, model artifact, prompt template, GPU pool, volume and scaling configuration together. Validate the answering worker against the intended release."
+            },
+            {
+              "title": "Worked example",
+              "body": "An endpoint can point at a new image while a cached model volume still supplies old weights. Compare the worker-reported artifact digest with the manifest and replay a fixed input before promotion."
+            },
+            {
+              "title": "Reading the worker release manifest",
+              "body": "Trace endpoint.toml through the rendered endpoint request to the responding worker. Compare image and weight digests and test a fixed synthetic prompt. Separate download and warm-up time from steady inference."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: image=B model=M2 template=T gpu=G ready=yes benchmark=pass. Copy it and replace only these fields: model=M1. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A mock endpoint update reports success. One worker returns image B and model M1 while the manifest requires B and M2. Design a local check_worker-style gate using a synthetic benchmark, worker identity and a rollback record. Explain why a healthy HTTP response is insufficient."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: wrong model digest, old image, new template, missing GPU, volume unavailable, cold start timeout, failed readiness, stale replica, benchmark drift, endpoint mismatch. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "M08A-E1",
+              "title": "RunPod Serverless worker identity lab",
+              "brief": "A mock endpoint update reports success. One worker returns image B and model M1 while the manifest requires B and M2. Design a local check_worker-style gate using a synthetic benchmark, worker identity and a rollback record. Explain why a healthy HTTP response is insufficient.",
+              "steps": [
+                "Build a local worker release manifest using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "RunPod Serverless worker identity. Simulate wrong model digest offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate old image offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate new template offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate missing GPU offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate volume unavailable offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate cold start timeout offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate failed readiness offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate stale replica offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate benchmark drift offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod Serverless worker identity. Simulate endpoint mismatch offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "RunPod Serverless worker identity. Simulate wrong model digest offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate old image offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate new template offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate missing GPU offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate volume unavailable offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate cold start timeout offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate failed readiness offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate stale replica offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate benchmark drift offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod Serverless worker identity. Simulate endpoint mismatch offline. Extend the worker release manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "RunPod Serverless worker identity. Simulate wrong model digest offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate old image offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate new template offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate missing GPU offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate volume unavailable offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate cold start timeout offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate failed readiness offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate stale replica offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate benchmark drift offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod Serverless worker identity. Simulate endpoint mismatch offline. The reviewer still accepts the altered record (model=M1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "RunPod Serverless worker identity. Simulate wrong model digest offline. The local validator stops at required field missing: image. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate old image offline. The local validator stops at required field missing: model. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate new template offline. The local validator stops at required field missing: template. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate missing GPU offline. The local validator stops at required field missing: gpu. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate volume unavailable offline. The local validator stops at required field missing: ready. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate cold start timeout offline. The local validator stops at required field missing: benchmark. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate failed readiness offline. The local validator stops at required field missing: image. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate stale replica offline. The local validator stops at required field missing: model. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate benchmark drift offline. The local validator stops at required field missing: template. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod Serverless worker identity. Simulate endpoint mismatch offline. The local validator stops at required field missing: gpu. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "RunPod Serverless worker identity. Simulate wrong model digest offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate old image offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate new template offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate missing GPU offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate volume unavailable offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate cold start timeout offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate failed readiness offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate stale replica offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate benchmark drift offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod Serverless worker identity. Simulate endpoint mismatch offline. A proposed rule accepts any nonempty worker release manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "RunPod Serverless worker identity. Simulate wrong model digest offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate old image offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate new template offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate missing GPU offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate volume unavailable offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate cold start timeout offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate failed readiness offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate stale replica offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod Serverless worker identity. Simulate benchmark drift offline. A second operator inherits the worker release manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A mock endpoint update reports success. One worker returns image B and model M1 while the manifest requires B and M2. Design a local check_worker-style gate using a synthetic benchmark, worker identity and a rollback record. Explain why a healthy HTTP response is insufficient."
+            ]
+          }
+        },
+        {
           "id": "M09",
           "title": "Shadow evaluation on live-shaped traffic",
           "duration": "90-120 minutes",
           "prerequisites": [
-            "M08"
+            "M08A"
           ],
           "objectives": [
             "Mirror validated requests to a candidate model so the served response is written before any shadow work is scheduled, and prove the ordering with timestamps taken on both paths.",
@@ -2540,6 +2715,356 @@
               "A downstream team consumes your scores through a parser with no field for degradation. Design the migration that makes degradation visible to them without breaking their current parser on the day you deploy it."
             ]
           }
+        },
+        {
+          "id": "M11A",
+          "title": "RunPod and DeepInfra as separate inference contracts",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "M11"
+          ],
+          "objectives": [
+            "Explain and model RunPod and DeepInfra as separate inference contracts",
+            "Distinguish unknown acceptance from queue timeout using observable evidence",
+            "Defend a recovery or escalation decision under worker cold start"
+          ],
+          "topics": [
+            "unknown acceptance",
+            "queue timeout",
+            "rate limit",
+            "truncated response",
+            "duplicate completion",
+            "model unavailable",
+            "provider disallowed",
+            "budget exhausted",
+            "late callback",
+            "worker cold start"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for RunPod and DeepInfra as separate inference contracts in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Compare a custom RunPod worker with a managed DeepInfra inference adapter. Similar request shapes leave model revisions, output limits, retention, queueing and billing unresolved. Normalize outcomes behind an adapter. Treat a timeout after acceptance as unknown completion. A fallback needs explicit data authorization and quality evidence."
+            },
+            {
+              "title": "Worked example",
+              "body": "A client times out after submission. Keep the job ID and query its state before retrying. If acceptance remains unknown, surface deferred work and reserve its estimated cost until reconciled."
+            },
+            {
+              "title": "Reading the inference job ledger",
+              "body": "Track submission, queue, execution and result retrieval separately. Use a durable request identifier to reconcile late results. Bound attempts, total elapsed time and cumulative spend across both adapters."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: job=J accepted=yes completion=unknown retries=0. Copy it and replace only these fields: retries=2. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Use synthetic responses only. RunPod accepts job J then times out. A mock DeepInfra adapter returns 429 then a truncated answer. Design a bounded retry and reconciliation trace with a cost ceiling, duplicate suppression and a visible deferred state. Repeat when policy forbids another provider."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: unknown acceptance, queue timeout, rate limit, truncated response, duplicate completion, model unavailable, provider disallowed, budget exhausted, late callback, worker cold start. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "M11A-E1",
+              "title": "RunPod and DeepInfra as separate inference contracts lab",
+              "brief": "Use synthetic responses only. RunPod accepts job J then times out. A mock DeepInfra adapter returns 429 then a truncated answer. Design a bounded retry and reconciliation trace with a cost ceiling, duplicate suppression and a visible deferred state. Repeat when policy forbids another provider.",
+              "steps": [
+                "Build a local inference job ledger using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "RunPod and DeepInfra as separate inference contracts. Simulate unknown acceptance offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate queue timeout offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate rate limit offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate truncated response offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate duplicate completion offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate model unavailable offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate provider disallowed offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate budget exhausted offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate late callback offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate worker cold start offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "RunPod and DeepInfra as separate inference contracts. Simulate unknown acceptance offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate queue timeout offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate rate limit offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate truncated response offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate duplicate completion offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate model unavailable offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate provider disallowed offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate budget exhausted offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate late callback offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate worker cold start offline. Extend the inference job ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "RunPod and DeepInfra as separate inference contracts. Simulate unknown acceptance offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate queue timeout offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate rate limit offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate truncated response offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate duplicate completion offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate model unavailable offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate provider disallowed offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate budget exhausted offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate late callback offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate worker cold start offline. The reviewer still accepts the altered record (retries=2) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "RunPod and DeepInfra as separate inference contracts. Simulate unknown acceptance offline. The local validator stops at required field missing: job. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate queue timeout offline. The local validator stops at required field missing: accepted. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate rate limit offline. The local validator stops at required field missing: completion. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate truncated response offline. The local validator stops at required field missing: retries. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate duplicate completion offline. The local validator stops at required field missing: job. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate model unavailable offline. The local validator stops at required field missing: accepted. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate provider disallowed offline. The local validator stops at required field missing: completion. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate budget exhausted offline. The local validator stops at required field missing: retries. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate late callback offline. The local validator stops at required field missing: job. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate worker cold start offline. The local validator stops at required field missing: accepted. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "RunPod and DeepInfra as separate inference contracts. Simulate unknown acceptance offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate queue timeout offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate rate limit offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate truncated response offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate duplicate completion offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate model unavailable offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate provider disallowed offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate budget exhausted offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate late callback offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate worker cold start offline. A proposed rule accepts any nonempty inference job ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "RunPod and DeepInfra as separate inference contracts. Simulate unknown acceptance offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate queue timeout offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate rate limit offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate truncated response offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate duplicate completion offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate model unavailable offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate provider disallowed offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate budget exhausted offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra as separate inference contracts. Simulate late callback offline. A second operator inherits the inference job ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Use synthetic responses only. RunPod accepts job J then times out. A mock DeepInfra adapter returns 429 then a truncated answer. Design a bounded retry and reconciliation trace with a cost ceiling, duplicate suppression and a visible deferred state. Repeat when policy forbids another provider."
+            ]
+          }
+        },
+        {
+          "id": "M11B",
+          "title": "DeepInfra managed inference and data egress controls",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "M11A"
+          ],
+          "objectives": [
+            "Explain and model DeepInfra managed inference and data egress controls",
+            "Distinguish extra field from private system prompt using observable evidence",
+            "Defend a recovery or escalation decision under raw denial log"
+          ],
+          "topics": [
+            "extra field",
+            "private system prompt",
+            "unknown alias",
+            "wrong region",
+            "expired review",
+            "changed purpose",
+            "stored completion",
+            "unapproved retry",
+            "background replay",
+            "raw denial log"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for DeepInfra managed inference and data egress controls in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Treat each destination as a distinct data processor. Resolve a policy before serializing input. Match purpose, field allowlist, approved model route, region, retention ceiling and review expiry. Apply the same decision to retries and background batches. Keep rejected payloads out of traces. Record only a decision ID, policy revision and reason code."
+            },
+            {
+              "title": "Worked example",
+              "body": "For policy P allowing title only, a serialized body containing title and notes must stop before the network call. A transport counter of zero and a payload-free denial event prove enforcement at the intended boundary."
+            },
+            {
+              "title": "Reading the outbound policy test",
+              "body": "Build the request from approved fields and validate the complete serialized envelope including system prompts and metadata. Count attempts in a fake transport. A denied row must produce zero attempts even after a retry."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: purpose=catalog fields=title route=approved review=current calls=1. Copy it and replace only these fields: fields=title,audio calls=1. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Build a local fake DeepInfra transport that counts calls. Permit a synthetic public catalog request and block private audio, an unknown model alias and an expired policy before any call. Show what happens when an allowed public request acquires a private system prompt."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: extra field, private system prompt, unknown alias, wrong region, expired review, changed purpose, stored completion, unapproved retry, background replay, raw denial log. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "M11B-E1",
+              "title": "DeepInfra managed inference and data egress controls lab",
+              "brief": "Build a local fake DeepInfra transport that counts calls. Permit a synthetic public catalog request and block private audio, an unknown model alias and an expired policy before any call. Show what happens when an allowed public request acquires a private system prompt.",
+              "steps": [
+                "Build a local outbound policy test using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "DeepInfra managed inference and data egress controls. Simulate extra field offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate private system prompt offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate unknown alias offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate wrong region offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate expired review offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate changed purpose offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate stored completion offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate unapproved retry offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate background replay offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "DeepInfra managed inference and data egress controls. Simulate raw denial log offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "DeepInfra managed inference and data egress controls. Simulate extra field offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate private system prompt offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate unknown alias offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate wrong region offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate expired review offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate changed purpose offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate stored completion offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate unapproved retry offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate background replay offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "DeepInfra managed inference and data egress controls. Simulate raw denial log offline. Extend the outbound policy test with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "DeepInfra managed inference and data egress controls. Simulate extra field offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate private system prompt offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate unknown alias offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate wrong region offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate expired review offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate changed purpose offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate stored completion offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate unapproved retry offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate background replay offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "DeepInfra managed inference and data egress controls. Simulate raw denial log offline. The reviewer still accepts the altered record (fields=title,audio calls=1) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "DeepInfra managed inference and data egress controls. Simulate extra field offline. The local validator stops at required field missing: purpose. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate private system prompt offline. The local validator stops at required field missing: fields. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate unknown alias offline. The local validator stops at required field missing: route. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate wrong region offline. The local validator stops at required field missing: review. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate expired review offline. The local validator stops at required field missing: calls. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate changed purpose offline. The local validator stops at required field missing: purpose. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate stored completion offline. The local validator stops at required field missing: fields. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate unapproved retry offline. The local validator stops at required field missing: route. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate background replay offline. The local validator stops at required field missing: review. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "DeepInfra managed inference and data egress controls. Simulate raw denial log offline. The local validator stops at required field missing: calls. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "DeepInfra managed inference and data egress controls. Simulate extra field offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate private system prompt offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate unknown alias offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate wrong region offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate expired review offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate changed purpose offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate stored completion offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate unapproved retry offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate background replay offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "DeepInfra managed inference and data egress controls. Simulate raw denial log offline. A proposed rule accepts any nonempty outbound policy test even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "DeepInfra managed inference and data egress controls. Simulate extra field offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate private system prompt offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate unknown alias offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate wrong region offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate expired review offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate changed purpose offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate stored completion offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate unapproved retry offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "DeepInfra managed inference and data egress controls. Simulate background replay offline. A second operator inherits the outbound policy test with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Build a local fake DeepInfra transport that counts calls. Permit a synthetic public catalog request and block private audio, an unknown model alias and an expired policy before any call. Show what happens when an allowed public request acquires a private system prompt."
+            ]
+          }
         }
       ]
     },
@@ -2554,7 +3079,7 @@
           "title": "Monitoring inference: drift, quality, and freshness",
           "duration": "90-120 minutes",
           "prerequisites": [
-            "M11"
+            "M11B"
           ],
           "objectives": [
             "Separate the four inference signals on one incident: state which of input drift, prediction drift, realized quality, and artifact freshness moved first, which stayed flat, and what each one alone could not have told you.",

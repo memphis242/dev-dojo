@@ -1372,6 +1372,181 @@
               "Review a capstone design using Local multi-service composition: reject one unsafe shortcut, implement one bounded improvement, and list handoff evidence."
             ]
           }
+        },
+        {
+          "id": "L07A",
+          "title": "Rootless Podman Compose on one host",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Explain and model Rootless Podman Compose on one host",
+            "Distinguish wrong service name from host loopback upstream using observable evidence",
+            "Defend a recovery or escalation decision under proxy network absent"
+          ],
+          "topics": [
+            "wrong service name",
+            "host loopback upstream",
+            "host port collision",
+            "low port denied",
+            "unmapped UID",
+            "missing secret",
+            "empty bind source",
+            "stale image",
+            "DB not ready",
+            "proxy network absent"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Rootless Podman Compose on one host in the P1 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "In Founders a Go binary embeds the SvelteKit build. The app reaches PostgreSQL by service name. Caddy reaches the app on the Compose network. Host publications are separate from container listeners. Inside the proxy, loopback points at the proxy itself. Rootless host port permissions and mapped volume ownership can fail independently."
+            },
+            {
+              "title": "Worked example",
+              "body": "For a proxy reaching app:3000 internally, the host publication can remain loopback-only. Test service discovery from the proxy namespace. A successful host curl bypasses that path and cannot clear the proxy."
+            },
+            {
+              "title": "Reading the Compose service map",
+              "body": "Compare the rendered Compose model with podman port and inspect output. Trace the service network, UID mapping and volume labels separately. Redact environment values before saving inspection evidence."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: proxy_upstream=app:3000 host_app=127.0.0.1:3000 db_publish=none. Copy it and replace only these fields: db_publish=0.0.0.0:5432. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "For db with no published port, app published on 127.0.0.1:3000 and proxy on a simulated mesh IP at 443, repair an upstream of localhost:3000. Distinguish a proxy 502 from a host bind denial and a database volume permission error. Demonstrate the intended topology with loopback-only doubles."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: wrong service name, host loopback upstream, host port collision, low port denied, unmapped UID, missing secret, empty bind source, stale image, DB not ready, proxy network absent. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07A-E1",
+              "title": "Rootless Podman Compose on one host lab",
+              "brief": "For db with no published port, app published on 127.0.0.1:3000 and proxy on a simulated mesh IP at 443, repair an upstream of localhost:3000. Distinguish a proxy 502 from a host bind denial and a database volume permission error. Demonstrate the intended topology with loopback-only doubles.",
+              "steps": [
+                "Build a local Compose service map using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Rootless Podman Compose on one host. Simulate wrong service name offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate host loopback upstream offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate host port collision offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate low port denied offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate unmapped UID offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate missing secret offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate empty bind source offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate stale image offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate DB not ready offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rootless Podman Compose on one host. Simulate proxy network absent offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Rootless Podman Compose on one host. Simulate wrong service name offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate host loopback upstream offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate host port collision offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate low port denied offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate unmapped UID offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate missing secret offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate empty bind source offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate stale image offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate DB not ready offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rootless Podman Compose on one host. Simulate proxy network absent offline. Extend the Compose service map with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Rootless Podman Compose on one host. Simulate wrong service name offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate host loopback upstream offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate host port collision offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate low port denied offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate unmapped UID offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate missing secret offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate empty bind source offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate stale image offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate DB not ready offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rootless Podman Compose on one host. Simulate proxy network absent offline. The reviewer still accepts the altered record (db_publish=0.0.0.0:5432) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Rootless Podman Compose on one host. Simulate wrong service name offline. The local validator stops at required field missing: proxy_upstream. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate host loopback upstream offline. The local validator stops at required field missing: host_app. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate host port collision offline. The local validator stops at required field missing: db_publish. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate low port denied offline. The local validator stops at required field missing: proxy_upstream. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate unmapped UID offline. The local validator stops at required field missing: host_app. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate missing secret offline. The local validator stops at required field missing: db_publish. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate empty bind source offline. The local validator stops at required field missing: proxy_upstream. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate stale image offline. The local validator stops at required field missing: host_app. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate DB not ready offline. The local validator stops at required field missing: db_publish. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rootless Podman Compose on one host. Simulate proxy network absent offline. The local validator stops at required field missing: proxy_upstream. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Rootless Podman Compose on one host. Simulate wrong service name offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate host loopback upstream offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate host port collision offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate low port denied offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate unmapped UID offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate missing secret offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate empty bind source offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate stale image offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate DB not ready offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rootless Podman Compose on one host. Simulate proxy network absent offline. A proposed rule accepts any nonempty Compose service map even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Rootless Podman Compose on one host. Simulate wrong service name offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate host loopback upstream offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate host port collision offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate low port denied offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate unmapped UID offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate missing secret offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate empty bind source offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate stale image offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rootless Podman Compose on one host. Simulate DB not ready offline. A second operator inherits the Compose service map with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "For db with no published port, app published on 127.0.0.1:3000 and proxy on a simulated mesh IP at 443, repair an upstream of localhost:3000. Distinguish a proxy 502 from a host bind denial and a database volume permission error. Demonstrate the intended topology with loopback-only doubles."
+            ]
+          }
         }
       ]
     },
@@ -1386,7 +1561,7 @@
           "title": "Resource limits and failure containment",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L07"
+            "L07A"
           ],
           "objectives": [
             "Explain resource limits and failure containment and its boundary",

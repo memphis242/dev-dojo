@@ -2074,11 +2074,186 @@
           }
         },
         {
+          "id": "L09A",
+          "title": "Self-hosted VPS patch and reboot window",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L09"
+          ],
+          "objectives": [
+            "Explain and model Self-hosted VPS patch and reboot window",
+            "Distinguish absent unlock owner from console unavailable using observable evidence",
+            "Defend a recovery or escalation decision under failed smoke test"
+          ],
+          "topics": [
+            "absent unlock owner",
+            "console unavailable",
+            "stale backup",
+            "full boot disk",
+            "package lock",
+            "pending reboot",
+            "mesh offline",
+            "migration blocked",
+            "timer collision",
+            "failed smoke test"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Self-hosted VPS patch and reboot window in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Separate provider console recovery from guest access. Check a recent restore drill, disk headroom and a second access path before patching. Drain writers and suspend competing deployments. After reboot, recover mesh access, verify the encrypted mount, start dependencies and test a real synthetic transaction before resuming timers."
+            },
+            {
+              "title": "Worked example",
+              "body": "A reboot is planned for 02:00 but unlock coverage begins at 06:00. Even a two-minute boot implies about four hours of service outage. Move the window or arrange verified coverage."
+            },
+            {
+              "title": "Reading the maintenance window",
+              "body": "Separate update detection from installation. List blocked jobs and last successful runs before reboot. Verify package state, kernel identity, mount source, service revisions and queued maintenance after recovery."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: unlock_owner=present console=verified restore=passed drain=done. Copy it and replace only these fields: unlock_owner=absent. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "An update check flags a kernel reboot. The only key holder is offline and the backup timer fires during the window. Write a go or defer record, ordered restart checklist, catch-up checks and escalation deadline for a single VPS."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: absent unlock owner, console unavailable, stale backup, full boot disk, package lock, pending reboot, mesh offline, migration blocked, timer collision, failed smoke test. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L09A-E1",
+              "title": "Self-hosted VPS patch and reboot window lab",
+              "brief": "An update check flags a kernel reboot. The only key holder is offline and the backup timer fires during the window. Write a go or defer record, ordered restart checklist, catch-up checks and escalation deadline for a single VPS.",
+              "steps": [
+                "Build a local maintenance window using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Self-hosted VPS patch and reboot window. Simulate absent unlock owner offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate console unavailable offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate stale backup offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate full boot disk offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate package lock offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate pending reboot offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate mesh offline offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate migration blocked offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate timer collision offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Self-hosted VPS patch and reboot window. Simulate failed smoke test offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Self-hosted VPS patch and reboot window. Simulate absent unlock owner offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate console unavailable offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate stale backup offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate full boot disk offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate package lock offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate pending reboot offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate mesh offline offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate migration blocked offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate timer collision offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Self-hosted VPS patch and reboot window. Simulate failed smoke test offline. Extend the maintenance window with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Self-hosted VPS patch and reboot window. Simulate absent unlock owner offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate console unavailable offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate stale backup offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate full boot disk offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate package lock offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate pending reboot offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate mesh offline offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate migration blocked offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate timer collision offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Self-hosted VPS patch and reboot window. Simulate failed smoke test offline. The reviewer still accepts the altered record (unlock_owner=absent) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Self-hosted VPS patch and reboot window. Simulate absent unlock owner offline. The local validator stops at required field missing: unlock_owner. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate console unavailable offline. The local validator stops at required field missing: console. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate stale backup offline. The local validator stops at required field missing: restore. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate full boot disk offline. The local validator stops at required field missing: drain. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate package lock offline. The local validator stops at required field missing: unlock_owner. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate pending reboot offline. The local validator stops at required field missing: console. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate mesh offline offline. The local validator stops at required field missing: restore. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate migration blocked offline. The local validator stops at required field missing: drain. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate timer collision offline. The local validator stops at required field missing: unlock_owner. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Self-hosted VPS patch and reboot window. Simulate failed smoke test offline. The local validator stops at required field missing: console. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Self-hosted VPS patch and reboot window. Simulate absent unlock owner offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate console unavailable offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate stale backup offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate full boot disk offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate package lock offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate pending reboot offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate mesh offline offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate migration blocked offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate timer collision offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Self-hosted VPS patch and reboot window. Simulate failed smoke test offline. A proposed rule accepts any nonempty maintenance window even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Self-hosted VPS patch and reboot window. Simulate absent unlock owner offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate console unavailable offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate stale backup offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate full boot disk offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate package lock offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate pending reboot offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate mesh offline offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate migration blocked offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Self-hosted VPS patch and reboot window. Simulate timer collision offline. A second operator inherits the maintenance window with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "An update check flags a kernel reboot. The only key holder is offline and the backup timer fires during the window. Write a go or defer record, ordered restart checklist, catch-up checks and escalation deadline for a single VPS."
+            ]
+          }
+        },
+        {
           "id": "L10",
           "title": "Incident roles and communications",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L09"
+            "L09A"
           ],
           "objectives": [
             "Explain the mental model and limits of Incident roles and communications",
@@ -2496,6 +2671,181 @@
               "Defend the capstone's Incident detection and initial response posture in a handoff review: show the repeatable check, expected and negative evidence, accountable owner, recovery path, and residual risk that remains open."
             ]
           }
+        },
+        {
+          "id": "L11A",
+          "title": "Healthchecks.io and silent failures",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L11"
+          ],
+          "objectives": [
+            "Explain and model Healthchecks.io and silent failures",
+            "Distinguish missing start from missing success using observable evidence",
+            "Defend a recovery or escalation decision under certificate near expiry"
+          ],
+          "topics": [
+            "missing start",
+            "missing success",
+            "late heartbeat",
+            "monitor outage",
+            "redacted error lost",
+            "stale snapshot",
+            "wrong monitor ID",
+            "clock drift",
+            "job hangs",
+            "certificate near expiry"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Healthchecks.io and silent failures in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "A heartbeat monitor outside the VPS can detect silence even when the host cannot report failure. Give backup, verification, restore, deploy and certificate jobs distinct deadlines with jitter and runtime allowance. Keep ping URLs secret. A monitoring outage must leave the local exit result intact."
+            },
+            {
+              "title": "Worked example",
+              "body": "At 10:00 a check with a 15-minute interval and five-minute grace last succeeded at 09:35. It is five minutes overdue. Compare local completion and external receipt before deciding whether to rerun."
+            },
+            {
+              "title": "Reading the heartbeat timeline",
+              "body": "Correlate the scheduled invocation, local exit, remote artifact and external ping by run ID. Use separate failure and success events. Simulate a missing ping without sending a request to a real monitor."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: expected=03:30 grace=30m exit=0 receipt=03:52 snapshot=today. Copy it and replace only these fields: snapshot=yesterday. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A nightly job starts at 03:30 UTC with up to ten minutes of jitter and a twenty-minute runtime budget. At 04:05 the success ping is absent, the local exit is zero and the latest remote snapshot is yesterday’s. Build a triage timeline and identify what would establish data protection."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: missing start, missing success, late heartbeat, monitor outage, redacted error lost, stale snapshot, wrong monitor ID, clock drift, job hangs, certificate near expiry. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L11A-E1",
+              "title": "Healthchecks.io and silent failures lab",
+              "brief": "A nightly job starts at 03:30 UTC with up to ten minutes of jitter and a twenty-minute runtime budget. At 04:05 the success ping is absent, the local exit is zero and the latest remote snapshot is yesterday’s. Build a triage timeline and identify what would establish data protection.",
+              "steps": [
+                "Build a local heartbeat timeline using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Healthchecks.io and silent failures. Simulate missing start offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate missing success offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate late heartbeat offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate monitor outage offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate redacted error lost offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate stale snapshot offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate wrong monitor ID offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate clock drift offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate job hangs offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Healthchecks.io and silent failures. Simulate certificate near expiry offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Healthchecks.io and silent failures. Simulate missing start offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate missing success offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate late heartbeat offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate monitor outage offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate redacted error lost offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate stale snapshot offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate wrong monitor ID offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate clock drift offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate job hangs offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Healthchecks.io and silent failures. Simulate certificate near expiry offline. Extend the heartbeat timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Healthchecks.io and silent failures. Simulate missing start offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate missing success offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate late heartbeat offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate monitor outage offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate redacted error lost offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate stale snapshot offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate wrong monitor ID offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate clock drift offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate job hangs offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Healthchecks.io and silent failures. Simulate certificate near expiry offline. The reviewer still accepts the altered record (snapshot=yesterday) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Healthchecks.io and silent failures. Simulate missing start offline. The local validator stops at required field missing: expected. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate missing success offline. The local validator stops at required field missing: grace. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate late heartbeat offline. The local validator stops at required field missing: exit. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate monitor outage offline. The local validator stops at required field missing: receipt. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate redacted error lost offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate stale snapshot offline. The local validator stops at required field missing: expected. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate wrong monitor ID offline. The local validator stops at required field missing: grace. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate clock drift offline. The local validator stops at required field missing: exit. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate job hangs offline. The local validator stops at required field missing: receipt. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Healthchecks.io and silent failures. Simulate certificate near expiry offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Healthchecks.io and silent failures. Simulate missing start offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate missing success offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate late heartbeat offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate monitor outage offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate redacted error lost offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate stale snapshot offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate wrong monitor ID offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate clock drift offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate job hangs offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Healthchecks.io and silent failures. Simulate certificate near expiry offline. A proposed rule accepts any nonempty heartbeat timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Healthchecks.io and silent failures. Simulate missing start offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate missing success offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate late heartbeat offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate monitor outage offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate redacted error lost offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate stale snapshot offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate wrong monitor ID offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate clock drift offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Healthchecks.io and silent failures. Simulate job hangs offline. A second operator inherits the heartbeat timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A nightly job starts at 03:30 UTC with up to ten minutes of jitter and a twenty-minute runtime budget. At 04:05 the success ping is absent, the local exit is zero and the latest remote snapshot is yesterday’s. Build a triage timeline and identify what would establish data protection."
+            ]
+          }
         }
       ]
     },
@@ -2510,7 +2860,7 @@
           "title": "Incident containment and mitigation",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L11"
+            "L11A"
           ],
           "objectives": [
             "Explain the mental model and limits of Incident containment and mitigation",
@@ -3142,11 +3492,361 @@
           }
         },
         {
+          "id": "L14A",
+          "title": "Restic repositories on Backblaze B2",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L14"
+          ],
+          "objectives": [
+            "Explain and model Restic repositories on Backblaze B2",
+            "Distinguish missing password from bucket denied using observable evidence",
+            "Defend a recovery or escalation decision under retention conflict"
+          ],
+          "topics": [
+            "missing password",
+            "bucket denied",
+            "wrong prefix",
+            "interrupted prune",
+            "repository locked",
+            "missing pack",
+            "stale snapshot",
+            "partial read",
+            "unverified secrets",
+            "retention conflict"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Restic repositories on Backblaze B2 in the P3 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "A bucket-scoped B2 key authorizes object access. The restic password unlocks repository contents. Escrow both recovery paths away from the lost VPS. Separate nightly snapshots from weekly forget and prune maintenance. Forget removes snapshot references, prune reclaims unused data, and check with data reads tests stored bytes. Budget egress and coordinate repository locks."
+            },
+            {
+              "title": "Worked example",
+              "body": "A green upload and an unreadable pack describe different stages. Preserve remaining snapshots, suspend destructive maintenance and restore a known fixture elsewhere before claiming recovery."
+            },
+            {
+              "title": "Reading the restic verification log",
+              "body": "Read snapshots, check and restore results as three different claims. Select a snapshot by ID and restore to an empty scratch target. Compare the expected manifest with the restored bytes before testing an application."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: snapshot=S2 metadata=ok pack_read=ok restore=ok. Copy it and replace only these fields: pack_read=failed. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A synthetic repository has daily snapshots for seven days, a successful metadata check and a failed pack read. Write a hold on pruning, a rotating read plan and an isolated restore test. Explain how bucket lifecycle deletion or a lost password could defeat the retention plan."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: missing password, bucket denied, wrong prefix, interrupted prune, repository locked, missing pack, stale snapshot, partial read, unverified secrets, retention conflict. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L14A-E1",
+              "title": "Restic repositories on Backblaze B2 lab",
+              "brief": "A synthetic repository has daily snapshots for seven days, a successful metadata check and a failed pack read. Write a hold on pruning, a rotating read plan and an isolated restore test. Explain how bucket lifecycle deletion or a lost password could defeat the retention plan.",
+              "steps": [
+                "Build a local restic verification log using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Restic repositories on Backblaze B2. Simulate missing password offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate bucket denied offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate wrong prefix offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate interrupted prune offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate repository locked offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate missing pack offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate stale snapshot offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate partial read offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate unverified secrets offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic repositories on Backblaze B2. Simulate retention conflict offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Restic repositories on Backblaze B2. Simulate missing password offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate bucket denied offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate wrong prefix offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate interrupted prune offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate repository locked offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate missing pack offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate stale snapshot offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate partial read offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate unverified secrets offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic repositories on Backblaze B2. Simulate retention conflict offline. Extend the restic verification log with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Restic repositories on Backblaze B2. Simulate missing password offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate bucket denied offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate wrong prefix offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate interrupted prune offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate repository locked offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate missing pack offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate stale snapshot offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate partial read offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate unverified secrets offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic repositories on Backblaze B2. Simulate retention conflict offline. The reviewer still accepts the altered record (pack_read=failed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Restic repositories on Backblaze B2. Simulate missing password offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate bucket denied offline. The local validator stops at required field missing: metadata. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate wrong prefix offline. The local validator stops at required field missing: pack_read. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate interrupted prune offline. The local validator stops at required field missing: restore. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate repository locked offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate missing pack offline. The local validator stops at required field missing: metadata. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate stale snapshot offline. The local validator stops at required field missing: pack_read. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate partial read offline. The local validator stops at required field missing: restore. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate unverified secrets offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic repositories on Backblaze B2. Simulate retention conflict offline. The local validator stops at required field missing: metadata. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Restic repositories on Backblaze B2. Simulate missing password offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate bucket denied offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate wrong prefix offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate interrupted prune offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate repository locked offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate missing pack offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate stale snapshot offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate partial read offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate unverified secrets offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic repositories on Backblaze B2. Simulate retention conflict offline. A proposed rule accepts any nonempty restic verification log even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Restic repositories on Backblaze B2. Simulate missing password offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate bucket denied offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate wrong prefix offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate interrupted prune offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate repository locked offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate missing pack offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate stale snapshot offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate partial read offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic repositories on Backblaze B2. Simulate unverified secrets offline. A second operator inherits the restic verification log with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A synthetic repository has daily snapshots for seven days, a successful metadata check and a failed pack read. Write a hold on pruning, a rotating read plan and an isolated restore test. Explain how bucket lifecycle deletion or a lost password could defeat the retention plan."
+            ]
+          }
+        },
+        {
+          "id": "L14B",
+          "title": "Restic retention, B2 cost and recovery credentials",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L14A"
+          ],
+          "objectives": [
+            "Explain and model Restic retention, B2 cost and recovery credentials",
+            "Distinguish shared pack from expired key using observable evidence",
+            "Defend a recovery or escalation decision under lost escrow"
+          ],
+          "topics": [
+            "shared pack",
+            "expired key",
+            "wrong bucket",
+            "missing delete scope",
+            "unbounded egress",
+            "lifecycle expiration",
+            "stale lock",
+            "interrupted maintenance",
+            "unreadable subset",
+            "lost escrow"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Restic retention, B2 cost and recovery credentials in the P3 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Backblaze B2 stores objects. Restic maps snapshots to trees and shared data packs. Two snapshots may depend on one pack. Estimate storage from unique chunks and read cost from verification traffic. Scope application keys to the bucket and operations required. Document deletion authority and an independent recovery credential. Test recovery without host-local secrets."
+            },
+            {
+              "title": "Worked example",
+              "body": "If snapshots A and B both reference pack P, deleting A cannot free the shared bytes. Model references before pruning. Use a disposable repository and verify B after simulated removal of A."
+            },
+            {
+              "title": "Reading the pack reference ledger",
+              "body": "Compute the union of packs reachable from retained snapshots before simulating prune. Compare a restic forget dry run with expected retention groups. Record bytes read and downloaded per verification cycle."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: S1=P,Q S2=P,R keep=S2 remove=Q. Copy it and replace only these fields: remove=P,Q. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A fictional B2 inventory has 80 GiB shared across two snapshots and 5 GiB unique to each. Estimate reclaimable payload after forgetting one, then plan a bounded verification and clean-host recovery with the primary key unavailable."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: shared pack, expired key, wrong bucket, missing delete scope, unbounded egress, lifecycle expiration, stale lock, interrupted maintenance, unreadable subset, lost escrow. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L14B-E1",
+              "title": "Restic retention, B2 cost and recovery credentials lab",
+              "brief": "A fictional B2 inventory has 80 GiB shared across two snapshots and 5 GiB unique to each. Estimate reclaimable payload after forgetting one, then plan a bounded verification and clean-host recovery with the primary key unavailable.",
+              "steps": [
+                "Build a local pack reference ledger using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Restic retention, B2 cost and recovery credentials. Simulate shared pack offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate expired key offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate wrong bucket offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate missing delete scope offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unbounded egress offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lifecycle expiration offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate stale lock offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate interrupted maintenance offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unreadable subset offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lost escrow offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Restic retention, B2 cost and recovery credentials. Simulate shared pack offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate expired key offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate wrong bucket offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate missing delete scope offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unbounded egress offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lifecycle expiration offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate stale lock offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate interrupted maintenance offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unreadable subset offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lost escrow offline. Extend the pack reference ledger with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Restic retention, B2 cost and recovery credentials. Simulate shared pack offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate expired key offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate wrong bucket offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate missing delete scope offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unbounded egress offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lifecycle expiration offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate stale lock offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate interrupted maintenance offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unreadable subset offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lost escrow offline. The reviewer still accepts the altered record (remove=P,Q) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Restic retention, B2 cost and recovery credentials. Simulate shared pack offline. The local validator stops at required field missing: S1. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate expired key offline. The local validator stops at required field missing: S2. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate wrong bucket offline. The local validator stops at required field missing: keep. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate missing delete scope offline. The local validator stops at required field missing: remove. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unbounded egress offline. The local validator stops at required field missing: S1. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lifecycle expiration offline. The local validator stops at required field missing: S2. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate stale lock offline. The local validator stops at required field missing: keep. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate interrupted maintenance offline. The local validator stops at required field missing: remove. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unreadable subset offline. The local validator stops at required field missing: S1. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lost escrow offline. The local validator stops at required field missing: S2. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Restic retention, B2 cost and recovery credentials. Simulate shared pack offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate expired key offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate wrong bucket offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate missing delete scope offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unbounded egress offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lifecycle expiration offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate stale lock offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate interrupted maintenance offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unreadable subset offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lost escrow offline. A proposed rule accepts any nonempty pack reference ledger even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Restic retention, B2 cost and recovery credentials. Simulate shared pack offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate expired key offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate wrong bucket offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate missing delete scope offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unbounded egress offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate lifecycle expiration offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate stale lock offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate interrupted maintenance offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Restic retention, B2 cost and recovery credentials. Simulate unreadable subset offline. A second operator inherits the pack reference ledger with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A fictional B2 inventory has 80 GiB shared across two snapshots and 5 GiB unique to each. Estimate reclaimable payload after forgetting one, then plan a bounded verification and clean-host recovery with the primary key unavailable."
+            ]
+          }
+        },
+        {
           "id": "L15",
           "title": "Coordinated disaster recovery",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L14"
+            "L14B"
           ],
           "objectives": [
             "Explain the mental model and limits of Coordinated disaster recovery",
@@ -3352,6 +4052,181 @@
               "Defend the capstone's Coordinated disaster recovery posture in a handoff review: show the repeatable check, expected and negative evidence, accountable owner, recovery path, and residual risk that remains open."
             ]
           }
+        },
+        {
+          "id": "L15A",
+          "title": "Rebuilding a private service on a replacement VPS",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L15"
+          ],
+          "objectives": [
+            "Explain and model Rebuilding a private service on a replacement VPS",
+            "Distinguish lost host from old writer alive using observable evidence",
+            "Defend a recovery or escalation decision under backup not resumed"
+          ],
+          "topics": [
+            "lost host",
+            "old writer alive",
+            "wrong region",
+            "no DNS access",
+            "changed egress",
+            "wrong schema",
+            "lost escrow",
+            "mesh IP changed",
+            "missing media",
+            "backup not resumed"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Rebuilding a private service on a replacement VPS in the P3 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Recover in dependency order from independent inventory. Establish console and mesh access, verify storage identity, restore into encrypted scratch space and reconcile release and schema. Fence the old writer before cutover. A replacement can change both its mesh address and the egress IP allowed by the DNS API."
+            },
+            {
+              "title": "Worked example",
+              "body": "With a 09:10 recovery point, 09:30 failure and 10:15 restoration, the potential loss window is 20 minutes and elapsed recovery is 45. Compare each independently with its budget."
+            },
+            {
+              "title": "Reading the recovery timeline",
+              "body": "Lay out a single-writer cutover. Restore and validate privately, stop the previous writer, then move traffic. After new writes, reversing DNS alone can create divergent histories."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: source=fenced target=isolated data=verified dns=old. Copy it and replace only these fields: source=writing. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Host lost at 10:00, latest verified data 09:40, replacement validated 11:15. Against a 15-minute RPO and 90-minute RTO, score each objective. Build a timed recovery record including Caddy renewal, client reachability, one authenticated write, backup resumption and safe retirement of the old host."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: lost host, old writer alive, wrong region, no DNS access, changed egress, wrong schema, lost escrow, mesh IP changed, missing media, backup not resumed. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L15A-E1",
+              "title": "Rebuilding a private service on a replacement VPS lab",
+              "brief": "Host lost at 10:00, latest verified data 09:40, replacement validated 11:15. Against a 15-minute RPO and 90-minute RTO, score each objective. Build a timed recovery record including Caddy renewal, client reachability, one authenticated write, backup resumption and safe retirement of the old host.",
+              "steps": [
+                "Build a local recovery timeline using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Rebuilding a private service on a replacement VPS. Simulate lost host offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate old writer alive offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong region offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate no DNS access offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate changed egress offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong schema offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate lost escrow offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate mesh IP changed offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate missing media offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Rebuilding a private service on a replacement VPS. Simulate backup not resumed offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Rebuilding a private service on a replacement VPS. Simulate lost host offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate old writer alive offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong region offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate no DNS access offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate changed egress offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong schema offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate lost escrow offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate mesh IP changed offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate missing media offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Rebuilding a private service on a replacement VPS. Simulate backup not resumed offline. Extend the recovery timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Rebuilding a private service on a replacement VPS. Simulate lost host offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate old writer alive offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong region offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate no DNS access offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate changed egress offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong schema offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate lost escrow offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate mesh IP changed offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate missing media offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Rebuilding a private service on a replacement VPS. Simulate backup not resumed offline. The reviewer still accepts the altered record (source=writing) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Rebuilding a private service on a replacement VPS. Simulate lost host offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate old writer alive offline. The local validator stops at required field missing: target. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong region offline. The local validator stops at required field missing: data. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate no DNS access offline. The local validator stops at required field missing: dns. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate changed egress offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong schema offline. The local validator stops at required field missing: target. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate lost escrow offline. The local validator stops at required field missing: data. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate mesh IP changed offline. The local validator stops at required field missing: dns. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate missing media offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Rebuilding a private service on a replacement VPS. Simulate backup not resumed offline. The local validator stops at required field missing: target. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Rebuilding a private service on a replacement VPS. Simulate lost host offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate old writer alive offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong region offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate no DNS access offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate changed egress offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong schema offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate lost escrow offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate mesh IP changed offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate missing media offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Rebuilding a private service on a replacement VPS. Simulate backup not resumed offline. A proposed rule accepts any nonempty recovery timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Rebuilding a private service on a replacement VPS. Simulate lost host offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate old writer alive offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong region offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate no DNS access offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate changed egress offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate wrong schema offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate lost escrow offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate mesh IP changed offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Rebuilding a private service on a replacement VPS. Simulate missing media offline. A second operator inherits the recovery timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Host lost at 10:00, latest verified data 09:40, replacement validated 11:15. Against a 15-minute RPO and 90-minute RTO, score each objective. Build a timed recovery record including Caddy renewal, client reachability, one authenticated write, backup resumption and safe retirement of the old host."
+            ]
+          }
         }
       ]
     },
@@ -3366,7 +4241,7 @@
           "title": "Loss-of-control and access recovery",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L15"
+            "L15A"
           ],
           "objectives": [
             "Explain the mental model and limits of Loss-of-control and access recovery",

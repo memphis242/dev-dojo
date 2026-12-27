@@ -2322,11 +2322,711 @@
           }
         },
         {
+          "id": "L10A",
+          "title": "Public information, personal data and purpose limits",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L10"
+          ],
+          "objectives": [
+            "Explain and model Public information, personal data and purpose limits",
+            "Distinguish public roster from private audio using observable evidence",
+            "Defend a recovery or escalation decision under licensed article"
+          ],
+          "topics": [
+            "public roster",
+            "private audio",
+            "precise location",
+            "rare diagnosis",
+            "hashed email",
+            "voice embedding",
+            "joined calendar",
+            "debug transcript",
+            "deleted source with cached copy",
+            "licensed article"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Public information, personal data and purpose limits in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Classify each field by source, permission, purpose, sensitivity and linkability. A public biography can become sensitive when joined to a private diary. Removing names leaves dates, locations, voices and rare phrases. Pseudonyms still permit linkage. Treat embeddings, prompts, completions, traces and backups as separate copies with owners and deletion paths."
+            },
+            {
+              "title": "Worked example",
+              "body": "For a public meeting summary, remove attendee identifiers before joining private notes. A stable hash still links records across days. Reclassify the output after each join and restrict the derived index too."
+            },
+            {
+              "title": "Reading the field lineage register",
+              "body": "Track collection authority, permitted use, recipients and deletion deadline for each field. Split mixed payloads before routing. Show which derived index, log and backup entries would survive a source deletion."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: source=public purpose=catalog fields=title output=title. Copy it and replace only these fields: fields=title,private_notes. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A synthetic public conference agenda is joined to a private voice journal to infer attendance. Design a field-level register and a local-only alternative. Show exactly which fields a summary service needs and how withdrawal reaches derived copies."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: public roster, private audio, precise location, rare diagnosis, hashed email, voice embedding, joined calendar, debug transcript, deleted source with cached copy, licensed article. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10A-E1",
+              "title": "Public information, personal data and purpose limits lab",
+              "brief": "A synthetic public conference agenda is joined to a private voice journal to infer attendance. Design a field-level register and a local-only alternative. Show exactly which fields a summary service needs and how withdrawal reaches derived copies.",
+              "steps": [
+                "Build a local field lineage register using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Public information, personal data and purpose limits. Simulate public roster offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate private audio offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate precise location offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate rare diagnosis offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate hashed email offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate voice embedding offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate joined calendar offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate debug transcript offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate deleted source with cached copy offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Public information, personal data and purpose limits. Simulate licensed article offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Public information, personal data and purpose limits. Simulate public roster offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate private audio offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate precise location offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate rare diagnosis offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate hashed email offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate voice embedding offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate joined calendar offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate debug transcript offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate deleted source with cached copy offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Public information, personal data and purpose limits. Simulate licensed article offline. Extend the field lineage register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Public information, personal data and purpose limits. Simulate public roster offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate private audio offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate precise location offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate rare diagnosis offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate hashed email offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate voice embedding offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate joined calendar offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate debug transcript offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate deleted source with cached copy offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Public information, personal data and purpose limits. Simulate licensed article offline. The reviewer still accepts the altered record (fields=title,private_notes) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Public information, personal data and purpose limits. Simulate public roster offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate private audio offline. The local validator stops at required field missing: purpose. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate precise location offline. The local validator stops at required field missing: fields. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate rare diagnosis offline. The local validator stops at required field missing: output. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate hashed email offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate voice embedding offline. The local validator stops at required field missing: purpose. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate joined calendar offline. The local validator stops at required field missing: fields. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate debug transcript offline. The local validator stops at required field missing: output. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate deleted source with cached copy offline. The local validator stops at required field missing: source. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Public information, personal data and purpose limits. Simulate licensed article offline. The local validator stops at required field missing: purpose. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Public information, personal data and purpose limits. Simulate public roster offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate private audio offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate precise location offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate rare diagnosis offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate hashed email offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate voice embedding offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate joined calendar offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate debug transcript offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate deleted source with cached copy offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Public information, personal data and purpose limits. Simulate licensed article offline. A proposed rule accepts any nonempty field lineage register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Public information, personal data and purpose limits. Simulate public roster offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate private audio offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate precise location offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate rare diagnosis offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate hashed email offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate voice embedding offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate joined calendar offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate debug transcript offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Public information, personal data and purpose limits. Simulate deleted source with cached copy offline. A second operator inherits the field lineage register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A synthetic public conference agenda is joined to a private voice journal to infer attendance. Design a field-level register and a local-only alternative. Show exactly which fields a summary service needs and how withdrawal reaches derived copies."
+            ]
+          }
+        },
+        {
+          "id": "L10B",
+          "title": "RunPod and DeepInfra provider policy review",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L10A"
+          ],
+          "objectives": [
+            "Explain and model RunPod and DeepInfra provider policy review",
+            "Distinguish prompt logging from stored result using observable evidence",
+            "Defend a recovery or escalation decision under expired deletion proof"
+          ],
+          "topics": [
+            "prompt logging",
+            "stored result",
+            "training opt-in",
+            "abuse review",
+            "subprocessor change",
+            "foreign support",
+            "backup retention",
+            "unbounded telemetry",
+            "contract conflict",
+            "expired deletion proof"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for RunPod and DeepInfra provider policy review in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Review the exact product, endpoint, model, account tier and contract. Separate inference from training, abuse monitoring, human support, billing and telemetry. A no-training clause leaves storage duration unresolved. Compare the signed data processing agreement, applicable service terms, privacy notice, subprocessor list and observed settings. Record scope, date, exceptions and reviewer. Escalate conflicts before transmission."
+            },
+            {
+              "title": "Worked example",
+              "body": "A policy permits transient inference and forbids persistent prompts. A worker writes raw inputs to crash logs for seven days. Block that route until logging and expiry are verified across copies. Compare https://docs.runpod.io/serverless/endpoints/send-requests and https://deepinfra.com/privacy as starting evidence only."
+            },
+            {
+              "title": "Reading the provider evidence matrix",
+              "body": "Compare collection, transit, processing, storage, secondary use, support, deletion and incident notification for each route. Mark unsupported claims unknown. Reassess on a tier, region, model, subprocessor or terms change."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: route=A training=no logs=off result_ttl=1h support=disabled limit=24h. Copy it and replace only these fields: logs=7d. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Build two fictional dossiers. A custom RunPod worker deletes job results after retrieval but writes prompts to a volume. A DeepInfra adapter has a no-training clause and unspecified support retention. The owner requires deletion within 24 hours from all copies. Decide each route and list missing evidence. These are invented terms."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: prompt logging, stored result, training opt-in, abuse review, subprocessor change, foreign support, backup retention, unbounded telemetry, contract conflict, expired deletion proof. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10B-E1",
+              "title": "RunPod and DeepInfra provider policy review lab",
+              "brief": "Build two fictional dossiers. A custom RunPod worker deletes job results after retrieval but writes prompts to a volume. A DeepInfra adapter has a no-training clause and unspecified support retention. The owner requires deletion within 24 hours from all copies. Decide each route and list missing evidence. These are invented terms.",
+              "steps": [
+                "Build a local provider evidence matrix using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "RunPod and DeepInfra provider policy review. Simulate prompt logging offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate stored result offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate training opt-in offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate abuse review offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate subprocessor change offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate foreign support offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate backup retention offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate unbounded telemetry offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate contract conflict offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "RunPod and DeepInfra provider policy review. Simulate expired deletion proof offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "RunPod and DeepInfra provider policy review. Simulate prompt logging offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate stored result offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate training opt-in offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate abuse review offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate subprocessor change offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate foreign support offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate backup retention offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate unbounded telemetry offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate contract conflict offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "RunPod and DeepInfra provider policy review. Simulate expired deletion proof offline. Extend the provider evidence matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "RunPod and DeepInfra provider policy review. Simulate prompt logging offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate stored result offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate training opt-in offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate abuse review offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate subprocessor change offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate foreign support offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate backup retention offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate unbounded telemetry offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate contract conflict offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "RunPod and DeepInfra provider policy review. Simulate expired deletion proof offline. The reviewer still accepts the altered record (logs=7d) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "RunPod and DeepInfra provider policy review. Simulate prompt logging offline. The local validator stops at required field missing: route. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate stored result offline. The local validator stops at required field missing: training. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate training opt-in offline. The local validator stops at required field missing: logs. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate abuse review offline. The local validator stops at required field missing: result_ttl. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate subprocessor change offline. The local validator stops at required field missing: support. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate foreign support offline. The local validator stops at required field missing: limit. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate backup retention offline. The local validator stops at required field missing: route. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate unbounded telemetry offline. The local validator stops at required field missing: training. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate contract conflict offline. The local validator stops at required field missing: logs. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "RunPod and DeepInfra provider policy review. Simulate expired deletion proof offline. The local validator stops at required field missing: result_ttl. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "RunPod and DeepInfra provider policy review. Simulate prompt logging offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate stored result offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate training opt-in offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate abuse review offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate subprocessor change offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate foreign support offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate backup retention offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate unbounded telemetry offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate contract conflict offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "RunPod and DeepInfra provider policy review. Simulate expired deletion proof offline. A proposed rule accepts any nonempty provider evidence matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "RunPod and DeepInfra provider policy review. Simulate prompt logging offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate stored result offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate training opt-in offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate abuse review offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate subprocessor change offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate foreign support offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate backup retention offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate unbounded telemetry offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "RunPod and DeepInfra provider policy review. Simulate contract conflict offline. A second operator inherits the provider evidence matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Build two fictional dossiers. A custom RunPod worker deletes job results after retrieval but writes prompts to a volume. A DeepInfra adapter has a no-training clause and unspecified support retention. The owner requires deletion within 24 hours from all copies. Decide each route and list missing evidence. These are invented terms."
+            ]
+          }
+        },
+        {
+          "id": "L10C",
+          "title": "Export controls and cross-border access review",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L10B"
+          ],
+          "objectives": [
+            "Explain and model Export controls and cross-border access review",
+            "Distinguish unclassified technical annex from foreign support access using observable evidence",
+            "Defend a recovery or escalation decision under expired authorization"
+          ],
+          "topics": [
+            "unclassified technical annex",
+            "foreign support access",
+            "overseas replica",
+            "unknown end user",
+            "changed end use",
+            "restricted destination",
+            "unverified publication",
+            "source code attachment",
+            "possible ITAR scope",
+            "expired authorization"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Export controls and cross-border access review in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Separate data residency from export jurisdiction. Under the US EAR, assess scope, classification, destination, end user, end use and potential releases of controlled technology or source code. A domestic host can still involve foreign-person access. A public link alone cannot establish a publication exclusion. Route possible defense technical data to an ITAR specialist. Keep undecided material isolated while authorized compliance staff determine applicable permissions."
+            },
+            {
+              "title": "Worked example",
+              "body": "A public abstract and a restricted engineering appendix require separate assessments. Keep the appendix local and refer scope and release questions to the export owner. Record the exact revision under review. Reference https://www.bis.gov/regulations/ear/734 especially sections 734.7 and 734.13 through 734.15."
+            },
+            {
+              "title": "Reading the export review packet",
+              "body": "Freeze the revision and describe the item without disclosing its contents. Capture jurisdiction, classification, relevant parties, access locations and authorization conditions. A changed recipient reopens review. Only a qualified authority can resolve a pending determination."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: revision=R1 determination=reviewed destination=A recipient=P end_use=U. Copy it and replace only these fields: recipient=unknown. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A synthetic technical appendix under review is attached to a published manual. The inference region is domestic, support may operate abroad and backups replicate elsewhere. Draw an access graph and prepare a classification and authorization request using metadata only. Include a hold and a release condition."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: unclassified technical annex, foreign support access, overseas replica, unknown end user, changed end use, restricted destination, unverified publication, source code attachment, possible ITAR scope, expired authorization. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10C-E1",
+              "title": "Export controls and cross-border access review lab",
+              "brief": "A synthetic technical appendix under review is attached to a published manual. The inference region is domestic, support may operate abroad and backups replicate elsewhere. Draw an access graph and prepare a classification and authorization request using metadata only. Include a hold and a release condition.",
+              "steps": [
+                "Build a local export review packet using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Export controls and cross-border access review. Simulate unclassified technical annex offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate foreign support access offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate overseas replica offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate unknown end user offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate changed end use offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate restricted destination offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate unverified publication offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate source code attachment offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate possible ITAR scope offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Export controls and cross-border access review. Simulate expired authorization offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Export controls and cross-border access review. Simulate unclassified technical annex offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate foreign support access offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate overseas replica offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate unknown end user offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate changed end use offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate restricted destination offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate unverified publication offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate source code attachment offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate possible ITAR scope offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Export controls and cross-border access review. Simulate expired authorization offline. Extend the export review packet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Export controls and cross-border access review. Simulate unclassified technical annex offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate foreign support access offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate overseas replica offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate unknown end user offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate changed end use offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate restricted destination offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate unverified publication offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate source code attachment offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate possible ITAR scope offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Export controls and cross-border access review. Simulate expired authorization offline. The reviewer still accepts the altered record (recipient=unknown) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Export controls and cross-border access review. Simulate unclassified technical annex offline. The local validator stops at required field missing: revision. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate foreign support access offline. The local validator stops at required field missing: determination. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate overseas replica offline. The local validator stops at required field missing: destination. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate unknown end user offline. The local validator stops at required field missing: recipient. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate changed end use offline. The local validator stops at required field missing: end_use. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate restricted destination offline. The local validator stops at required field missing: revision. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate unverified publication offline. The local validator stops at required field missing: determination. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate source code attachment offline. The local validator stops at required field missing: destination. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate possible ITAR scope offline. The local validator stops at required field missing: recipient. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Export controls and cross-border access review. Simulate expired authorization offline. The local validator stops at required field missing: end_use. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Export controls and cross-border access review. Simulate unclassified technical annex offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate foreign support access offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate overseas replica offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate unknown end user offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate changed end use offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate restricted destination offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate unverified publication offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate source code attachment offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate possible ITAR scope offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Export controls and cross-border access review. Simulate expired authorization offline. A proposed rule accepts any nonempty export review packet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Export controls and cross-border access review. Simulate unclassified technical annex offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate foreign support access offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate overseas replica offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate unknown end user offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate changed end use offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate restricted destination offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate unverified publication offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate source code attachment offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Export controls and cross-border access review. Simulate possible ITAR scope offline. A second operator inherits the export review packet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A synthetic technical appendix under review is attached to a published manual. The inference region is domestic, support may operate abroad and backups replicate elsewhere. Draw an access graph and prepare a classification and authorization request using metadata only. Include a hold and a release condition."
+            ]
+          }
+        },
+        {
+          "id": "L10D",
+          "title": "FedRAMP scope and agency authorization boundaries",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L10C"
+          ],
+          "objectives": [
+            "Explain and model FedRAMP scope and agency authorization boundaries",
+            "Distinguish public brochure from internal case notes using observable evidence",
+            "Defend a recovery or escalation decision under missing agency decision"
+          ],
+          "topics": [
+            "public brochure",
+            "internal case notes",
+            "wrong offering",
+            "unlisted region",
+            "external inference",
+            "external telemetry",
+            "impact mismatch",
+            "unassigned control",
+            "stale assessment",
+            "missing agency decision"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for FedRAMP scope and agency authorization boundaries in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Start with the agency use case and the information processed, stored or transmitted. Assess scope with the agency. Identify the exact cloud service offering, deployment boundary, impact requirements and applicable evidence in the FedRAMP Marketplace. Map inherited controls and customer responsibilities. A listed infrastructure provider cannot confer blanket coverage on an external model API. The agency owns its system risk decision."
+            },
+            {
+              "title": "Worked example",
+              "body": "If an agency-approved application adds a model API outside its assessed boundary, pause that transfer. Trace logs and support access too. Obtain a documented agency decision for the changed use. Start with https://www.fedramp.gov/scope/ and https://marketplace.fedramp.gov/."
+            },
+            {
+              "title": "Reading the agency boundary register",
+              "body": "Draw the authorization boundary around the exact assessed components. Map each flow to an inherited, shared or customer control with evidence and an owner. Record uncovered dependencies and request agency review before enabling them."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: offering=O region=A flows=app,logs agency_review=O/A/app+logs. Copy it and replace only these fields: flows=app,logs,inference. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A fictional agency approves a specific hosting boundary for a workload. The app sends summaries to an external model and traces to a separate SaaS. Map each component to evidence, decision owner and missing controls. Compare a public brochure with an internal case file. Prepare a decision packet without declaring either use approved."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: public brochure, internal case notes, wrong offering, unlisted region, external inference, external telemetry, impact mismatch, unassigned control, stale assessment, missing agency decision. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10D-E1",
+              "title": "FedRAMP scope and agency authorization boundaries lab",
+              "brief": "A fictional agency approves a specific hosting boundary for a workload. The app sends summaries to an external model and traces to a separate SaaS. Map each component to evidence, decision owner and missing controls. Compare a public brochure with an internal case file. Prepare a decision packet without declaring either use approved.",
+              "steps": [
+                "Build a local agency boundary register using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "FedRAMP scope and agency authorization boundaries. Simulate public brochure offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate internal case notes offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate wrong offering offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unlisted region offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external inference offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external telemetry offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate impact mismatch offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unassigned control offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate stale assessment offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "FedRAMP scope and agency authorization boundaries. Simulate missing agency decision offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "FedRAMP scope and agency authorization boundaries. Simulate public brochure offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate internal case notes offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate wrong offering offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unlisted region offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external inference offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external telemetry offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate impact mismatch offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unassigned control offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate stale assessment offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "FedRAMP scope and agency authorization boundaries. Simulate missing agency decision offline. Extend the agency boundary register with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "FedRAMP scope and agency authorization boundaries. Simulate public brochure offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate internal case notes offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate wrong offering offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unlisted region offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external inference offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external telemetry offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate impact mismatch offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unassigned control offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate stale assessment offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "FedRAMP scope and agency authorization boundaries. Simulate missing agency decision offline. The reviewer still accepts the altered record (flows=app,logs,inference) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "FedRAMP scope and agency authorization boundaries. Simulate public brochure offline. The local validator stops at required field missing: offering. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate internal case notes offline. The local validator stops at required field missing: region. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate wrong offering offline. The local validator stops at required field missing: flows. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unlisted region offline. The local validator stops at required field missing: agency_review. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external inference offline. The local validator stops at required field missing: offering. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external telemetry offline. The local validator stops at required field missing: region. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate impact mismatch offline. The local validator stops at required field missing: flows. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unassigned control offline. The local validator stops at required field missing: agency_review. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate stale assessment offline. The local validator stops at required field missing: offering. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "FedRAMP scope and agency authorization boundaries. Simulate missing agency decision offline. The local validator stops at required field missing: region. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "FedRAMP scope and agency authorization boundaries. Simulate public brochure offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate internal case notes offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate wrong offering offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unlisted region offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external inference offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external telemetry offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate impact mismatch offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unassigned control offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate stale assessment offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "FedRAMP scope and agency authorization boundaries. Simulate missing agency decision offline. A proposed rule accepts any nonempty agency boundary register even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "FedRAMP scope and agency authorization boundaries. Simulate public brochure offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate internal case notes offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate wrong offering offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unlisted region offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external inference offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate external telemetry offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate impact mismatch offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate unassigned control offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "FedRAMP scope and agency authorization boundaries. Simulate stale assessment offline. A second operator inherits the agency boundary register with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A fictional agency approves a specific hosting boundary for a workload. The app sends summaries to an external model and traces to a separate SaaS. Map each component to evidence, decision owner and missing controls. Compare a public brochure with an internal case file. Prepare a decision packet without declaring either use approved."
+            ]
+          }
+        },
+        {
           "id": "L11",
           "title": "Vulnerability triage and risk decisions",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L10"
+            "L10D"
           ],
           "objectives": [
             "Explain the mental model and limits of Vulnerability triage and risk decisions",
@@ -2754,11 +3454,186 @@
           }
         },
         {
+          "id": "L12A",
+          "title": "Revoking access across a self-hosted stack",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L12"
+          ],
+          "objectives": [
+            "Explain and model Revoking access across a self-hosted stack",
+            "Distinguish lost laptop from stolen peer token using observable evidence",
+            "Defend a recovery or escalation decision under missing recovery factor"
+          ],
+          "topics": [
+            "lost laptop",
+            "stolen peer token",
+            "stale SSH key",
+            "old signer restored",
+            "leaked heartbeat URL",
+            "shared DNS token",
+            "exposed B2 key",
+            "unrevoked bearer",
+            "orphan session",
+            "missing recovery factor"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Revoking access across a self-hosted stack in the P3 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Map each credential to the authority that can revoke it. A mesh peer, SSH key, app bearer token and release signer grant separate powers. Keep an independent recovery route and redacted inventory. Rotate credentials at the issuer and reload their consumers. Restoring old secrets can revive locally accepted credentials."
+            },
+            {
+              "title": "Worked example",
+              "body": "A rotated DNS token stored on disk leaves a running proxy using the old value. Reload its consumer and test a permitted operation. Verify rejection of the old identity through the local double."
+            },
+            {
+              "title": "Reading the credential dependency graph",
+              "body": "Map issuance, storage, reload and revocation separately. Confirm a replacement through an independent session before retiring the sole recovery route. Test denial after a simulated restore."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: credential=K1 issuer=host consumers=api,worker revoked=yes old_access=denied. Copy it and replace only these fields: old_access=allowed. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A lost admin laptop had a NetBird peer, SSH access and a signing key. A DNS token and B2 key remained on the host. Build a prioritized revocation and verification table, including stale allowlists in backups. State what evidence would widen the response."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: lost laptop, stolen peer token, stale SSH key, old signer restored, leaked heartbeat URL, shared DNS token, exposed B2 key, unrevoked bearer, orphan session, missing recovery factor. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12A-E1",
+              "title": "Revoking access across a self-hosted stack lab",
+              "brief": "A lost admin laptop had a NetBird peer, SSH access and a signing key. A DNS token and B2 key remained on the host. Build a prioritized revocation and verification table, including stale allowlists in backups. State what evidence would widen the response.",
+              "steps": [
+                "Build a local credential dependency graph using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Revoking access across a self-hosted stack. Simulate lost laptop offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate stolen peer token offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate stale SSH key offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate old signer restored offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate leaked heartbeat URL offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate shared DNS token offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate exposed B2 key offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate unrevoked bearer offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate orphan session offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Revoking access across a self-hosted stack. Simulate missing recovery factor offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Revoking access across a self-hosted stack. Simulate lost laptop offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate stolen peer token offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate stale SSH key offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate old signer restored offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate leaked heartbeat URL offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate shared DNS token offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate exposed B2 key offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate unrevoked bearer offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate orphan session offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Revoking access across a self-hosted stack. Simulate missing recovery factor offline. Extend the credential dependency graph with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Revoking access across a self-hosted stack. Simulate lost laptop offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate stolen peer token offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate stale SSH key offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate old signer restored offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate leaked heartbeat URL offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate shared DNS token offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate exposed B2 key offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate unrevoked bearer offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate orphan session offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Revoking access across a self-hosted stack. Simulate missing recovery factor offline. The reviewer still accepts the altered record (old_access=allowed) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Revoking access across a self-hosted stack. Simulate lost laptop offline. The local validator stops at required field missing: credential. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate stolen peer token offline. The local validator stops at required field missing: issuer. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate stale SSH key offline. The local validator stops at required field missing: consumers. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate old signer restored offline. The local validator stops at required field missing: revoked. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate leaked heartbeat URL offline. The local validator stops at required field missing: old_access. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate shared DNS token offline. The local validator stops at required field missing: credential. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate exposed B2 key offline. The local validator stops at required field missing: issuer. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate unrevoked bearer offline. The local validator stops at required field missing: consumers. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate orphan session offline. The local validator stops at required field missing: revoked. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Revoking access across a self-hosted stack. Simulate missing recovery factor offline. The local validator stops at required field missing: old_access. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Revoking access across a self-hosted stack. Simulate lost laptop offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate stolen peer token offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate stale SSH key offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate old signer restored offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate leaked heartbeat URL offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate shared DNS token offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate exposed B2 key offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate unrevoked bearer offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate orphan session offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Revoking access across a self-hosted stack. Simulate missing recovery factor offline. A proposed rule accepts any nonempty credential dependency graph even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Revoking access across a self-hosted stack. Simulate lost laptop offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate stolen peer token offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate stale SSH key offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate old signer restored offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate leaked heartbeat URL offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate shared DNS token offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate exposed B2 key offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate unrevoked bearer offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Revoking access across a self-hosted stack. Simulate orphan session offline. A second operator inherits the credential dependency graph with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A lost admin laptop had a NetBird peer, SSH access and a signing key. A DNS token and B2 key remained on the host. Build a prioritized revocation and verification table, including stale allowlists in backups. State what evidence would widen the response."
+            ]
+          }
+        },
+        {
           "id": "L13",
           "title": "Security incident containment and recovery",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L12"
+            "L12A"
           ],
           "objectives": [
             "Explain the mental model and limits of Security incident containment and recovery",

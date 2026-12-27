@@ -791,11 +791,186 @@
           }
         },
         {
+          "id": "L04A",
+          "title": "Porkbun registration and Cloudflare DNS",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Explain and model Porkbun registration and Cloudflare DNS",
+            "Distinguish stale delegation from parking wildcard using observable evidence",
+            "Defend a recovery or escalation decision under duplicate A"
+          ],
+          "topics": [
+            "stale delegation",
+            "parking wildcard",
+            "old AAAA",
+            "negative cache",
+            "wrong zone apex",
+            "proxied private record",
+            "split DNS",
+            "expired registration",
+            "stale recursive cache",
+            "duplicate A"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Porkbun registration and Cloudflare DNS in the P1 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Registration controls delegation. Follow the parent NS records to the authoritative zone before editing it. BetterFlash uses Porkbun DNS directly. A Porkbun registration can also delegate to Cloudflare. A DNS-only A record can publish a NetBird address without routing anyone onto the mesh. Public DNS still discloses the name and address."
+            },
+            {
+              "title": "Worked example",
+              "body": "If the parent delegates to C and only P contains the new A record, waiting for caches cannot fix the authoritative answer. Query C first. Once C is correct, compare the remaining cache lifetime with the change time."
+            },
+            {
+              "title": "Reading the delegation worksheet",
+              "body": "Read a supplied dig trace from parent to authority. Compare NS, A and AAAA answers with a recursive response. TTL measures cache lifetime from retrieval, so record the observation time."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: parent=C authoritative=C A=100.64.0.8 TTL=300. Copy it and replace only these fields: required_A=100.64.0.9. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "For sync.example.test the parent delegates to zone C at Cloudflare. Porkbun shows the desired mesh address, C returns a parking address with TTL 300. Sketch the minimal zone diff and predict authoritative and cached answers at 30 and 301 seconds after repair."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: stale delegation, parking wildcard, old AAAA, negative cache, wrong zone apex, proxied private record, split DNS, expired registration, stale recursive cache, duplicate A. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04A-E1",
+              "title": "Porkbun registration and Cloudflare DNS lab",
+              "brief": "For sync.example.test the parent delegates to zone C at Cloudflare. Porkbun shows the desired mesh address, C returns a parking address with TTL 300. Sketch the minimal zone diff and predict authoritative and cached answers at 30 and 301 seconds after repair.",
+              "steps": [
+                "Build a local delegation worksheet using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Porkbun registration and Cloudflare DNS. Simulate stale delegation offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate parking wildcard offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate old AAAA offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate negative cache offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate wrong zone apex offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate proxied private record offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate split DNS offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate expired registration offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate stale recursive cache offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Porkbun registration and Cloudflare DNS. Simulate duplicate A offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Porkbun registration and Cloudflare DNS. Simulate stale delegation offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate parking wildcard offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate old AAAA offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate negative cache offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate wrong zone apex offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate proxied private record offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate split DNS offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate expired registration offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate stale recursive cache offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Porkbun registration and Cloudflare DNS. Simulate duplicate A offline. Extend the delegation worksheet with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Porkbun registration and Cloudflare DNS. Simulate stale delegation offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate parking wildcard offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate old AAAA offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate negative cache offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate wrong zone apex offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate proxied private record offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate split DNS offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate expired registration offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate stale recursive cache offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Porkbun registration and Cloudflare DNS. Simulate duplicate A offline. The reviewer still accepts the altered record (required_A=100.64.0.9) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Porkbun registration and Cloudflare DNS. Simulate stale delegation offline. The local validator stops at required field missing: parent. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate parking wildcard offline. The local validator stops at required field missing: authoritative. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate old AAAA offline. The local validator stops at required field missing: A. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate negative cache offline. The local validator stops at required field missing: TTL. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate wrong zone apex offline. The local validator stops at required field missing: parent. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate proxied private record offline. The local validator stops at required field missing: authoritative. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate split DNS offline. The local validator stops at required field missing: A. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate expired registration offline. The local validator stops at required field missing: TTL. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate stale recursive cache offline. The local validator stops at required field missing: parent. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Porkbun registration and Cloudflare DNS. Simulate duplicate A offline. The local validator stops at required field missing: authoritative. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Porkbun registration and Cloudflare DNS. Simulate stale delegation offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate parking wildcard offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate old AAAA offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate negative cache offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate wrong zone apex offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate proxied private record offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate split DNS offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate expired registration offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate stale recursive cache offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Porkbun registration and Cloudflare DNS. Simulate duplicate A offline. A proposed rule accepts any nonempty delegation worksheet even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Porkbun registration and Cloudflare DNS. Simulate stale delegation offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate parking wildcard offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate old AAAA offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate negative cache offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate wrong zone apex offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate proxied private record offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate split DNS offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate expired registration offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Porkbun registration and Cloudflare DNS. Simulate stale recursive cache offline. A second operator inherits the delegation worksheet with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "For sync.example.test the parent delegates to zone C at Cloudflare. Porkbun shows the desired mesh address, C returns a parking address with TTL 300. Sketch the minimal zone diff and predict authoritative and cached answers at 30 and 301 seconds after repair."
+            ]
+          }
+        },
+        {
           "id": "L05",
           "title": "HTTP semantics and service diagnostics",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L04"
+            "L04A"
           ],
           "objectives": [
             "Explain the operating model for http semantics and service diagnostics.",
@@ -1077,11 +1252,186 @@
           }
         },
         {
+          "id": "L06A",
+          "title": "Private HTTPS with Caddy and ACME DNS-01",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L06"
+          ],
+          "objectives": [
+            "Explain and model Private HTTPS with Caddy and ACME DNS-01",
+            "Distinguish missing DNS module from wrong token zone using observable evidence",
+            "Defend a recovery or escalation decision under stale Caddy process"
+          ],
+          "topics": [
+            "missing DNS module",
+            "wrong token zone",
+            "egress IP changed",
+            "TXT absent",
+            "stale TXT",
+            "wrong hostname",
+            "incomplete chain",
+            "expired leaf",
+            "clock skew",
+            "stale Caddy process"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Private HTTPS with Caddy and ACME DNS-01 in the P1 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Caddy uses a provider module to publish a challenge TXT record. The issuer checks public DNS while clients reach Caddy privately. Match the module and credential to the authoritative DNS provider. Check the served name, chain and expiry independently of the renewal job. A token restricted by source IP sees the VPS egress address."
+            },
+            {
+              "title": "Worked example",
+              "body": "For NXDOMAIN at the challenge name, inspect authoritative TXT publication before client trust stores. For successful issuance with an old served serial, inspect which process and listener loaded the certificate."
+            },
+            {
+              "title": "Reading the certificate renewal timeline",
+              "body": "Trace Caddy module inventory, issuer challenge, authoritative TXT, certificate storage and the TLS handshake in order. Compare the served serial and SAN against the intended endpoint."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: zone=C module=C TXT=seen served_serial=42 issued_serial=42. Copy it and replace only these fields: served_serial=41. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A fictional Porkbun zone returns 403 after a host move. The old egress address is still allowed and the leaf expires in six days. Draw the renewal path, isolate the denied step and show how to prove renewal without opening inbound HTTP. Repeat for a Cloudflare token scoped to the wrong zone."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: missing DNS module, wrong token zone, egress IP changed, TXT absent, stale TXT, wrong hostname, incomplete chain, expired leaf, clock skew, stale Caddy process. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L06A-E1",
+              "title": "Private HTTPS with Caddy and ACME DNS-01 lab",
+              "brief": "A fictional Porkbun zone returns 403 after a host move. The old egress address is still allowed and the leaf expires in six days. Draw the renewal path, isolate the denied step and show how to prove renewal without opening inbound HTTP. Repeat for a Cloudflare token scoped to the wrong zone.",
+              "steps": [
+                "Build a local certificate renewal timeline using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate missing DNS module offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong token zone offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate egress IP changed offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate TXT absent offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale TXT offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong hostname offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate incomplete chain offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate expired leaf offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate clock skew offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale Caddy process offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate missing DNS module offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong token zone offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate egress IP changed offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate TXT absent offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale TXT offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong hostname offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate incomplete chain offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate expired leaf offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate clock skew offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale Caddy process offline. Extend the certificate renewal timeline with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate missing DNS module offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong token zone offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate egress IP changed offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate TXT absent offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale TXT offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong hostname offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate incomplete chain offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate expired leaf offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate clock skew offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale Caddy process offline. The reviewer still accepts the altered record (served_serial=41) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate missing DNS module offline. The local validator stops at required field missing: zone. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong token zone offline. The local validator stops at required field missing: module. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate egress IP changed offline. The local validator stops at required field missing: TXT. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate TXT absent offline. The local validator stops at required field missing: served_serial. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale TXT offline. The local validator stops at required field missing: issued_serial. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong hostname offline. The local validator stops at required field missing: zone. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate incomplete chain offline. The local validator stops at required field missing: module. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate expired leaf offline. The local validator stops at required field missing: TXT. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate clock skew offline. The local validator stops at required field missing: served_serial. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale Caddy process offline. The local validator stops at required field missing: issued_serial. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate missing DNS module offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong token zone offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate egress IP changed offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate TXT absent offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale TXT offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong hostname offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate incomplete chain offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate expired leaf offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate clock skew offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale Caddy process offline. A proposed rule accepts any nonempty certificate renewal timeline even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate missing DNS module offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong token zone offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate egress IP changed offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate TXT absent offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate stale TXT offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate wrong hostname offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate incomplete chain offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate expired leaf offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Private HTTPS with Caddy and ACME DNS-01. Simulate clock skew offline. A second operator inherits the certificate renewal timeline with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A fictional Porkbun zone returns 403 after a host move. The old egress address is still allowed and the leaf expires in six days. Draw the renewal path, isolate the denied step and show how to prove renewal without opening inbound HTTP. Repeat for a Cloudflare token scoped to the wrong zone."
+            ]
+          }
+        },
+        {
           "id": "L07",
           "title": "Proxies, gateways, and explicit boundaries",
           "duration": "90-150 minutes",
           "prerequisites": [
-            "L06"
+            "L06A"
           ],
           "objectives": [
             "Explain the operating model for proxies, gateways, and explicit boundaries.",
@@ -1236,6 +1586,181 @@
               "Transfer to the private capstone path direct success versus gateway error. Use lab variation 10: preserve the known-good baseline, cite one concrete command or fixture line, and state the expected check."
             ]
           }
+        },
+        {
+          "id": "L07A",
+          "title": "Caddy reverse proxy and application origins",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Explain and model Caddy reverse proxy and application origins",
+            "Distinguish wrong Host from wrong scheme using observable evidence",
+            "Defend a recovery or escalation decision under timeout mismatch"
+          ],
+          "topics": [
+            "wrong Host",
+            "wrong scheme",
+            "wrong origin",
+            "untrusted forwarding",
+            "proxy loop",
+            "upstream refused",
+            "wrong port",
+            "stale route",
+            "missing upgrade header",
+            "timeout mismatch"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Caddy reverse proxy and application origins in the P1 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Trace a request from DNS through TLS termination, host routing and the upstream socket. A matching certificate proves a name at the TLS endpoint. It says nothing about upstream availability. A native process can reach host loopback while a container has its own loopback. Establish which proxy supplies trusted forwarded headers and configure the external origin explicitly."
+            },
+            {
+              "title": "Worked example",
+              "body": "If a request reaches Caddy over HTTPS but the app sees an internal HTTP origin, inspect scheme forwarding and the configured public origin. Trust forwarded values only across the expected proxy hop."
+            },
+            {
+              "title": "Reading the proxy route trace",
+              "body": "Follow one request ID through proxy and app logs. Compare external origin with the Location response and cookie scope. Test direct and proxied requests separately using only the local double."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: host=app.example.test scheme=https upstream=app:3000 origin=https://app.example.test. Copy it and replace only these fields: origin=http://localhost. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "In a private fixture HTTPS succeeds, /health returns 200 and login redirects to localhost. Compare Caddy access records, upstream Host and scheme, and the application origin. Fix the trust boundary and add a negative test for forged forwarding headers."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: wrong Host, wrong scheme, wrong origin, untrusted forwarding, proxy loop, upstream refused, wrong port, stale route, missing upgrade header, timeout mismatch. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07A-E1",
+              "title": "Caddy reverse proxy and application origins lab",
+              "brief": "In a private fixture HTTPS succeeds, /health returns 200 and login redirects to localhost. Compare Caddy access records, upstream Host and scheme, and the application origin. Fix the trust boundary and add a negative test for forged forwarding headers.",
+              "steps": [
+                "Build a local proxy route trace using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Caddy reverse proxy and application origins. Simulate wrong Host offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate wrong scheme offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate wrong origin offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate untrusted forwarding offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate proxy loop offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate upstream refused offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate wrong port offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate stale route offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate missing upgrade header offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Caddy reverse proxy and application origins. Simulate timeout mismatch offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Caddy reverse proxy and application origins. Simulate wrong Host offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate wrong scheme offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate wrong origin offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate untrusted forwarding offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate proxy loop offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate upstream refused offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate wrong port offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate stale route offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate missing upgrade header offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Caddy reverse proxy and application origins. Simulate timeout mismatch offline. Extend the proxy route trace with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Caddy reverse proxy and application origins. Simulate wrong Host offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate wrong scheme offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate wrong origin offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate untrusted forwarding offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate proxy loop offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate upstream refused offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate wrong port offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate stale route offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate missing upgrade header offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Caddy reverse proxy and application origins. Simulate timeout mismatch offline. The reviewer still accepts the altered record (origin=http://localhost) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Caddy reverse proxy and application origins. Simulate wrong Host offline. The local validator stops at required field missing: host. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate wrong scheme offline. The local validator stops at required field missing: scheme. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate wrong origin offline. The local validator stops at required field missing: upstream. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate untrusted forwarding offline. The local validator stops at required field missing: origin. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate proxy loop offline. The local validator stops at required field missing: host. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate upstream refused offline. The local validator stops at required field missing: scheme. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate wrong port offline. The local validator stops at required field missing: upstream. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate stale route offline. The local validator stops at required field missing: origin. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate missing upgrade header offline. The local validator stops at required field missing: host. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Caddy reverse proxy and application origins. Simulate timeout mismatch offline. The local validator stops at required field missing: scheme. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Caddy reverse proxy and application origins. Simulate wrong Host offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate wrong scheme offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate wrong origin offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate untrusted forwarding offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate proxy loop offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate upstream refused offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate wrong port offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate stale route offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate missing upgrade header offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Caddy reverse proxy and application origins. Simulate timeout mismatch offline. A proposed rule accepts any nonempty proxy route trace even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Caddy reverse proxy and application origins. Simulate wrong Host offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate wrong scheme offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate wrong origin offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate untrusted forwarding offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate proxy loop offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate upstream refused offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate wrong port offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate stale route offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Caddy reverse proxy and application origins. Simulate missing upgrade header offline. A second operator inherits the proxy route trace with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "In a private fixture HTTPS succeeds, /health returns 200 and login redirects to localhost. Compare Caddy access records, upstream Host and scheme, and the application origin. Fix the trust boundary and add a negative test for forged forwarding headers."
+            ]
+          }
         }
       ]
     },
@@ -1250,7 +1775,7 @@
           "title": "Firewalls, filtering, and least exposure",
           "duration": "90-150 minutes",
           "prerequisites": [
-            "L07"
+            "L07A"
           ],
           "objectives": [
             "Explain the operating model for firewalls, filtering, and least exposure.",
@@ -1405,11 +1930,186 @@
           }
         },
         {
+          "id": "L08A",
+          "title": "NetBird access and the public interface",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L08"
+          ],
+          "objectives": [
+            "Explain and model NetBird access and the public interface",
+            "Distinguish pending approval from expired enrollment key using observable evidence",
+            "Defend a recovery or escalation decision under stale peer address"
+          ],
+          "topics": [
+            "pending approval",
+            "expired enrollment key",
+            "wrong group",
+            "mesh route missing",
+            "public SSH open",
+            "wildcard bind",
+            "IPv6 rule gap",
+            "revoked device",
+            "overlapping subnet",
+            "stale peer address"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for NetBird access and the public interface in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "NetBird peers form a private WireGuard overlay. Peer approval admits a device, group policy limits its reach, and host filtering decides which local sockets accept traffic. Trace public traffic through provider and host firewalls separately from decrypted mesh traffic. Bind Caddy to the mesh IP and the backend to loopback. Preserve console access while changing SSH policy."
+            },
+            {
+              "title": "Worked example",
+              "body": "A connected peer can still lack permission. If the admin reaches HTTPS and another peer cannot, compare group membership and policy before widening firewall rules. Recheck from a denied peer after each change."
+            },
+            {
+              "title": "Reading the peer policy matrix",
+              "body": "Join NetBird peer status and group policy with firewall decisions and ss listener records. Test an authorized path and a denied path from separate endpoint identities."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: peer=phone approved=yes group=app destination=mesh:443 result=allow. Copy it and replace only these fields: destination=mesh:22 result=allow. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "Model an admin, an app-only peer and a public client against SSH, HTTPS and the backend. A wildcard IPv6 listener and an IPv4-only deny rule appear in the fixture. Produce a corrected allow matrix and negative tests for both families, including a revoked peer."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: pending approval, expired enrollment key, wrong group, mesh route missing, public SSH open, wildcard bind, IPv6 rule gap, revoked device, overlapping subnet, stale peer address. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L08A-E1",
+              "title": "NetBird access and the public interface lab",
+              "brief": "Model an admin, an app-only peer and a public client against SSH, HTTPS and the backend. A wildcard IPv6 listener and an IPv4-only deny rule appear in the fixture. Produce a corrected allow matrix and negative tests for both families, including a revoked peer.",
+              "steps": [
+                "Build a local peer policy matrix using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "NetBird access and the public interface. Simulate pending approval offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate expired enrollment key offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate wrong group offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate mesh route missing offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate public SSH open offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate wildcard bind offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate IPv6 rule gap offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate revoked device offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate overlapping subnet offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "NetBird access and the public interface. Simulate stale peer address offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "NetBird access and the public interface. Simulate pending approval offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate expired enrollment key offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate wrong group offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate mesh route missing offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate public SSH open offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate wildcard bind offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate IPv6 rule gap offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate revoked device offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate overlapping subnet offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "NetBird access and the public interface. Simulate stale peer address offline. Extend the peer policy matrix with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "NetBird access and the public interface. Simulate pending approval offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate expired enrollment key offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate wrong group offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate mesh route missing offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate public SSH open offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate wildcard bind offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate IPv6 rule gap offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate revoked device offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate overlapping subnet offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "NetBird access and the public interface. Simulate stale peer address offline. The reviewer still accepts the altered record (destination=mesh:22 result=allow) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "NetBird access and the public interface. Simulate pending approval offline. The local validator stops at required field missing: peer. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate expired enrollment key offline. The local validator stops at required field missing: approved. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate wrong group offline. The local validator stops at required field missing: group. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate mesh route missing offline. The local validator stops at required field missing: destination. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate public SSH open offline. The local validator stops at required field missing: result. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate wildcard bind offline. The local validator stops at required field missing: peer. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate IPv6 rule gap offline. The local validator stops at required field missing: approved. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate revoked device offline. The local validator stops at required field missing: group. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate overlapping subnet offline. The local validator stops at required field missing: destination. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "NetBird access and the public interface. Simulate stale peer address offline. The local validator stops at required field missing: result. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "NetBird access and the public interface. Simulate pending approval offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate expired enrollment key offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate wrong group offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate mesh route missing offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate public SSH open offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate wildcard bind offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate IPv6 rule gap offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate revoked device offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate overlapping subnet offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "NetBird access and the public interface. Simulate stale peer address offline. A proposed rule accepts any nonempty peer policy matrix even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "NetBird access and the public interface. Simulate pending approval offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate expired enrollment key offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate wrong group offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate mesh route missing offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate public SSH open offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate wildcard bind offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate IPv6 rule gap offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate revoked device offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "NetBird access and the public interface. Simulate overlapping subnet offline. A second operator inherits the peer policy matrix with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Model an admin, an app-only peer and a public client against SSH, HTTPS and the backend. A wildcard IPv6 listener and an IPv4-only deny rule appear in the fixture. Produce a corrected allow matrix and negative tests for both families, including a revoked peer."
+            ]
+          }
+        },
+        {
           "id": "L09",
           "title": "Timeouts, retries, and failure amplification",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L08"
+            "L08A"
           ],
           "objectives": [
             "Explain the operating model for timeouts, retries, and failure amplification.",

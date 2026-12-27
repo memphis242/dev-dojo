@@ -1979,11 +1979,186 @@
           }
         },
         {
+          "id": "L10A",
+          "title": "Consistent SQLite and PostgreSQL backups",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L10"
+          ],
+          "objectives": [
+            "Explain and model Consistent SQLite and PostgreSQL backups",
+            "Distinguish uncheckpointed WAL from live writer using observable evidence",
+            "Defend a recovery or escalation decision under staging full"
+          ],
+          "topics": [
+            "uncheckpointed WAL",
+            "live writer",
+            "missing audio",
+            "hash mismatch",
+            "orphan attachment",
+            "omitted role",
+            "missing extension",
+            "secret absent",
+            "partial dump",
+            "staging full"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Consistent SQLite and PostgreSQL backups in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "SQLite WAL can hold committed pages absent from the main file. Use a consistent backup snapshot. Coordinate external files with the snapshot boundary by pausing writers or retaining referenced objects. For PostgreSQL a logical pg_dump captures database contents. Inventory roles, extensions, application secrets and configuration separately."
+            },
+            {
+              "title": "Worked example",
+              "body": "If the database snapshot lists hash H but the staged directory lacks H, quarantine the set. Resume only after the referenced bytes are preserved or a fresh consistent boundary is captured."
+            },
+            {
+              "title": "Reading the snapshot manifest",
+              "body": "Use the SQLite backup API or a supplied pg_dump fixture. Compare the snapshot reference set with staged files and hashes. Capture recovery secrets separately from the credentials needed to open the backup itself."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: snapshot=S1 rows=2 references=X,Y objects=X,Y. Copy it and replace only these fields: objects=X. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "At 02:00 the snapshot references audio X. At 02:01 a cleanup removes X before upload. Design a manifest and retention fence for Journal. Compare a paused BetterFlash account snapshot with a Founders logical dump and identify what each omits."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: uncheckpointed WAL, live writer, missing audio, hash mismatch, orphan attachment, omitted role, missing extension, secret absent, partial dump, staging full. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L10A-E1",
+              "title": "Consistent SQLite and PostgreSQL backups lab",
+              "brief": "At 02:00 the snapshot references audio X. At 02:01 a cleanup removes X before upload. Design a manifest and retention fence for Journal. Compare a paused BetterFlash account snapshot with a Founders logical dump and identify what each omits.",
+              "steps": [
+                "Build a local snapshot manifest using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Consistent SQLite and PostgreSQL backups. Simulate uncheckpointed WAL offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate live writer offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing audio offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate hash mismatch offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate orphan attachment offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate omitted role offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing extension offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate secret absent offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate partial dump offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Consistent SQLite and PostgreSQL backups. Simulate staging full offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Consistent SQLite and PostgreSQL backups. Simulate uncheckpointed WAL offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate live writer offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing audio offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate hash mismatch offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate orphan attachment offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate omitted role offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing extension offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate secret absent offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate partial dump offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Consistent SQLite and PostgreSQL backups. Simulate staging full offline. Extend the snapshot manifest with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Consistent SQLite and PostgreSQL backups. Simulate uncheckpointed WAL offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate live writer offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing audio offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate hash mismatch offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate orphan attachment offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate omitted role offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing extension offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate secret absent offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate partial dump offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Consistent SQLite and PostgreSQL backups. Simulate staging full offline. The reviewer still accepts the altered record (objects=X) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Consistent SQLite and PostgreSQL backups. Simulate uncheckpointed WAL offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate live writer offline. The local validator stops at required field missing: rows. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing audio offline. The local validator stops at required field missing: references. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate hash mismatch offline. The local validator stops at required field missing: objects. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate orphan attachment offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate omitted role offline. The local validator stops at required field missing: rows. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing extension offline. The local validator stops at required field missing: references. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate secret absent offline. The local validator stops at required field missing: objects. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate partial dump offline. The local validator stops at required field missing: snapshot. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Consistent SQLite and PostgreSQL backups. Simulate staging full offline. The local validator stops at required field missing: rows. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Consistent SQLite and PostgreSQL backups. Simulate uncheckpointed WAL offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate live writer offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing audio offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate hash mismatch offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate orphan attachment offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate omitted role offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing extension offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate secret absent offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate partial dump offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Consistent SQLite and PostgreSQL backups. Simulate staging full offline. A proposed rule accepts any nonempty snapshot manifest even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Consistent SQLite and PostgreSQL backups. Simulate uncheckpointed WAL offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate live writer offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing audio offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate hash mismatch offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate orphan attachment offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate omitted role offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate missing extension offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate secret absent offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Consistent SQLite and PostgreSQL backups. Simulate partial dump offline. A second operator inherits the snapshot manifest with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "At 02:00 the snapshot references audio X. At 02:01 a cleanup removes X before upload. Design a manifest and retention fence for Journal. Compare a paused BetterFlash account snapshot with a Founders logical dump and identify what each omits."
+            ]
+          }
+        },
+        {
           "id": "L11",
           "title": "Restore drills and verification",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L10"
+            "L10A"
           ],
           "objectives": [
             "Explain restore drills and verification and its boundary",
@@ -2152,6 +2327,181 @@
               "Review a capstone design using Restore drills and verification: reject one unsafe shortcut, implement one bounded improvement, and list handoff evidence."
             ]
           }
+        },
+        {
+          "id": "L11A",
+          "title": "Proving a restore can serve users",
+          "duration": "Multiple practice sessions",
+          "prerequisites": [
+            "L11"
+          ],
+          "objectives": [
+            "Explain and model Proving a restore can serve users",
+            "Distinguish wrong role from missing schema using observable evidence",
+            "Defend a recovery or escalation decision under outbound worker enabled"
+          ],
+          "topics": [
+            "wrong role",
+            "missing schema",
+            "wrong major version",
+            "extension absent",
+            "empty tenant",
+            "bad attachment",
+            "wrong token key",
+            "tmpfs exhausted",
+            "migration mismatch",
+            "outbound worker enabled"
+          ],
+          "tools": [
+            "Supplied offline fixture",
+            "Local decision table or simulator",
+            "Redacted event log"
+          ],
+          "capstone_connection": "Include the verified decision record for Proving a restore can serve users in the P2 handoff.",
+          "teaching": [
+            {
+              "title": "Operating model",
+              "body": "Restore into isolated scratch storage. SQLite integrity_check checks database structure. Verify account identities, event references and attachment hashes separately. For PostgreSQL load a disposable compatible server, check migration state and query known business rows with the intended role. Bound memory and disable outbound jobs."
+            },
+            {
+              "title": "Worked example",
+              "body": "A query as database owner succeeds while the app role receives permission denied. Restore grants in isolated scratch and repeat with the actual role. Connectivity alone would miss this failure."
+            },
+            {
+              "title": "Reading the restore acceptance report",
+              "body": "Inspect a scratch database with PRAGMA integrity_check for SQLite or pg_restore diagnostics for PostgreSQL. Query known records and verify external objects before allowing the disposable application to start."
+            },
+            {
+              "title": "Controlled comparison",
+              "body": "Use this synthetic baseline record: scratch=yes integrity=ok tenant=T rows=12 role=app. Copy it and replace only these fields: rows=0. Inspect the first difference before deciding whether the action may proceed. Treat missing fields as unknown. Keep the original record for comparison."
+            },
+            {
+              "title": "Offline lab",
+              "body": "A restored database passes integrity checks but one of 18 audio references is missing. Define a failing acceptance test. Then rehearse a PostgreSQL major upgrade on paper with a dump, extension inventory, bounded scratch instance, application checks and a cutover abort point."
+            },
+            {
+              "title": "Failure set",
+              "body": "Vary one condition at a time against the passing control. Record the earliest distinguishing observation for each of these conditions: wrong role, missing schema, wrong major version, extension absent, empty tenant, bad attachment, wrong token key, tmpfs exhausted, migration mismatch, outbound worker enabled. Use only synthetic data and local doubles. Never contact a live endpoint or change a real account."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L11A-E1",
+              "title": "Proving a restore can serve users lab",
+              "brief": "A restored database passes integrity checks but one of 18 audio references is missing. Define a failing acceptance test. Then rehearse a PostgreSQL major upgrade on paper with a dump, extension inventory, bounded scratch instance, application checks and a cutover abort point.",
+              "steps": [
+                "Build a local restore acceptance report using the controlled comparison. Record both outcomes and the exact check that distinguishes them.",
+                "Model the decision for each listed fault, identifying which observation changes the outcome.",
+                "Demonstrate one failure and repair with the prepared local fixtures. Preserve the original evidence and compare the rerun.",
+                "Submit the artifact, check results and recovery decision. Remove scratch copies."
+              ],
+              "checks": [
+                "Reproduce the baseline and one controlled failure offline",
+                "Reject an incomplete or unauthorized record before any side effect",
+                "Verify the repaired result independently and repeat without duplicate effects",
+                "Inspect the redacted evidence and verify scratch cleanup"
+              ],
+              "submission_questions": [
+                "Which observation ruled out your strongest alternative explanation?",
+                "What condition would force a stop or escalation?",
+                "Which claim still needs provider or owner confirmation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Reproduce the baseline and one controlled failure offline",
+            "Reject an incomplete or unauthorized record before any side effect",
+            "Verify the repaired result independently and repeat without duplicate effects",
+            "Inspect the redacted evidence and verify scratch cleanup"
+          ],
+          "mastery_gate": [
+            "All required checks pass",
+            "All six categories have ten correct answers each",
+            "Explain the decision, remaining uncertainty and safe recovery"
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Proving a restore can serve users. Simulate wrong role offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate missing schema offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate wrong major version offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate extension absent offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate empty tenant offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate bad attachment offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate wrong token key offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate tmpfs exhausted offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate migration mismatch offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy.",
+              "Proving a restore can serve users. Simulate outbound worker enabled offline. Which assumption in the baseline does this challenge? Predict the first observable difference and a signal that could remain healthy."
+            ],
+            "implementation": [
+              "Proving a restore can serve users. Simulate wrong role offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate missing schema offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate wrong major version offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate extension absent offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate empty tenant offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate bad attachment offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate wrong token key offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate tmpfs exhausted offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate migration mismatch offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results.",
+              "Proving a restore can serve users. Simulate outbound worker enabled offline. Extend the restore acceptance report with a concrete input for this condition. Implement a local check that separates it from the baseline and show both results."
+            ],
+            "behavior_debug": [
+              "Proving a restore can serve users. Simulate wrong role offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate missing schema offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate wrong major version offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate extension absent offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate empty tenant offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate bad attachment offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate wrong token key offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate tmpfs exhausted offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate migration mismatch offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample.",
+              "Proving a restore can serve users. Simulate outbound worker enabled offline. The reviewer still accepts the altered record (rows=0) because the first field is present. Show how this condition could hide behind that result. Repair the decision and give a counterexample."
+            ],
+            "execution_repair": [
+              "Proving a restore can serve users. Simulate wrong role offline. The local validator stops at required field missing: scratch. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate missing schema offline. The local validator stops at required field missing: integrity. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate wrong major version offline. The local validator stops at required field missing: tenant. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate extension absent offline. The local validator stops at required field missing: rows. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate empty tenant offline. The local validator stops at required field missing: role. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate bad attachment offline. The local validator stops at required field missing: scratch. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate wrong token key offline. The local validator stops at required field missing: integrity. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate tmpfs exhausted offline. The local validator stops at required field missing: tenant. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate migration mismatch offline. The local validator stops at required field missing: rows. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default.",
+              "Proving a restore can serve users. Simulate outbound worker enabled offline. The local validator stops at required field missing: role. Identify the authoritative input for that field under this condition. Show a safe refusal and a corrected rerun without assuming a default."
+            ],
+            "static_analysis": [
+              "Proving a restore can serve users. Simulate wrong role offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate missing schema offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate wrong major version offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate extension absent offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate empty tenant offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate bad attachment offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate wrong token key offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate tmpfs exhausted offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate migration mismatch offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record.",
+              "Proving a restore can serve users. Simulate outbound worker enabled offline. A proposed rule accepts any nonempty restore acceptance report even under this condition. Write a specific review finding and a rejecting test with the smallest unsafe record."
+            ],
+            "application": [
+              "Proving a restore can serve users. Simulate wrong role offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate missing schema offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate wrong major version offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate extension absent offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate empty tenant offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate bad attachment offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate wrong token key offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate tmpfs exhausted offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "Proving a restore can serve users. Simulate migration mismatch offline. A second operator inherits the restore acceptance report with this condition during handoff. Give a decision, the evidence needed to resume, and a check independent of the original report.",
+              "A restored database passes integrity checks but one of 18 audio references is missing. Define a failing acceptance test. Then rehearse a PostgreSQL major upgrade on paper with a dump, extension inventory, bounded scratch instance, application checks and a cutover abort point."
+            ]
+          }
         }
       ]
     },
@@ -2166,7 +2516,7 @@
           "title": "RPO, RTO, and recovery runbooks",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L11"
+            "L11A"
           ],
           "objectives": [
             "Explain rpo, rto, and recovery runbooks and its boundary",
