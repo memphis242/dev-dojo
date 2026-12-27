@@ -9,13 +9,12 @@ the learner explicitly revises them.
 
 ## Repository and dojo layout
 
-- Each top-level dojo directory is an independent learning environment. The
-  current collection includes `rust/`, `containerization/`,
+- Each top-level dojo directory (except `docs/`) is an independent learning
+  environment. The current collection includes `rust/`, `containerization/`,
   `continuous-deployment/`, `databases/`, `deployment-operations/`,
   `distributed-infra/`, `infra-as-code/`, `linux-sysadmin/`, `ml-ops/`,
   `networking/`, and `security-engineering/`. Virtualization is taught as a
-  lab substrate within `linux-sysadmin/` rather than as a separate mastery
-  track.
+  lab substrate within `linux-sysadmin/` rather than as a separate mastery track.
 - Select the relevant dojo before beginning work. Read and write its
   curriculum, learner state, reviews, submissions, evaluations, practice
   sessions, exercises, tests, and capstone data within that dojo's directory.
@@ -24,7 +23,7 @@ the learner explicitly revises them.
   shape, or deployment target. Apply the learning and evidence contracts here
   consistently, while keeping each dojo's subject matter and implementation
   details local to it.
-- `DOJO_BLUEPRINT.md` is the domain-neutral design reference for creating new
+- `docs/dojo-blueprint.md` is the domain-neutral design reference for creating new
   dojos. Use it to establish a complete learner-facing loop and durable state,
   then record any deliberate dojo-specific decisions in that dojo's own
   documentation or instructions.

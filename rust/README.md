@@ -47,6 +47,6 @@ the trainer behavior that future Codex sessions must follow.
 
 ## Building another dojo
 
-[`DOJO_BLUEPRINT.md`](DOJO_BLUEPRINT.md) is the domain-neutral reference for
+[`docs/dojo-blueprint.md`](docs/dojo-blueprint.md) is the domain-neutral reference for
 creating additional mastery-based dojo applications. It includes the seed brief
 for a System Administration, DevOps, and MLOps Dojo.

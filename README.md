@@ -93,7 +93,7 @@ due reviews those two dojos generate. Starting a dojo whose prerequisites are
 unmet produces lessons you can read but cannot practice safely.
 
 Ownership boundaries between adjacent disciplines, and the artifact each dojo
-hands forward, are described in [DEPLOYMENT_DOJOS.md](DEPLOYMENT_DOJOS.md).
+hands forward, are described in [docs/deployment-dojos.md](docs/deployment-dojos.md).
 
 ## How a dojo works
 
@@ -135,8 +135,9 @@ checklist completion.
 ├── dojo_platform/            # Shared deployment-dojo server, state, and web UI
 ├── web_shared/               # One dark stylesheet served by every dojo
 ├── tests/                    # Shared deployment-platform checks
-├── DEPLOYMENT_DOJOS.md       # Deployment curriculum map and discipline boundaries
-├── DOJO_BLUEPRINT.md         # Reference for designing future dojos
+├── docs/                     # Repository documentation besides the `README.md` and `AGENTS.md`
+├── docs/deployment-dojos.md  # Deployment curriculum map and discipline boundaries
+├── docs/dojo-blueprint.md    # Reference for designing future dojos
 └── AGENTS.md                 # Trainer and repository maintenance contract
 ```
 
@@ -188,6 +189,6 @@ rules remain valid.
 
 Read [AGENTS.md](AGENTS.md) before changing a dojo. It defines the learner
 contract, evaluation requirements, spaced-repetition behavior, safety rules,
-and persistence requirements. Use [DOJO_BLUEPRINT.md](DOJO_BLUEPRINT.md) when
+and persistence requirements. Use [docs/dojo-blueprint.md](docs/dojo-blueprint.md) when
 creating a new dojo, and keep domain-specific content and evidence inside that
 dojo rather than at the repository root.
