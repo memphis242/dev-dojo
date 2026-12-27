@@ -1,0 +1,16 @@
+[Unit]
+Description=Dev Dojo single-learner web application
+After=network.target
+
+[Service]
+User=dojo
+WorkingDirectory=/srv/dev-dojo
+EnvironmentFile=/etc/dev-dojo.env
+ExecStart=/usr/bin/python3 -B /srv/dev-dojo/serve.py
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

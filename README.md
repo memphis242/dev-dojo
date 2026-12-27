@@ -6,7 +6,7 @@ engineer learning unfamiliar languages, platforms, and operational disciplines
 from first principles, with an AI trainer that teaches, reviews evidence, and
 maintains the curriculum over time.
 
-The learner-facing interface for every dojo is a local web application. Lessons,
+One web application serves all eleven dojos for a single learner. Lessons,
 practice, reviews, submissions, evaluations, progress, and capstone work are
 rendered there. Durable structured data records the learning evidence behind
 that interface.
@@ -154,9 +154,60 @@ capstone contract. They share one stylesheet, `web_shared/styles.css`, which
 each server resolves after its own `web/` directory. Editing that single file
 restyles every dojo at once.
 
-There is no central browser hub yet. Start the specific dojo you want to use.
+## Run the collection
 
-## Start a dojo
+From the repository root on Linux, run the Python standard-library server.
+
+```sh
+python3 serve.py --port 8765
+```
+
+Open <http://127.0.0.1:8765/>. Follow the suggested waves or choose any dojo.
+Each has a direct address such as `/rust/` or `/networking/`. Study from
+multiple devices by connecting to the same deployment. All devices share one
+learner record per dojo. The server reads and writes the existing `*/data/`
+directories. Separate copies of the repository do not synchronize.
+
+### OpenAI trainer
+
+Set `OPENAI_API_KEY` in the server environment before starting it. Optionally
+set `OPENAI_MODEL` to a text model available to your project that supports the
+[Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
+The default is `gpt-5-mini`. Leave the key unset to study without AI.
+Keep the key outside the repository. No key is entered into the browser.
+
+On an open lesson select **Ask the trainer**. Review the lesson context and
+optionally copy draft answers into the editable message. Each send is a
+separate billed request. The server requests `store: false` and keeps no chat
+history. Include relevant code and diagnostics directly. The model cannot
+open a device-local path or execute checks. Formal evaluation, maintenance
+grading and completion still use the protected trainer workflow.
+
+### Deploy on one Linux host
+
+1. Point a hostname at the host and allow HTTPS and HTTP for Caddy. Install
+   Python 3.11 or newer, systemd and Caddy 2.8 or newer. Create an unprivileged
+   service account named `dojo` and put the checkout in `/srv/dev-dojo`.
+   Give that account read access to the checkout and write access to each
+   dojo's `data/` directory and files. Use the learner's local timezone.
+2. Create a root-only file `/etc/dev-dojo.env` with a line
+   `OPENAI_API_KEY=your-key` or leave the file empty to disable feedback.
+   Copy [dev-dojo.service](docs/deploy/dev-dojo.service) into
+   `/etc/systemd/system/`, then run `sudo systemctl daemon-reload` and
+   `sudo systemctl enable --now dev-dojo`. Check
+   `curl --fail http://127.0.0.1:8765/rust/api/health`.
+3. Run `caddy hash-password` interactively. In the [Caddy site block](docs/deploy/Caddyfile),
+   replace the example hostname and hash placeholder. Add the block to the
+   active Caddy configuration, validate it with `caddy validate --config /etc/caddy/Caddyfile`
+   and reload Caddy. Verify the public URL requires a password and sign in
+   as `learner`. Keep the Python listener on loopback. Anyone admitted can
+   change progress and spend the configured API budget.
+4. Keep a single persistent checkout. Stop the service before backing up or
+   replacing its data. Preserve each dojo's state, submissions, reviews,
+   attempts, practice sessions, evaluations and any locally prepared curriculum
+   when upgrading. Never overwrite live learner records with repository seeds.
+
+## Standalone study without the collection trainer
 
 For example, to open the ML Operations dojo:
 

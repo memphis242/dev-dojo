@@ -70,7 +70,7 @@ function toast(message) {
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(path, {
+  const response = await fetch("." + path, {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
   });
@@ -512,6 +512,7 @@ async function renderLesson(lessonId) {
   const topics = element("ul", "topic-list");
   for (const topic of lesson.topics) add(topics, element("li", "", topic));
   add(intro, topics);
+  if (accessible) window.attachTrainer(intro, lesson, practice);
 
   if (!accessible) {
     const planned = card("flat", "empty");

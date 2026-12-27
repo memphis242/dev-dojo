@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Dev Dojo | All dojos</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/home.js" defer></script>
+  </head>
+  <body class="directory">
+    <header class="directory-bar">
+      <div class="directory-inner">
+        <a class="wordmark" href="/">
+          <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M2 4Q20 9 38 4L35 9H5ZM5 14H35M11 10L8 33M29 10L32 33M20 10V14M5 33H12M28 33H35"/></svg>
+          Dev Dojo
+        </a>
+        <div class="order-controls" role="group" aria-label="Dojo order" hidden>
+          <button type="button" aria-pressed="true" data-order="waves">Suggested order</button>
+          <button type="button" aria-pressed="false" data-order="alpha">A to Z</button>
+        </div>
+      </div>
+    </header>
+    <main class="directory-inner">
+      <div class="directory-intro">
+        <h1>Choose your dojo</h1>
+        <p id="order-hint">Follow the waves or jump in anywhere. Dojos in the same wave go well together.</p>
+      </div>
+      <nav aria-label="All dojos" aria-describedby="order-hint" id="directory-list">
+        <section>
+          <h2>Wave 01</h2>
+          <a href="/rust/"><strong>Rust</strong><span>Build a web service from scratch.</span></a>
+          <a href="/linux-sysadmin/"><strong>Linux administration</strong><span>Set up a lab and run services safely.</span></a>
+        </section>
+        <section>
+          <h2>Wave 02</h2>
+          <a href="/networking/"><strong>Networking</strong><span>Trace a request from DNS to HTTPS.</span></a>
+        </section>
+        <section>
+          <h2>Wave 03</h2>
+          <a href="/containerization/"><strong>Containerization</strong><span>Package and isolate your service.</span></a>
+          <a href="/infra-as-code/"><strong>Infrastructure as code</strong><span>Plan changes and spot drift.</span></a>
+        </section>
+        <section>
+          <h2>Wave 04</h2>
+          <a href="/databases/"><strong>Databases</strong><span>Store, migrate and recover data.</span></a>
+          <a href="/continuous-deployment/"><strong>Continuous deployment</strong><span>Ship releases and roll them back.</span></a>
+          <a href="/distributed-infra/"><strong>Distributed infrastructure</strong><span>Keep workloads running across hosts.</span></a>
+        </section>
+        <section>
+          <h2>Wave 05</h2>
+          <a href="/ml-ops/"><strong>ML operations</strong><span>Serve models and track their quality.</span></a>
+          <a href="/security-engineering/"><strong>Security engineering</strong><span>Map threats and protect credentials.</span></a>
+        </section>
+        <section>
+          <h2>Wave 06</h2>
+          <a href="/deployment-operations/"><strong>Deployment operations</strong><span>Monitor the service and handle incidents.</span></a>
+        </section>
+      </nav>
+    </main>
+  </body>
+</html>

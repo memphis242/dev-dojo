@@ -10,7 +10,8 @@
   <body>
     <a class="skip-link" href="#app">Skip to content</a>
     <div class="shell">
-      <aside class="sidebar">
+      <aside class="sidebar" id="navigation">
+        <a class="all-dojos" href="/">All dojos</a>
         <a class="brand" id="brand-link" href="#dashboard" aria-label="Deployment Dojo dashboard">
           <span class="brand-mark" id="brand-mark" aria-hidden="true">D</span>
           <span>
@@ -38,6 +39,9 @@
 
       <div class="workspace">
         <header class="topbar">
+          <button class="toggle-nav" type="button" aria-expanded="true" aria-controls="navigation" title="Hide navigation" aria-label="Hide navigation" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
           <div>
             <p class="eyebrow" id="page-eyebrow">Deployment training</p>
             <h1 id="page-title">Dashboard</h1>
@@ -55,6 +59,8 @@
       </div>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js" defer></script>
+    <script src="shell.js" defer></script>
+    <script src="trainer.js" defer></script>
+    <script src="app.js" defer></script>
   </body>
 </html>

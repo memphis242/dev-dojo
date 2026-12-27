@@ -225,7 +225,7 @@
    * ------------------------------------------------------------------ */
 
   async function api(path, options = {}) {
-    const response = await fetch(path, {
+    const response = await fetch("." + path, {
       cache: "no-store",
       headers: { "Content-Type": "application/json", ...(options.headers || {}) },
       ...options,
@@ -991,6 +991,7 @@
       practiceError = error;
     }
 
+    window.attachTrainer(intro, lesson, practice);
     if (practice) {
       blocks.push(renderPracticeBank(practice, creditedQuestionIds(model, lesson), canSubmit));
     } else {

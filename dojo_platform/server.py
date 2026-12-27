@@ -182,6 +182,9 @@ class DojoHandler(BaseHTTPRequestHandler):
         if target is None:
             self.send_client_error("file not found", HTTPStatus.NOT_FOUND)
             return
+        self.send_asset(target)
+
+    def send_asset(self, target: Path) -> None:
         content = target.read_bytes()
         self.send_response(HTTPStatus.OK)
         self.send_header(

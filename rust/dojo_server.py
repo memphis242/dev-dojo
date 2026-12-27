@@ -17,16 +17,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from dojo_core import (
-    RATINGS,
-    build_maintenance_practice_set,
-    build_practice_bank,
-    dependency_fixture_context_digest,
-    dependency_practice_ready,
-    lesson_pacing,
-    next_review,
-    practice_prompt_digest,
-)
+if __package__:
+    from . import dojo_core
+else:
+    import dojo_core
+
 
 
 ROOT = Path(__file__).resolve().parent
@@ -187,7 +182,7 @@ def load_curriculum() -> dict:
     for lesson in all_lessons(curriculum):
         if lesson.get("practice_id_version") is not None:
             lesson["practice_fixture_status"] = (
-                "ready" if dependency_practice_ready(lesson) else "requires_preparation"
+                "ready" if dojo_core.dependency_practice_ready(lesson) else "requires_preparation"
             )
     validate_curriculum(curriculum)
     return curriculum
@@ -236,7 +231,7 @@ def validate_curriculum(curriculum: dict) -> None:
             raise ValueError(f"{lesson_id} has empty required teaching content")
         if lesson.get("practice_id_version") is not None and not lesson.get("teaching"):
             raise ValueError(f"versioned dependency lesson {lesson_id} must include teaching material")
-        if lesson.get("practice_fixture_status") == "ready" and not dependency_practice_ready(lesson):
+        if lesson.get("practice_fixture_status") == "ready" and not dojo_core.dependency_practice_ready(lesson):
             raise ValueError(f"versioned dependency lesson {lesson_id} has invalid practice fixtures")
         for exercise in lesson["exercises"]:
             exercise_id = exercise.get("id")
@@ -263,8 +258,8 @@ def lesson_assignment_status(lesson: dict, previous_status: str | None = None) -
 
     revalidation = previous_status in {"revalidation_required", "revalidation_preparation_required"}
     if revalidation:
-        return "revalidation_required" if dependency_practice_ready(lesson) else "revalidation_preparation_required"
-    return "available" if dependency_practice_ready(lesson) else "content_preparation_required"
+        return "revalidation_required" if dojo_core.dependency_practice_ready(lesson) else "revalidation_preparation_required"
+    return "available" if dojo_core.dependency_practice_ready(lesson) else "content_preparation_required"
 
 
 def reconcile_curriculum_position(state: dict, curriculum: dict) -> bool:
@@ -391,7 +386,7 @@ def practice_question_snapshots(lesson: dict, question_ids: list[str]) -> list[d
 
     questions = {
         question["id"]: question
-        for category in build_practice_bank(lesson)["categories"]
+        for category in dojo_core.build_practice_bank(lesson)["categories"]
         for question in category["questions"]
     }
     unique_ids = sorted(set(question_ids))
@@ -402,8 +397,8 @@ def practice_question_snapshots(lesson: dict, question_ids: list[str]) -> list[d
             "id": question_id,
             "category": questions[question_id]["category"],
             "prompt": questions[question_id]["prompt"],
-            "digest": practice_prompt_digest(question_id, questions[question_id]["prompt"]),
-            "fixture_context_digest": dependency_fixture_context_digest(lesson),
+            "digest": dojo_core.practice_prompt_digest(question_id, questions[question_id]["prompt"]),
+            "fixture_context_digest": dojo_core.dependency_fixture_context_digest(lesson),
         }
         for question_id in unique_ids
     ]
@@ -419,11 +414,11 @@ def credited_mastery_question_ids(
 
     current_questions = {
         question["id"]: question
-        for category in build_practice_bank(lesson)["categories"]
+        for category in dojo_core.build_practice_bank(lesson)["categories"]
         for question in category["questions"]
     }
     submissions_by_id = {submission.get("id"): submission for submission in submissions}
-    current_context_digest = dependency_fixture_context_digest(lesson)
+    current_context_digest = dojo_core.dependency_fixture_context_digest(lesson)
     credited: set[str] = set()
     for evaluation in evaluations:
         if (
@@ -459,7 +454,7 @@ def credited_mastery_question_ids(
             and snapshot.get("id") in current_questions
             and snapshot.get("prompt") == current_questions[snapshot["id"]]["prompt"]
             and snapshot.get("digest")
-            == practice_prompt_digest(snapshot["id"], current_questions[snapshot["id"]]["prompt"])
+            == dojo_core.practice_prompt_digest(snapshot["id"], current_questions[snapshot["id"]]["prompt"])
             and snapshot.get("fixture_context_digest") == current_context_digest
         }
         credited.update(set(credits) & exact_snapshot_ids)
@@ -499,7 +494,7 @@ def maintenance_practice_payload(offset: int = 0, limit: int = 12) -> dict:
         "history_offset": offset,
         "history_limit": limit,
         "has_more_sessions": offset + limit < len(closed_sessions),
-        "pacing": lesson_pacing(state, date.today()),
+        "pacing": dojo_core.lesson_pacing(state, date.today()),
         "policy": {
             "counts_toward_completion_quota": False,
             "can_unlock_lessons": False,
@@ -682,7 +677,7 @@ def dashboard_payload() -> dict:
         "upcoming_review_count": len(upcoming),
         "pending_submissions": [item for item in submissions if item["status"] == "pending"],
         "latest_evaluations": evaluations[-3:][::-1],
-        "pacing": lesson_pacing(state, date.today()),
+        "pacing": dojo_core.lesson_pacing(state, date.today()),
         "activity": activity_payload(state, submissions, evaluations, attempts),
         "maintenance_practice": {
             "eligible_lesson_count": sum(
@@ -785,7 +780,7 @@ class DojoHandler(BaseHTTPRequestHandler):
                 if lesson is None:
                     self.send_error_json(HTTPStatus.NOT_FOUND, "lesson not found")
                 else:
-                    bank = build_practice_bank(lesson)
+                    bank = dojo_core.build_practice_bank(lesson)
                     snapshot = read_data_snapshot("state.json", "submissions.json", "evaluations.json")
                     state = snapshot["state.json"]
                     progress = state.get("lesson_progress", {}).get(lesson_id, {})
@@ -874,7 +869,7 @@ class DojoHandler(BaseHTTPRequestHandler):
         lesson = find_lesson(curriculum, lesson_id)
         if lesson is None:
             raise ValueError("unknown lesson")
-        if not dependency_practice_ready(lesson):
+        if not dojo_core.dependency_practice_ready(lesson):
             raise ValueError("dependency lesson practice fixtures must be prepared for current crate APIs first")
         valid_exercises = {item["id"] for item in lesson.get("exercises", [])}
         if exercise_id not in valid_exercises:
@@ -937,10 +932,10 @@ class DojoHandler(BaseHTTPRequestHandler):
                 (session.get("sequence", 0) for session in sessions if session["lesson_id"] == lesson_id),
                 default=0,
             )
-            generated = build_maintenance_practice_set(lesson, sequence, questions_per_category)
+            generated = dojo_core.build_maintenance_practice_set(lesson, sequence, questions_per_category)
             fixed_prompts = {
                 question["prompt"].strip().casefold()
-                for category in build_practice_bank(lesson)["categories"]
+                for category in dojo_core.build_practice_bank(lesson)["categories"]
                 for question in category["questions"]
             }
             historical_prompts = {
@@ -1076,8 +1071,8 @@ class DojoHandler(BaseHTTPRequestHandler):
 
     def rate_review_attempt(self, attempt_id: str, body: dict) -> None:
         rating = require_text(body, "rating", 16)
-        if rating not in RATINGS:
-            raise ValueError(f"rating must be one of {sorted(RATINGS)}")
+        if rating not in dojo_core.RATINGS:
+            raise ValueError(f"rating must be one of {sorted(dojo_core.RATINGS)}")
         with data_transaction(
             "review_attempts.json",
             "reviews.json",
@@ -1094,7 +1089,7 @@ class DojoHandler(BaseHTTPRequestHandler):
             review = next((item for item in reviews if item["id"] == attempt["review_id"]), None)
             if review is None:
                 raise ValueError("review item no longer exists")
-            new_stage, due_on = next_review(review["stage"], rating, date.today())
+            new_stage, due_on = dojo_core.next_review(review["stage"], rating, date.today())
             attempt["rating"] = rating
             review["stage"] = new_stage
             review["due_on"] = due_on.isoformat()
