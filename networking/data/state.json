@@ -109,6 +109,20 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "L08B": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "L08C": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "L09": {
       "status": "locked",
       "attempts": 0,

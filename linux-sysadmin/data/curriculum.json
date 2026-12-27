@@ -3502,11 +3502,177 @@
           }
         },
         {
+          "id": "L12A",
+          "title": "Introduction to firewalld on a Linux host",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L12"
+          ],
+          "objectives": [
+            "Map the listener and both interfaces to their effective zones.",
+            "Measure access before, during and after a temporary service grant.",
+            "Diagnose the loopback fixture and restore the baseline."
+          ],
+          "topics": [
+            "daemon ownership",
+            "interface zones",
+            "services and ports",
+            "runtime and permanent state"
+          ],
+          "tools": [
+            "firewalld",
+            "firewall-cmd",
+            "ss",
+            "curl",
+            "ip",
+            "journalctl"
+          ],
+          "capstone_connection": "Add a reversible service exposure check to the single-host hardening runbook.",
+          "teaching": [
+            {
+              "title": "Lab boundary and stop conditions",
+              "body": "Use the prepared guest console with a tested snapshot and isolated links only. The fixture supplies firewalld as sole firewall manager, a synthetic HTTP responder on 192.0.2.10 and two test clients. Never run changes on the workstation or through the path under test. Stop on unexpected routes, bindings, existing grants or unrelated runtime changes. Save both configurations before editing. Use fresh connections with curl --noproxy \"*\" --connect-timeout 2 and record status, exit code and time. A timeout alone cannot identify the filter. Restore the snapshot on uncertainty, repeat baseline probes and destroy the lab.",
+              "code": "ip addr\nip route\nss -lntp\nsudo firewall-cmd --state\nsudo firewall-cmd --get-active-zones"
+            },
+            {
+              "title": "Who owns the rules?",
+              "body": "Start with a fresh image after L12. firewalld maintains kernel filtering rules, often through nftables. Editing its generated chains directly can invalidate its view of the host. Inspect systemctl status firewalld and journalctl -u firewalld if the client cannot reach the daemon. A running daemon says nothing about whether a web process listens. Match the address and port in ss to the client destination first."
+            },
+            {
+              "title": "Which traffic gets permission?",
+              "body": "A zone groups traffic under a common trust decision. Inspect the actual interface binding and any source bindings. Unassigned traffic can use the default zone. Here lab0 belongs to dojo, lab1 to outside, with no source overrides or broad accepts. Each client uses its own link and the fixture routes both to the responder. The http service definition should include 80/tcp. A service can bundle several entries, while an explicit port grant names a number and transport. Neither starts a server.",
+              "code": "sudo firewall-cmd --get-default-zone\nsudo firewall-cmd --get-zone-of-interface=lab0\nsudo firewall-cmd --info-service=http\nsudo firewall-cmd --zone=dojo --list-all\nsudo firewall-cmd --permanent --zone=dojo --list-all"
+            },
+            {
+              "title": "Try a change that expires",
+              "body": "Both paths start blocked. From the console grant HTTP briefly. During the window only the dojo client should receive the synthetic response. Query again after expiry and reconnect. A runtime grant changes live behavior. A permanent change is saved for activation on reload or restart. Reload replaces ordinary runtime configuration with saved settings and can discard unrelated work. Leave permanent state untouched here.",
+              "code": "sudo firewall-cmd --zone=dojo --add-service=http --timeout=120s\nsudo firewall-cmd --zone=dojo --query-service=http\n# On each client during and after the window\ncurl --noproxy \"*\" --connect-timeout 2 http://192.0.2.10/"
+            },
+            {
+              "title": "When an allow appears ineffective",
+              "body": "The failure fixture binds HTTP to 127.0.0.1. Local curl succeeds but ss shows no listener on the lab address. Restore the supplied lab-address binding, confirm the socket and repeat the bounded test. Do not expand the zone to compensate."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12A-E1",
+              "title": "Introduction to firewalld on a Linux host lab",
+              "brief": "Add a reversible service exposure check to the single-host hardening runbook.",
+              "steps": [
+                "Map the listener and both interfaces to their effective zones.",
+                "Measure access before, during and after a temporary service grant.",
+                "Diagnose the loopback fixture and restore the baseline."
+              ],
+              "checks": [
+                "Show the HTTP definition and both zone inventories.",
+                "Supply six fresh probe results, expiry evidence and an unchanged permanent diff.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Why can local HTTP work while both clients fail?",
+                "What would a reload do during your trial?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show the HTTP definition and both zone inventories.",
+            "Supply six fresh probe results, expiry evidence and an unchanged permanent diff.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. Daemon active with no listener.",
+              "Explain and predict the observable result for this case. HTTP defined but absent from dojo.",
+              "Explain and predict the observable result for this case. lab0 assigned outside despite default dojo.",
+              "Explain and predict the observable result for this case. 80/udp granted to a TCP server.",
+              "Explain and predict the observable result for this case. Runtime HTTP expires after two minutes.",
+              "Explain and predict the observable result for this case. Permanent HTTP added without reload.",
+              "Explain and predict the observable result for this case. Unbound interface uses the default zone.",
+              "Explain and predict the observable result for this case. An existing connection survives expiry.",
+              "Explain and predict the observable result for this case. A service definition includes two ports.",
+              "Explain and predict the observable result for this case. Generated nftables rules change on reload."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Capture daemon health.",
+              "Produce a lab artifact and show how to verify it for this case. Map addresses to listeners.",
+              "Produce a lab artifact and show how to verify it for this case. Inventory active bindings.",
+              "Produce a lab artifact and show how to verify it for this case. Compare live and saved dojo settings.",
+              "Produce a lab artifact and show how to verify it for this case. Inspect the http definition.",
+              "Produce a lab artifact and show how to verify it for this case. Record baseline probes from both links.",
+              "Produce a lab artifact and show how to verify it for this case. Trial HTTP for 90 seconds.",
+              "Produce a lab artifact and show how to verify it for this case. Trial 8080/tcp for a supplied alternate responder.",
+              "Produce a lab artifact and show how to verify it for this case. Record fresh connections across expiry.",
+              "Produce a lab artifact and show how to verify it for this case. Document snapshot recovery."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Only localhost responds.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Both clients succeed before the trial.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. HTTP works only until reload.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The wrong interface receives access.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The responder moved to 8080.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A browser shows cached success after expiry.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A proxy answers instead of the fixture.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The daemon runs but lab0 has no explicit binding.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A TCP trial added UDP instead.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The outside zone already grants HTTP."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. FirewallD is not running.",
+              "Repair the failed operation and demonstrate a safe retry for this case. INVALID_ZONE for dooj.",
+              "Repair the failed operation and demonstrate a safe retry for this case. INVALID_SERVICE for htp.",
+              "Repair the failed operation and demonstrate a safe retry for this case. INVALID_PORT for 8080/txp.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Authorization denied to an ordinary user.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A permanent timed grant fails.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The guest lacks firewall-cmd.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The fixture interface lab0 is absent.",
+              "Repair the failed operation and demonstrate a safe retry for this case. curl reports connection refused with a stopped unit.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The guest has no route to the return client."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Inventory omits sources.",
+              "Review the flawed change record and write a check that catches the defect for this case. Runbook assumes the default zone.",
+              "Review the flawed change record and write a check that catches the defect for this case. Rollback flushes all nftables tables.",
+              "Review the flawed change record and write a check that catches the defect for this case. A service name substitutes for its port list.",
+              "Review the flawed change record and write a check that catches the defect for this case. Probe log lacks client identity.",
+              "Review the flawed change record and write a check that catches the defect for this case. Expiry evidence reuses one socket.",
+              "Review the flawed change record and write a check that catches the defect for this case. Plan edits generated chains.",
+              "Review the flawed change record and write a check that catches the defect for this case. Diff covers only live state.",
+              "Review the flawed change record and write a check that catches the defect for this case. Test treats every timeout as proof.",
+              "Review the flawed change record and write a check that catches the defect for this case. Cleanup leaves the responder running."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Stage a maintenance page.",
+              "Design a reversible change with positive and negative evidence for this case. Move a responder to 8080.",
+              "Design a reversible change with positive and negative evidence for this case. Audit a newly attached lab NIC.",
+              "Design a reversible change with positive and negative evidence for this case. Hand over a guest with unknown saved grants.",
+              "Design a reversible change with positive and negative evidence for this case. Replace a broad service with one port.",
+              "Design a reversible change with positive and negative evidence for this case. Test recovery after daemon restart.",
+              "Design a reversible change with positive and negative evidence for this case. Investigate an unexpected listener.",
+              "Design a reversible change with positive and negative evidence for this case. Prove a management link stays closed to HTTP.",
+              "Design a reversible change with positive and negative evidence for this case. Rehearse console recovery from a bad binding.",
+              "Design a reversible change with positive and negative evidence for this case. Document the exposure budget for a second service."
+            ]
+          }
+        },
+        {
           "id": "L13",
           "title": "Backup scope, verified restore drills, and measured recovery objectives",
           "duration": "120-180 minutes",
           "prerequisites": [
-            "L12"
+            "L12A"
           ],
           "objectives": [
             "Classify every path under the dojo-svc root as irreplaceable, derived or reproducible in a scope file that names the source each would come from if lost, and refute at least one reproducible claim with evidence rather than accepting it.",

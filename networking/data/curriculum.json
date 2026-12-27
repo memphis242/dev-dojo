@@ -2105,11 +2105,353 @@
           }
         },
         {
+          "id": "L08B",
+          "title": "firewalld zones, rich rules and forwarding policies",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L08A"
+          ],
+          "objectives": [
+            "Draw the zone and policy path for each source and destination.",
+            "Correlate four new connections with two interface captures.",
+            "Isolate the reversed policy and verify recovery."
+          ],
+          "topics": [
+            "ingress classification",
+            "host input",
+            "inter-zone forwarding",
+            "rich rules",
+            "connection tracking"
+          ],
+          "tools": [
+            "firewalld",
+            "firewall-cmd",
+            "ss",
+            "curl",
+            "ip",
+            "journalctl"
+          ],
+          "capstone_connection": "Prove which paths can reach a private HTTP origin behind the capstone gateway.",
+          "teaching": [
+            {
+              "title": "Lab boundary and stop conditions",
+              "body": "Use the prepared guest console with a tested snapshot and isolated links only. The fixture supplies firewalld as sole firewall manager, a synthetic HTTP responder on 192.0.2.10 and two test clients. Never run changes on the workstation or through the path under test. Stop on unexpected routes, bindings, existing grants or unrelated runtime changes. Save both configurations before editing. Use fresh connections with curl --noproxy \"*\" --connect-timeout 2 and record status, exit code and time. A timeout alone cannot identify the filter. Restore the snapshot on uncertainty, repeat baseline probes and destroy the lab.",
+              "code": "ip addr\nip route\nss -lntp\nsudo firewall-cmd --state\nsudo firewall-cmd --get-active-zones"
+            },
+            {
+              "title": "Follow the destination",
+              "body": "firewalld manages kernel filtering. A zone groups incoming traffic by source or interface, with a default for unassigned traffic. Inspect active bindings and zone contents, including services, ports, targets and rich rules. Use the prepared equal-priority zones with no overlapping source ranges. A matching source binding here takes precedence over the interface. A source condition inside a rich rule only tests packets already classified into that zone.",
+              "code": "sudo firewall-cmd --get-active-zones\nsudo firewall-cmd --list-all-zones\nsudo firewall-cmd --get-active-policies"
+            },
+            {
+              "title": "Draw two paths before changing either",
+              "body": "The gateway has clients on lab0 (192.0.2.10/24) and origin on lab1 (198.51.100.1/24). Clients .21 and .22 share lab0. The origin is 198.51.100.10. The fixture supplies IPv4 forwarding, symmetric routes without NAT, listeners on TCP 8080 at both destinations and default denial for new test flows. Check ip route get 198.51.100.10 on each client and the reverse route on the origin. A request to the gateway terminates locally. A routed request crosses ingress and egress zones. A proxy instead opens another connection from the gateway.",
+              "code": "ip route get 192.0.2.21\n# On the gateway, observe each leg separately during a fresh probe\nsudo tcpdump -ni lab0 tcp port 8080\nsudo tcpdump -ni lab1 tcp port 8080"
+            },
+            {
+              "title": "Read a narrow exception",
+              "body": "The prepared clients zone contains the following rule. Read it left to right. Only IPv4 packets from .21 for TCP destination 8080 qualify for this host grant. Lower numeric rich-rule priorities run earlier. Negative priorities precede ordinary zone primitives, positive ones follow them. Avoid ties and check for earlier terminal decisions. A broad ordinary port grant could still admit .22.",
+              "code": "rule family=\"ipv4\" source address=\"192.0.2.21/32\" port port=\"8080\" protocol=\"tcp\" accept"
+            },
+            {
+              "title": "Separate forwarding from local access",
+              "body": "Inspect the supplied webpath policy from clients to origin. Its target CONTINUE lets unmatched traffic proceed to later filtering. Its only exception is the same rich rule. With no other grants, .21 can now reach both responders and .22 neither. Stateful return traffic for an established flow does not grant permission to initiate the reverse flow. Compare fresh connections. A lab0 SYN missing on lab1 narrows the fault to the gateway path. Check routing and forwarding before blaming policy.",
+              "code": "sudo firewall-cmd --info-policy=webpath\nsysctl net.ipv4.ip_forward\n# From each client\ncurl --noproxy \"*\" --connect-timeout 2 http://198.51.100.10:8080/"
+            },
+            {
+              "title": "Break one assumption",
+              "body": "The alternate snapshot reverses the policy endpoints. Predict which matrix cells change. Compare its policy listing with the working snapshot, then restore the working image and repeat. Keep the host grant fixed. IPv4 evidence leaves IPv6 untested. Inventory IPv6 addresses and record any untested family explicitly."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L08B-E1",
+              "title": "firewalld zones, rich rules and forwarding policies lab",
+              "brief": "Prove which paths can reach a private HTTP origin behind the capstone gateway.",
+              "steps": [
+                "Draw the zone and policy path for each source and destination.",
+                "Correlate four new connections with two interface captures.",
+                "Isolate the reversed policy and verify recovery."
+              ],
+              "checks": [
+                "Submit predicted and observed matrices for working, faulty and restored states.",
+                "Show policy direction, route evidence and a capture summary without unrelated payloads.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Which observation separates local delivery from forwarding?",
+                "Why does an established reply prove little about reverse initiation?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Submit predicted and observed matrices for working, faulty and restored states.",
+            "Show policy direction, route evidence and a capture summary without unrelated payloads.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. A matching source binding differs from the interface zone.",
+              "Explain and predict the observable result for this case. An unbound link receives traffic.",
+              "Explain and predict the observable result for this case. A rich rule selects .21 inside clients.",
+              "Explain and predict the observable result for this case. A /24 replaces the /32.",
+              "Explain and predict the observable result for this case. A negative-priority reject precedes an allow.",
+              "Explain and predict the observable result for this case. CONTINUE sees unmatched traffic.",
+              "Explain and predict the observable result for this case. A reply crosses the reverse path.",
+              "Explain and predict the observable result for this case. A proxy initiates the backend flow.",
+              "Explain and predict the observable result for this case. A second IPv6 listener appears.",
+              "Explain and predict the observable result for this case. The policy endpoints are reversed."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Draw the two subnets.",
+              "Produce a lab artifact and show how to verify it for this case. Build a four-cell reachability table.",
+              "Produce a lab artifact and show how to verify it for this case. Annotate a zone listing.",
+              "Produce a lab artifact and show how to verify it for this case. Write a /32 rich rule for .22.",
+              "Produce a lab artifact and show how to verify it for this case. Trace a local SYN.",
+              "Produce a lab artifact and show how to verify it for this case. Trace a forwarded SYN.",
+              "Produce a lab artifact and show how to verify it for this case. Record reverse route lookups.",
+              "Produce a lab artifact and show how to verify it for this case. Compare policy targets.",
+              "Produce a lab artifact and show how to verify it for this case. Map the proxy connection pair.",
+              "Produce a lab artifact and show how to verify it for this case. Build a restored-state evidence bundle."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Both sources reach the gateway.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Only forwarded requests fail.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The origin sees a SYN but no reply returns.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Only .22 succeeds.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A source binding bypasses clients.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The host responds on a different port.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. An old stream survives removal.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The gateway sees no inbound SYN.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A proxy changes the observed source.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A positive-priority denial follows a broad grant."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. INVALID_POLICY for webpth.",
+              "Repair the failed operation and demonstrate a safe retry for this case. INVALID_ZONE for clientz.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Rich rule has an unmatched quote.",
+              "Repair the failed operation and demonstrate a safe retry for this case. IPv4 rule contains an IPv6 source.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Source prefix is /33.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Port element lacks protocol.",
+              "Repair the failed operation and demonstrate a safe retry for this case. tcpdump names missing lab2.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Route lookup reports unreachable.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Policy inspection lacks authorization.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Origin responder fails with address already in use."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Diagram merges INPUT and forwarding.",
+              "Review the flawed change record and write a check that catches the defect for this case. Rule omits the source limit.",
+              "Review the flawed change record and write a check that catches the defect for this case. Capture covers only ingress.",
+              "Review the flawed change record and write a check that catches the defect for this case. Review assumes equal-priority rule order.",
+              "Review the flawed change record and write a check that catches the defect for this case. Policy permits both directions by design mistake.",
+              "Review the flawed change record and write a check that catches the defect for this case. Matrix omits the denied peer.",
+              "Review the flawed change record and write a check that catches the defect for this case. Record ignores a broad zone service.",
+              "Review the flawed change record and write a check that catches the defect for this case. Report claims IPv6 coverage from IPv4.",
+              "Review the flawed change record and write a check that catches the defect for this case. Test uses a pooled connection.",
+              "Review the flawed change record and write a check that catches the defect for this case. Rollback omits source bindings."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Protect a metrics listener.",
+              "Design a reversible change with positive and negative evidence for this case. Separate two tenants on one link.",
+              "Design a reversible change with positive and negative evidence for this case. Move the origin behind a router.",
+              "Design a reversible change with positive and negative evidence for this case. Replace forwarding with a proxy.",
+              "Design a reversible change with positive and negative evidence for this case. Add a second origin subnet.",
+              "Design a reversible change with positive and negative evidence for this case. Restrict an overlay management path.",
+              "Design a reversible change with positive and negative evidence for this case. Audit a dual-stack migration.",
+              "Design a reversible change with positive and negative evidence for this case. Handle a changed client address.",
+              "Design a reversible change with positive and negative evidence for this case. Rehearse loss of the return route.",
+              "Design a reversible change with positive and negative evidence for this case. Review a new reverse initiation requirement."
+            ]
+          }
+        },
+        {
+          "id": "L08C",
+          "title": "firewall-cmd operations, persistence and rollback",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L08B"
+          ],
+          "objectives": [
+            "Inventory both stores and diagnose a bad zone query.",
+            "Trial a timed source exception, verify expiry and stage only that exception.",
+            "Validate, activate and reverse the change from the console."
+          ],
+          "topics": [
+            "explicit zone selection",
+            "timed grants",
+            "query exit status",
+            "permanent validation",
+            "scoped rollback"
+          ],
+          "tools": [
+            "firewalld",
+            "firewall-cmd",
+            "ss",
+            "curl",
+            "ip",
+            "journalctl"
+          ],
+          "capstone_connection": "Deliver an auditable change procedure for a temporary capstone diagnostics endpoint.",
+          "teaching": [
+            {
+              "title": "Lab boundary and stop conditions",
+              "body": "Use the prepared guest console with a tested snapshot and isolated links only. The fixture supplies firewalld as sole firewall manager, a synthetic HTTP responder on 192.0.2.10 and two test clients. Never run changes on the workstation or through the path under test. Stop on unexpected routes, bindings, existing grants or unrelated runtime changes. Save both configurations before editing. Use fresh connections with curl --noproxy \"*\" --connect-timeout 2 and record status, exit code and time. A timeout alone cannot identify the filter. Restore the snapshot on uncertainty, repeat baseline probes and destroy the lab.",
+              "code": "ip addr\nip route\nss -lntp\nsudo firewall-cmd --state\nsudo firewall-cmd --get-active-zones"
+            },
+            {
+              "title": "Read before writing",
+              "body": "Use the clean command lab. lab0 belongs to clients. Both .21 and .22 reach the gateway link but neither can open its TCP 8080 responder. There is no forwarding requirement. Compare active and saved settings across the guest before reload. Confirm the rule below is absent from both stores. Run these commands in one shell. Single quotes preserve the inner double quotes. Quoting \"$rule\" passes one argument.",
+              "code": "sudo firewall-cmd --version\nsudo firewall-cmd --get-zone-of-interface=lab0\nsudo firewall-cmd --list-all-zones\nsudo firewall-cmd --permanent --list-all-zones\nrule='rule family=\"ipv4\" source address=\"192.0.2.21/32\" port port=\"8080\" protocol=\"tcp\" accept'"
+            },
+            {
+              "title": "Give the trial a deadline",
+              "body": "With no --permanent flag the client changes runtime state. A timeout is runtime-only. Query one item at a time. A successful membership query prints yes and exits 0. A negative prints no and exits 1. Capture $? immediately and inspect diagnostics, since command failures also return nonzero. Never infer a safe denial from a failed command.",
+              "code": "sudo firewall-cmd --zone=clients --add-rich-rule=\"$rule\" --timeout=120s\nsudo firewall-cmd --zone=clients --query-rich-rule=\"$rule\"\nprintf \"query exit %s\\n\" \"$?\"\n# Run on .21 and .22 separately\ncurl --noproxy \"*\" --connect-timeout 2 http://192.0.2.10:8080/"
+            },
+            {
+              "title": "Promote just the tested change",
+              "body": "Wait for expiry and prove both clients are blocked again. Add only the reviewed rule to permanent configuration. --runtime-to-permanent would copy unrelated live settings too. --check-config checks permanent configuration validity, not reachability. Stop on any failure. Verify saved yes and live no before reload. Reload only in this clean lab, then query both stores and reconnect from both clients.",
+              "code": "sudo firewall-cmd --permanent --zone=clients --add-rich-rule=\"$rule\"\nsudo firewall-cmd --check-config\nsudo firewall-cmd --permanent --zone=clients --query-rich-rule=\"$rule\"\nsudo firewall-cmd --zone=clients --query-rich-rule=\"$rule\"\nsudo firewall-cmd --reload"
+            },
+            {
+              "title": "Recover without guessing",
+              "body": "For a failure drill query zone clientz. INVALID_ZONE calls for checking --get-zones and the active binding. Do not retry against the default zone. If saved validation fails, leave live state alone and undo the staged entry. After successful promotion remove the saved rule, validate, reload and verify absence in both stores. For early cancellation of a live trial use the same removal without --permanent.",
+              "code": "sudo firewall-cmd --permanent --zone=clients --remove-rich-rule=\"$rule\"\nsudo firewall-cmd --check-config\nsudo firewall-cmd --reload\nsudo firewall-cmd --zone=clients --list-rich-rules"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L08C-E1",
+              "title": "firewall-cmd operations, persistence and rollback lab",
+              "brief": "Deliver an auditable change procedure for a temporary capstone diagnostics endpoint.",
+              "steps": [
+                "Inventory both stores and diagnose a bad zone query.",
+                "Trial a timed source exception, verify expiry and stage only that exception.",
+                "Validate, activate and reverse the change from the console."
+              ],
+              "checks": [
+                "Record exact commands, diagnostics and query exit codes across both stores.",
+                "Supply paired new connections at baseline, trial, expiry, staging, activation and rollback.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Which check proves persistence and which proves access?",
+                "When must you abort a reload?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Record exact commands, diagnostics and query exit codes across both stores.",
+            "Supply paired new connections at baseline, trial, expiry, staging, activation and rollback.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. A query returns no and exit 1.",
+              "Explain and predict the observable result for this case. The shell captures $? after printf.",
+              "Explain and predict the observable result for this case. A timed grant expires.",
+              "Explain and predict the observable result for this case. Saved yes differs from live no.",
+              "Explain and predict the observable result for this case. A reload interrupts a timed trial.",
+              "Explain and predict the observable result for this case. A port query misses a rich rule.",
+              "Explain and predict the observable result for this case. The default zone differs from clients.",
+              "Explain and predict the observable result for this case. Validation passes with a wrong source.",
+              "Explain and predict the observable result for this case. Runtime contains an unrelated grant.",
+              "Explain and predict the observable result for this case. An existing socket remains open."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Record client version and daemon state.",
+              "Produce a lab artifact and show how to verify it for this case. List available and active zones.",
+              "Produce a lab artifact and show how to verify it for this case. Capture both zone inventories.",
+              "Produce a lab artifact and show how to verify it for this case. Quote a rule for .22.",
+              "Produce a lab artifact and show how to verify it for this case. Issue a 60-second trial.",
+              "Produce a lab artifact and show how to verify it for this case. Capture a single query result.",
+              "Produce a lab artifact and show how to verify it for this case. Cancel the trial early.",
+              "Produce a lab artifact and show how to verify it for this case. Stage a saved exception.",
+              "Produce a lab artifact and show how to verify it for this case. Validate before activation.",
+              "Produce a lab artifact and show how to verify it for this case. Remove only the staged entry."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Saved rule never takes effect.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Live rule disappears on reload.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Both peers succeed during trial.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A query checks the wrong store.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A script reports success after query failure.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A saved removal leaves access live.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A changed shell loses the rule variable.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A query checks a different prefix.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A second grant masks expiry.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A fresh probe reaches a proxy."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. INVALID_ZONE for clientz.",
+              "Repair the failed operation and demonstrate a safe retry for this case. --timeout combined with --permanent.",
+              "Repair the failed operation and demonstrate a safe retry for this case. --add-rich-rule receives split words.",
+              "Repair the failed operation and demonstrate a safe retry for this case. --query-port lacks a protocol.",
+              "Repair the failed operation and demonstrate a safe retry for this case. --check-config reports malformed saved XML in the supplied fixture.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Daemon unavailable during query.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Authorization denied on reload.",
+              "Repair the failed operation and demonstrate a safe retry for this case. --add-port uses 70000/tcp.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Rich rule has an invalid family.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The shell reports an unterminated quote."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Script uses runtime-to-permanent blindly.",
+              "Review the flawed change record and write a check that catches the defect for this case. Runbook omits explicit zone.",
+              "Review the flawed change record and write a check that catches the defect for this case. Script ignores stderr.",
+              "Review the flawed change record and write a check that catches the defect for this case. Query status is overwritten.",
+              "Review the flawed change record and write a check that catches the defect for this case. Reload follows failed validation.",
+              "Review the flawed change record and write a check that catches the defect for this case. Rollback removes a pre-existing rule.",
+              "Review the flawed change record and write a check that catches the defect for this case. Trial has no deadline.",
+              "Review the flawed change record and write a check that catches the defect for this case. Script treats every nonzero as absence.",
+              "Review the flawed change record and write a check that catches the defect for this case. Approval diff excludes other zones.",
+              "Review the flawed change record and write a check that catches the defect for this case. Success record omits post-reload probes."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Grant a short diagnostics window.",
+              "Design a reversible change with positive and negative evidence for this case. Persist access for a replacement peer.",
+              "Design a reversible change with positive and negative evidence for this case. Cancel a trial before expiry.",
+              "Design a reversible change with positive and negative evidence for this case. Reject a request for subnet-wide access.",
+              "Design a reversible change with positive and negative evidence for this case. Recover an interrupted staging session.",
+              "Design a reversible change with positive and negative evidence for this case. Handle unexpected live drift.",
+              "Design a reversible change with positive and negative evidence for this case. Rehearse a failed validation.",
+              "Design a reversible change with positive and negative evidence for this case. Audit a teammate’s saved exception.",
+              "Design a reversible change with positive and negative evidence for this case. Move the responder to 8443.",
+              "Design a reversible change with positive and negative evidence for this case. Reverse a change after the denied peer succeeds."
+            ]
+          }
+        },
+        {
           "id": "L09",
           "title": "Timeouts, retries, and failure amplification",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L08A"
+            "L08C"
           ],
           "objectives": [
             "Explain the operating model for timeouts, retries, and failure amplification.",
