@@ -5,7 +5,7 @@
     "title": "Containerization Dojo",
     "short_title": "containerization",
     "description": "Deliberate containerization mastery environment.",
-    "scope": "containerization",
+    "scope": "containerization. SELinux bind mount labeling and MCS isolation.",
     "entry_requirements": [
       "Experienced software engineer",
       "Local shell and synthetic lab data"
@@ -671,7 +671,7 @@
       "id": "P1",
       "title": "Tested subsystem construction",
       "outcome": "Build and explain containerization capability for phase 1.",
-      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence.",
+      "gate": "Integrate taught capabilities, demonstrate a controlled failure, and present evidence. Distinguish Unix ownership, mount flags and SELinux categories using independent local readers.",
       "lessons": [
         {
           "id": "L04",
@@ -849,11 +849,177 @@
           }
         },
         {
+          "id": "L04A",
+          "title": "SELinux container isolation, MCS labels and bind mounts",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Map namespace identity, mount flags and host labels.",
+            "Reproduce private relabeling and compare intentional sharing on a separate tree.",
+            "Test denied writes, an unmounted peer and restored host labels."
+          ],
+          "topics": [
+            "rootless Podman",
+            "bind mounts",
+            "private and shared labels",
+            "MCS categories"
+          ],
+          "tools": [
+            "podman",
+            "ls",
+            "id",
+            "getenforce",
+            "ausearch"
+          ],
+          "capstone_connection": "Prove a local container can consume exactly the intended synthetic mount.",
+          "teaching": [
+            {
+              "title": "Lab contract after L04",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Three checks on one mount",
+              "body": "The supplied rootless Podman guest has a preloaded image with cat and a prepared sleep process. A bind mount exposes a host path. Unix ownership and user namespace mappings, the mount’s read-only flag and mandatory policy independently constrain use. SELinux labels include a type and level. Multi-Category Security (MCS) categories distinguish ordinary confined containers even when their process type is identical. Compare process and mount labels.",
+              "code": "podman unshare id\npodman inspect --format \"{{.ProcessLabel}} {{.MountLabel}}\" reader\nls -Zd \"$lab\"/private \"$lab\"/shared"
+            },
+            {
+              "title": "Compare two scratch trees",
+              "body": "Verify lab is the supplied absolute scratch path and image the approved local digest. Never relabel system directories, home trees or shared production paths. :Z requests a private label. :z requests a shared container label, which does not grant a mount or Unix access. ro prevents writes through that mount. Relabeling changes host files and may outlive container deletion. Use fresh copies for each trial.",
+              "code": "podman run --pull=never --rm -v \"$lab/private:/data:ro,Z\" \"$image\" cat /data/token\npodman run --pull=never --rm -v \"$lab/shared:/data:ro,z\" \"$image\" cat /data/token"
+            },
+            {
+              "title": "Reproduce the second-reader failure",
+              "body": "The fixture supplies two independent containers outside a pod. A starts with a private mount. B reuses :Z on that same disposable directory and can change the categories, invalidating A’s next open. Compare labels and fresh reads. For intentional sharing use the separate shared tree and test both readers plus a container without the mount. Use a supplied writable scratch control to distinguish read-only errors from denials. Restore the image to remove label changes.",
+              "code": "podman exec reader cat /data/token\npodman inspect reader\n# Guest administrator checks correlated events\nausearch -m AVC -ts recent -i"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04A-E1",
+              "title": "SELinux container isolation, MCS labels and bind mounts lab",
+              "brief": "Prove a local container can consume exactly the intended synthetic mount.",
+              "steps": [
+                "Map namespace identity, mount flags and host labels.",
+                "Reproduce private relabeling and compare intentional sharing on a separate tree.",
+                "Test denied writes, an unmounted peer and restored host labels."
+              ],
+              "checks": [
+                "Submit process and file category comparisons before and after B starts.",
+                "Show fresh reads, a read-only failure and separate Unix permission evidence.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "What does :z fail to isolate?",
+                "Why can removing B leave A broken?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Submit process and file category comparisons before and after B starts.",
+            "Show fresh reads, a read-only failure and separate Unix permission evidence.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Two readers use :Z. Explain the mechanism and predict a visible consequence.",
+              "A shared mount uses :z. Explain the mechanism and predict a visible consequence.",
+              "The mount is read-only. Explain the mechanism and predict a visible consequence.",
+              "Rootless IDs are mapped. Explain the mechanism and predict a visible consequence.",
+              "The host label survives exit. Explain the mechanism and predict a visible consequence.",
+              "Two containers share a pod. Explain the mechanism and predict a visible consequence.",
+              "The host path is a symlink. Explain the mechanism and predict a visible consequence.",
+              "An image tag moves. Explain the mechanism and predict a visible consequence.",
+              "An object has a generic host type. Explain the mechanism and predict a visible consequence.",
+              "A peer has no mount. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "Two readers use :Z. Build and verify a category timeline.",
+              "A shared mount uses :z. Build and verify a sharing matrix.",
+              "The mount is read-only. Build and verify a write control.",
+              "Rootless IDs are mapped. Build and verify a UID comparison.",
+              "The host label survives exit. Build and verify a cleanup inventory.",
+              "Two containers share a pod. Build and verify a process label comparison.",
+              "The host path is a symlink. Build and verify a resolved source record.",
+              "An image tag moves. Build and verify a local digest record.",
+              "An object has a generic host type. Build and verify a type and mode comparison.",
+              "A peer has no mount. Build and verify a negative visibility test."
+            ],
+            "behavior_debug": [
+              "The first reader loses access. Identify two possible causes and distinguish them with a test.",
+              "One reader still fails. Identify two possible causes and distinguish them with a test.",
+              "Reads succeed but writes fail. Identify two possible causes and distinguish them with a test.",
+              "Host and guest ownership differ. Identify two possible causes and distinguish them with a test.",
+              "The next trial inherits a denial. Identify two possible causes and distinguish them with a test.",
+              "Categories match unexpectedly. Identify two possible causes and distinguish them with a test.",
+              "The mount exposes unexpected content. Identify two possible causes and distinguish them with a test.",
+              "A different entrypoint runs. Identify two possible causes and distinguish them with a test.",
+              "Permissive Unix modes still fail. Identify two possible causes and distinguish them with a test.",
+              "A token appears from an image layer. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "The second relabel fails. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A source directory is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The runtime rejects a mount option. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expected mapping is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The restore image is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expected pod is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The path resolves outside the lab. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The pinned image is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The filesystem rejects label changes. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expected token is missing. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Review assumes private labels compose. Flag the flaw and write a review check.",
+              "The plan shares private inputs. Flag the flaw and write a review check.",
+              "Review calls every failure an AVC. Flag the flaw and write a review check.",
+              "The plan assumes container root is host root. Flag the flaw and write a review check.",
+              "Cleanup removes only containers. Flag the flaw and write a review check.",
+              "The test assumes independent categories. Flag the flaw and write a review check.",
+              "Review approves a broad home path. Flag the flaw and write a review check.",
+              "The test pulls from an external registry. Flag the flaw and write a review check.",
+              "The proposal disables labeling. Flag the flaw and write a review check.",
+              "Review trusts filename alone. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A second private consumer is proposed. Design a reversible procedure with a negative control.",
+              "Two trusted consumers need public data. Design a reversible procedure with a negative control.",
+              "A cache needs a separate writable path. Design a reversible procedure with a negative control.",
+              "An image changes runtime UID. Design a reversible procedure with a negative control.",
+              "A scratch directory is reused. Design a reversible procedure with a negative control.",
+              "A design switches to separate containers. Design a reversible procedure with a negative control.",
+              "A volume source moves. Design a reversible procedure with a negative control.",
+              "A lab runs offline. Design a reversible procedure with a negative control.",
+              "A scratch volume changes filesystem. Design a reversible procedure with a negative control.",
+              "An image accidentally bundles fixture data. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
           "id": "L05",
           "title": "Environment, configuration, and secret boundaries",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L04"
+            "L04A"
           ],
           "objectives": [
             "Explain environment, configuration, and secret boundaries and its boundary",

@@ -5,7 +5,7 @@
     "title": "Security Engineering Dojo",
     "short_title": "security-engineering",
     "description": "Synthesize tested security controls for the deployment capstone",
-    "scope": "threat modeling, identity, authorization, hardening, adversarial fixtures, auditability, and credential response",
+    "scope": "threat modeling, identity, authorization, hardening, adversarial fixtures, auditability, and credential response. SELinux policy design, application confinement and module review.",
     "entry_requirements": [
       "Experienced software engineer",
       "Local shell and synthetic fixtures"
@@ -863,7 +863,7 @@
       "id": "P1",
       "title": "Controls and evidence",
       "outcome": "Build controls and inspect their evidence.",
-      "gate": "Controls reject unsafe behavior and produce useful evidence.",
+      "gate": "Controls reject unsafe behavior and produce useful evidence. Defend effective SELinux grants before, during and after withdrawal of a reviewed module.",
       "lessons": [
         {
           "id": "L04",
@@ -1042,11 +1042,347 @@
           }
         },
         {
+          "id": "L04A",
+          "title": "Mandatory access control architecture and SELinux policy design",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Draw the launcher, reader, publisher and object trust boundaries.",
+            "Build an operation matrix including traversal, reads, writes and private denial.",
+            "Compare the two supplied policy snapshots and test each disputed edge."
+          ],
+          "topics": [
+            "trust boundaries",
+            "type enforcement",
+            "domain transitions",
+            "least privilege"
+          ],
+          "tools": [
+            "id",
+            "ps",
+            "ls",
+            "getenforce",
+            "ausearch",
+            "sesearch"
+          ],
+          "capstone_connection": "Add a reviewable access matrix to the local service threat model.",
+          "teaching": [
+            {
+              "title": "Lab contract after L04",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Model subjects and objects",
+              "body": "In the supplied Linux fixture discretionary permissions (DAC) allow the lab worker to read both sample files. Mandatory policy adds a separate decision. SELinux labels carry user, role, type and level. The process type is its domain. A transition into the worker domain depends on the launching domain, executable label and policy. Verify the running subject. File ownership alone cannot establish confinement.",
+              "code": "id -Z\nps -eZ | grep dojo\nls -Z /srv/dojo\nausearch -m AVC -ts recent -i"
+            },
+            {
+              "title": "Write requirements before rules",
+              "body": "The supplied dojo_reader_t must read published dojo_public_t files, traverse their directory and leave dojo_private_t untouched. Model each edge as subject, target type, object class and operation. Directory search permits traversal. File open and read are separate decisions. The sample allow is one edge only. An absent edge in a source file does not prove denial because other modules and attributes can grant it. Query effective policy and test with the actual worker.",
+              "code": "allow dojo_reader_t dojo_public_t:file { open read };\n# Inspect compiled policy from the console\nsesearch -A -s dojo_reader_t -t dojo_public_t -c file -p read"
+            },
+            {
+              "title": "Find an overbroad design",
+              "body": "The faulty fixture gives private and public files the same type. The worker can read both. Compare the expected and actual context inventories. Redesign the separation using the supplied distinct types and describe which existing consumers must be retested. A denial event identifies the source context, target context, class and requested permission. Correlate it to one probe before attributing cause."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04A-E1",
+              "title": "Mandatory access control architecture and SELinux policy design lab",
+              "brief": "Add a reviewable access matrix to the local service threat model.",
+              "steps": [
+                "Draw the launcher, reader, publisher and object trust boundaries.",
+                "Build an operation matrix including traversal, reads, writes and private denial.",
+                "Compare the two supplied policy snapshots and test each disputed edge."
+              ],
+              "checks": [
+                "Map each intended allow to a requirement and each rejected operation to a control.",
+                "Show effective domain, actual labels and correlated results with DAC held constant.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "What breaks when two data classes share a type?",
+                "Why inspect the compiled policy?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Map each intended allow to a requirement and each rejected operation to a control.",
+            "Show effective domain, actual labels and correlated results with DAC held constant.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Two files share one type. Explain the mechanism and predict a visible consequence.",
+              "A launcher stays in its original domain. Explain the mechanism and predict a visible consequence.",
+              "Directory search is denied. Explain the mechanism and predict a visible consequence.",
+              "DAC denies first. Explain the mechanism and predict a visible consequence.",
+              "An attribute covers multiple types. Explain the mechanism and predict a visible consequence.",
+              "A worker needs read without write. Explain the mechanism and predict a visible consequence.",
+              "A second policy grants an edge. Explain the mechanism and predict a visible consequence.",
+              "A process inherits an open descriptor. Explain the mechanism and predict a visible consequence.",
+              "An event references another subject. Explain the mechanism and predict a visible consequence.",
+              "Enforcement differs by domain. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "Two files share one type. Build and verify a type inventory.",
+              "A launcher stays in its original domain. Build and verify a transition diagram.",
+              "Directory search is denied. Build and verify a traversal matrix.",
+              "DAC denies first. Build and verify a paired DAC control.",
+              "An attribute covers multiple types. Build and verify an effective allow inventory.",
+              "A worker needs read without write. Build and verify a least-privilege table.",
+              "A second policy grants an edge. Build and verify a module dependency map.",
+              "A process inherits an open descriptor. Build and verify a descriptor lifecycle diagram.",
+              "An event references another subject. Build and verify a request-to-event timeline.",
+              "Enforcement differs by domain. Build and verify a mode verification record."
+            ],
+            "behavior_debug": [
+              "A reader sees private content. Identify two possible causes and distinguish them with a test.",
+              "A manual probe succeeds alone. Identify two possible causes and distinguish them with a test.",
+              "Open fails despite file read permission. Identify two possible causes and distinguish them with a test.",
+              "A reader gets EACCES without a matching AVC. Separate a failed Unix access check from incomplete audit evidence.",
+              "An unexpected type is readable. Identify two possible causes and distinguish them with a test.",
+              "Writes unexpectedly succeed. Identify two possible causes and distinguish them with a test.",
+              "Removing one rule changes nothing. Identify two possible causes and distinguish them with a test.",
+              "Access persists after a label change. Identify two possible causes and distinguish them with a test.",
+              "A denial appears during a successful read. Identify two possible causes and distinguish them with a test.",
+              "A denied action succeeds. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "A required label is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The entrypoint cannot execute. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "An ancestor is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The fixture has the wrong owner. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Sesearch rejects an unknown type. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The probe uses a read-only mount. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A compiled policy query fails. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The test worker cannot restart. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Audit access is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The supplied domain is permissive. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "The design separates by pathname alone. Flag the flaw and write a review check.",
+              "Review checks only executable names. Flag the flaw and write a review check.",
+              "The design omits directory classes. Flag the flaw and write a review check.",
+              "Review attributes every failure to MAC. Flag the flaw and write a review check.",
+              "Review reads one module only. Flag the flaw and write a review check.",
+              "The test confuses mount and policy denial. Flag the flaw and write a review check.",
+              "Review assumes absence proves denial. Flag the flaw and write a review check.",
+              "The probe reuses a prior descriptor. Flag the flaw and write a review check.",
+              "The report omits source context. Flag the flaw and write a review check.",
+              "The design checks only global mode. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A new confidential class appears. Design a reversible procedure with a negative control.",
+              "A second launcher is introduced. Design a reversible procedure with a negative control.",
+              "A nested tree is added. Design a reversible procedure with a negative control.",
+              "A service changes Unix identity. Design a reversible procedure with a negative control.",
+              "A shared attribute expands. Design a reversible procedure with a negative control.",
+              "A publisher is split from a reader. Design a reversible procedure with a negative control.",
+              "Two applications share policy. Design a reversible procedure with a negative control.",
+              "A long-lived worker reloads data. Design a reversible procedure with a negative control.",
+              "Two workers share a log. Design a reversible procedure with a negative control.",
+              "A guest leaves development. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
+          "id": "L04B",
+          "title": "SELinux policy modules, application confinement and review",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L04A"
+          ],
+          "objectives": [
+            "Review the faulty broad source and justify every retained permission.",
+            "Build a separately named module for the supplied dojo_report_t read requirement.",
+            "Compare compiled rules and fresh probes before, during and after withdrawal."
+          ],
+          "topics": [
+            "module source",
+            "policy compilation",
+            "effective grants",
+            "withdrawal"
+          ],
+          "tools": [
+            "checkmodule",
+            "semodule_package",
+            "semodule",
+            "sesearch",
+            "ausearch"
+          ],
+          "capstone_connection": "Review, package and withdraw a minimal local extension for a confined reader.",
+          "teaching": [
+            {
+              "title": "Lab contract after L04A",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Decide whether a module is warranted",
+              "body": "First rule out wrong labels, an unexpected process domain, ordinary permissions and supported booleans. The supplied base policy defines the test types, transitions, directory search and file metadata access. A synthetic reader needs only open and read on a second approved type. Confirm those permissions are missing. Audit events are observations, not a specification. Reject unrelated requests for write or access to private objects."
+            },
+            {
+              "title": "Read and build a complete teaching module",
+              "body": "The module declaration names a local extension. require references symbols provided by base policy. The allow statement adds permissions to all matching type pairs. Save as dojo_trial.te in the disposable workspace. Build unprivileged. A typo in a require block may compile locally and fail when linked against the guest policy. Compare symbols to the prepared inventory before loading.",
+              "code": "module dojo_trial 1.0;\nrequire {\n    type dojo_reader_t;\n    type dojo_sample_t;\n    class file { open read };\n}\nallow dojo_reader_t dojo_sample_t:file { open read };"
+            },
+            {
+              "title": "Compile and package",
+              "body": "Run these commands in the directory containing the reviewed source. Stop on either failure and inspect the reported line before packaging.",
+              "code": "checkmodule -M -m -o dojo_trial.mod dojo_trial.te\nsemodule_package -o dojo_trial.pp -m dojo_trial.mod"
+            },
+            {
+              "title": "Compare enforcement before and after",
+              "body": "Record the module list with priorities. Stop on any name collision. With explicit lab approval install only the reviewed package on the disposable console. Inspect effective rules and run fresh reader probes for approved read, denied write and denied private read. Remove the same module at its recorded priority and repeat. Revert the snapshot if withdrawal fails.",
+              "code": "semodule -lfull\nsemodule -X 400 -i dojo_trial.pp\nsesearch -A -s dojo_reader_t -t dojo_sample_t -c file\n# After paired probes\nsemodule -X 400 -r dojo_trial"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04B-E1",
+              "title": "SELinux policy modules, application confinement and review lab",
+              "brief": "Review, package and withdraw a minimal local extension for a confined reader.",
+              "steps": [
+                "Review the faulty broad source and justify every retained permission.",
+                "Build a separately named module for the supplied dojo_report_t read requirement.",
+                "Compare compiled rules and fresh probes before, during and after withdrawal."
+              ],
+              "checks": [
+                "Supply reviewed source, build diagnostics and the priority-aware module diff.",
+                "Prove the approved read changes while write and private reads remain denied.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "When should a label repair replace a new module?",
+                "What can compilation alone never establish?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Supply reviewed source, build diagnostics and the priority-aware module diff.",
+            "Prove the approved read changes while write and private reads remain denied.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A type is referenced through require. Explain the mechanism and predict a visible consequence.",
+              "The class is file. Explain the mechanism and predict a visible consequence.",
+              "An allow grants read without open. Explain the mechanism and predict a visible consequence.",
+              "The module name already exists. Explain the mechanism and predict a visible consequence.",
+              "The compiled file is stale. Explain the mechanism and predict a visible consequence.",
+              "An AVC includes unrelated write. Explain the mechanism and predict a visible consequence.",
+              "A local extension affects all matching objects. Explain the mechanism and predict a visible consequence.",
+              "An existing boolean controls access. Explain the mechanism and predict a visible consequence.",
+              "Withdrawal removes one layer. Explain the mechanism and predict a visible consequence.",
+              "A policy update changes base symbols. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A type is referenced through require. Build and verify a symbol inventory.",
+              "The class is file. Build and verify a class-specific allow table.",
+              "An allow grants read without open. Build and verify a minimal rule diff.",
+              "The module name already exists. Build and verify a priority inventory.",
+              "The compiled file is stale. Build and verify a source-to-package record.",
+              "An AVC includes unrelated write. Build and verify a requirement-to-rule map.",
+              "A local extension affects all matching objects. Build and verify an object scope report.",
+              "An existing boolean controls access. Build and verify a conditional rule comparison.",
+              "Withdrawal removes one layer. Build and verify a post-removal query.",
+              "A policy update changes base symbols. Build and verify a regression probe suite."
+            ],
+            "behavior_debug": [
+              "A build succeeds but linking fails. Identify two possible causes and distinguish them with a test.",
+              "Directory traversal still fails. Identify two possible causes and distinguish them with a test.",
+              "A fresh descriptor fails. Identify two possible causes and distinguish them with a test.",
+              "The wrong revision remains active. Identify two possible causes and distinguish them with a test.",
+              "An old grant reappears. Identify two possible causes and distinguish them with a test.",
+              "The reader modifies reports. Identify two possible causes and distinguish them with a test.",
+              "A sibling file becomes readable. Identify two possible causes and distinguish them with a test.",
+              "A test changes after reboot. Identify two possible causes and distinguish them with a test.",
+              "Access survives module removal. Identify two possible causes and distinguish them with a test.",
+              "A private control begins succeeding. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "A required type is unknown. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The class name is invalid. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A permission is misspelled. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A module collision stops installation. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The package is truncated. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A source block lacks a semicolon. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A fixture label differs. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expected conditional is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The wrong priority is selected. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The updated policy rejects the extension. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Review omits base dependencies. Flag the flaw and write a review check.",
+              "The source grants directory write. Flag the flaw and write a review check.",
+              "Tests reuse open files. Flag the flaw and write a review check.",
+              "Review ignores priorities. Flag the flaw and write a review check.",
+              "Approval lacks artifact identity. Flag the flaw and write a review check.",
+              "The proposal accepts every observed denial. Flag the flaw and write a review check.",
+              "Review samples one path. Flag the flaw and write a review check.",
+              "The proposal duplicates policy. Flag the flaw and write a review check.",
+              "Cleanup assumes a successful exit proves denial. Flag the flaw and write a review check.",
+              "Release review skips negative tests. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "The guest policy changes. Design a reversible procedure with a negative control.",
+              "A reader needs a new subtree. Design a reversible procedure with a negative control.",
+              "A reader reopens each request. Design a reversible procedure with a negative control.",
+              "Two teams propose the same name. Design a reversible procedure with a negative control.",
+              "A build is handed off. Design a reversible procedure with a negative control.",
+              "A noisy log mixes services. Design a reversible procedure with a negative control.",
+              "A second directory uses the same type. Design a reversible procedure with a negative control.",
+              "A supported policy option changes. Design a reversible procedure with a negative control.",
+              "A temporary exception expires. Design a reversible procedure with a negative control.",
+              "A host image is refreshed. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
           "id": "L05",
           "title": "Network exposure and defensive boundaries",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L04"
+            "L04B"
           ],
           "objectives": [
             "Explain the mental model and limits of Network exposure and defensive boundaries",

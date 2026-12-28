@@ -5,7 +5,7 @@
     "title": "Linux System Administration Dojo",
     "short_title": "Linux Sysadmin",
     "description": "Operate one Linux host without guessing: shell discipline, processes and signals, filesystems and durable writes, identities and least privilege, a disposable virtualization lab, service supervision, resource limits, logging, hardening, and measured recovery.",
-    "scope": "Shell safety and diagnostic evidence, processes and signals, filesystems and atomic writes, users and permissions, disposable guests and isolation boundaries, guest networking, snapshots and teardown, systemd supervision, mounts and storage pressure, cgroups and resource limits, journald and timers, exposure reduction, restore drills, and incident runbooks.",
+    "scope": "Shell safety and diagnostic evidence, processes and signals, filesystems and atomic writes, users and permissions, disposable guests and isolation boundaries, guest networking, snapshots and teardown, systemd supervision, mounts and storage pressure, cgroups and resource limits, journald and timers, exposure reduction, restore drills, and incident runbooks. AlmaLinux provisioning, RPM and DNF maintenance, and enforcing SELinux diagnostics.",
     "entry_requirements": [
       "Experienced software engineer willing to learn the target operational domain.",
       "Local authorized lab; no production credentials or public targets."
@@ -984,9 +984,9 @@
     },
     {
       "id": "P1",
-      "title": "Disposable guests and Linux privilege administration",
-      "outcome": "Own a disposable guest you can create from a verified image, isolate, reach over a private network, snapshot, restore, and destroy on demand. Provision operators, test delegated access and revoke it safely.",
-      "gate": "Stand up a guest from a checksum-verified image, prove which boundary its isolation actually provides, reach it without exposing it beyond the host, restore it from a snapshot, and destroy every disk, interface, and record it created. In an isolated guest, defend the three-role access matrix and prove offboarding preserves the other roles.",
+      "title": "AlmaLinux guests, access control and package maintenance",
+      "outcome": "Own a disposable guest you can create from a verified image, isolate, reach over a private network, snapshot, restore, and destroy on demand. Provision operators, test delegated access and revoke it safely. Verify package provenance and recover from an unsuccessful update.",
+      "gate": "Stand up a guest from a checksum-verified image, prove which boundary its isolation actually provides, reach it without exposing it beyond the host, restore it from a snapshot, and destroy every disk, interface, and record it created. In an isolated guest, defend the three-role access matrix and prove offboarding preserves the other roles. Install AlmaLinux from authenticated media and rehearse a signed package update and timed recovery.",
       "lessons": [
         {
           "id": "L04",
@@ -1235,11 +1235,330 @@
           }
         },
         {
+          "id": "L04A",
+          "title": "Enterprise Linux and the AlmaLinux ecosystem",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L04"
+          ],
+          "objectives": [
+            "Compare the two guest identities and support windows.",
+            "Select compatible offline media and authenticate its digest.",
+            "Reject the altered fixture and record the replacement procedure."
+          ],
+          "topics": [
+            "RHEL compatibility",
+            "release identity",
+            "architecture",
+            "media provenance"
+          ],
+          "tools": [
+            "cat",
+            "uname",
+            "gpg",
+            "sha256sum"
+          ],
+          "capstone_connection": "Select a reproducible AlmaLinux baseline for the single-host lab.",
+          "teaching": [
+            {
+              "title": "Lab contract after L04",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "What compatibility buys you",
+              "body": "Enterprise Linux distributions share conventions for system services, packages and application interfaces. AlmaLinux aims for binary compatibility with RHEL. That does not establish identical builds, support contracts, repositories or release timing. Evaluate the application vendor’s supported OS, major release, architecture and lifecycle against the dated support matrix supplied at preparation. Keep the same portable service probe for both candidate guests.",
+              "code": "cat /etc/os-release\nuname -m\nuname -r"
+            },
+            {
+              "title": "Read three identities",
+              "body": "On the supplied AlmaLinux reference guest, ID identifies userland and VERSION_ID its release. uname reports the running kernel and machine architecture. A newer kernel string alone cannot prove a userland upgrade. Match the installer to the virtual CPU and firmware. Compare DVD media with a boot image that needs a reachable package source. The offline exercise uses full installation media."
+            },
+            {
+              "title": "Authenticate before boot",
+              "body": "The fixture contains a signed CHECKSUM, one ISO and a dedicated verification keyring. Compare the signer fingerprint to the separately approved release record. A good signature from an unknown key is insufficient. After a valid signature, compare the entire computed digest with the signed line for that exact filename. Reject the altered copy even if its unsigned sidecar agrees.",
+              "code": "gpg --fingerprint\ngpg --verify CHECKSUM\nsha256sum ./candidate.iso"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04A-E1",
+              "title": "Enterprise Linux and the AlmaLinux ecosystem lab",
+              "brief": "Select a reproducible AlmaLinux baseline for the single-host lab.",
+              "steps": [
+                "Compare the two guest identities and support windows.",
+                "Select compatible offline media and authenticate its digest.",
+                "Reject the altered fixture and record the replacement procedure."
+              ],
+              "checks": [
+                "Provide a dated compatibility decision and exact image identity.",
+                "Show the trusted fingerprint and both digest comparisons.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "What does the kernel version leave unknown?",
+                "Why can two matching downloads still lack provenance?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Provide a dated compatibility decision and exact image identity.",
+            "Show the trusted fingerprint and both digest comparisons.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "ID differs from ID_LIKE. Explain the mechanism and predict a visible consequence.",
+              "Kernel changes without a userland change. Explain the mechanism and predict a visible consequence.",
+              "The virtual CPU is aarch64. Explain the mechanism and predict a visible consequence.",
+              "A boot ISO lacks local packages. Explain the mechanism and predict a visible consequence.",
+              "A checksum comes from an unsigned sidecar. Explain the mechanism and predict a visible consequence.",
+              "A signature uses an unknown key. Explain the mechanism and predict a visible consequence.",
+              "A release approaches support expiry. Explain the mechanism and predict a visible consequence.",
+              "Two compatible builds differ in packaging. Explain the mechanism and predict a visible consequence.",
+              "An image alias moves to a newer build. Explain the mechanism and predict a visible consequence.",
+              "A guest reports an unexpected vendor. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "ID differs from ID_LIKE. Build and verify a release identity record.",
+              "Kernel changes without a userland change. Build and verify a running kernel inventory.",
+              "The virtual CPU is aarch64. Build and verify an architecture compatibility table.",
+              "A boot ISO lacks local packages. Build and verify an offline media checklist.",
+              "A checksum comes from an unsigned sidecar. Build and verify a digest comparison transcript.",
+              "A signature uses an unknown key. Build and verify a signer fingerprint record.",
+              "A release approaches support expiry. Build and verify a lifecycle decision table.",
+              "Two compatible builds differ in packaging. Build and verify a portable service probe.",
+              "An image alias moves to a newer build. Build and verify an immutable media manifest.",
+              "A guest reports an unexpected vendor. Build and verify a baseline acceptance checklist."
+            ],
+            "behavior_debug": [
+              "A RHEL-only installer rejects a compatible guest. Identify two possible causes and distinguish them with a test.",
+              "A reboot changes uname but not VERSION_ID. Identify two possible causes and distinguish them with a test.",
+              "The same image boots on only one hypervisor. Identify two possible causes and distinguish them with a test.",
+              "The installer unexpectedly requests a mirror. Identify two possible causes and distinguish them with a test.",
+              "A copied ISO differs by one byte. Identify two possible causes and distinguish them with a test.",
+              "Two consoles report different trust results. Identify two possible causes and distinguish them with a test.",
+              "Two teams disagree about the support deadline. Identify two possible causes and distinguish them with a test.",
+              "One image lacks a required tool. Identify two possible causes and distinguish them with a test.",
+              "A rebuild selects different media. Identify two possible causes and distinguish them with a test.",
+              "A cloned VM reports its source identity. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "Os-release is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Uname uses an invalid option. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Firmware rejects the selected media. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The local source cannot be mounted. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Sha256sum reports a missing file. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Gpg reports no public key. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The supplied lifecycle record lacks a date. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The application preflight rejects a missing library. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The recorded image is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The reference image fails validation. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Approval relies on a banner. Flag the flaw and write a review check.",
+              "Kernel release substitutes for OS release. Flag the flaw and write a review check.",
+              "The filename lacks architecture. Flag the flaw and write a review check.",
+              "Approval assumes all ISOs are complete. Flag the flaw and write a review check.",
+              "Comparison uses eight hex digits. Flag the flaw and write a review check.",
+              "The key comes only from the image directory. Flag the flaw and write a review check.",
+              "The plan assumes indefinite updates. Flag the flaw and write a review check.",
+              "The decision infers identical package sets. Flag the flaw and write a review check.",
+              "The manifest stores only latest. Flag the flaw and write a review check.",
+              "The inventory lacks a VM identifier. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A vendor supports only one distribution. Design a reversible procedure with a negative control.",
+              "A second guest uses another kernel. Design a reversible procedure with a negative control.",
+              "A mixed-architecture classroom needs images. Design a reversible procedure with a negative control.",
+              "A disconnected lab needs repeatable installs. Design a reversible procedure with a negative control.",
+              "A mirror supplies a corrupt copy. Design a reversible procedure with a negative control.",
+              "A signing key rotates. Design a reversible procedure with a negative control.",
+              "A maintenance window crosses release retirement. Design a reversible procedure with a negative control.",
+              "A proprietary agent requires certification. Design a reversible procedure with a negative control.",
+              "A second operator repeats provisioning. Design a reversible procedure with a negative control.",
+              "A lab receives a replacement image. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
+          "id": "L04B",
+          "title": "Installing and provisioning an AlmaLinux virtual machine",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L04A"
+          ],
+          "objectives": [
+            "Record a reviewed disk plan with an explicit write checkpoint.",
+            "Install and boot two independent minimal guests.",
+            "Diagnose the optical boot loop and document reproducible acceptance."
+          ],
+          "topics": [
+            "installer media",
+            "storage selection",
+            "first boot",
+            "reprovisioning"
+          ],
+          "tools": [
+            "lsblk",
+            "findmnt",
+            "hostnamectl",
+            "getenforce",
+            "ip"
+          ],
+          "capstone_connection": "Reproduce a minimal AlmaLinux guest from authenticated media without exposing the host.",
+          "teaching": [
+            {
+              "title": "Lab contract after L04A",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Plan the write boundary",
+              "body": "Use L04’s guest console and L04A’s verified DVD. Attach exactly one new empty virtual disk, no passthrough devices, no shared directories and no network uplink. Match serial and size against the hypervisor inventory. Inside the installer shell, lsblk lists visible devices. The optical drive is the source. Stop if the identity of the writable disk is ambiguous. Obtain explicit confirmation for the named disposable disk before accepting the storage write.",
+              "code": "lsblk -o NAME,SIZE,TYPE,SERIAL,MODEL"
+            },
+            {
+              "title": "Walk the installer",
+              "body": "Boot the verified optical device. Choose language, keyboard, timezone, local installation source and Minimal Install. Select only the confirmed virtual disk and review automatic partitioning. Set a unique hostname. Create the temporary lab administrator through the installer with a synthetic secret. Leave direct root login locked and SELinux enforcing. Keep networking disconnected. After installation eject the ISO and boot the virtual disk."
+            },
+            {
+              "title": "Accept the guest",
+              "body": "Verify the mounted root against the inventory, the expected release and a successful console login. Enforcing means SELinux applies its decisions. Stop if the fixture reports another mode. An installer loop often means optical media still wins boot order. Inspect boot devices before considering a reinstall. Repeat with a second blank disk in an independent VM and compare intended settings, excluding generated IDs.",
+              "code": "cat /etc/os-release\nhostnamectl\nfindmnt /\nlsblk -f\nip route\ngetenforce"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L04B-E1",
+              "title": "Installing and provisioning an AlmaLinux virtual machine lab",
+              "brief": "Reproduce a minimal AlmaLinux guest from authenticated media without exposing the host.",
+              "steps": [
+                "Record a reviewed disk plan with an explicit write checkpoint.",
+                "Install and boot two independent minimal guests.",
+                "Diagnose the optical boot loop and document reproducible acceptance."
+              ],
+              "checks": [
+                "Prove the selected disks match the guest inventory and the host is excluded.",
+                "Show distinct guest identities, enforcing state and no external route.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Which differences are expected between fresh installs?",
+                "What must happen before accepting partition changes?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove the selected disks match the guest inventory and the host is excluded.",
+            "Show distinct guest identities, enforcing state and no external route.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Two disks report equal sizes. Explain the mechanism and predict a visible consequence.",
+              "The DVD stays first in boot order. Explain the mechanism and predict a visible consequence.",
+              "A minimal profile omits graphical tools. Explain the mechanism and predict a visible consequence.",
+              "The installer has no uplink. Explain the mechanism and predict a visible consequence.",
+              "The admin is created during installation. Explain the mechanism and predict a visible consequence.",
+              "The root filesystem uses a logical volume. Explain the mechanism and predict a visible consequence.",
+              "The two guests share a hostname. Explain the mechanism and predict a visible consequence.",
+              "The clock uses a different timezone. Explain the mechanism and predict a visible consequence.",
+              "A guest boots permissive. Explain the mechanism and predict a visible consequence.",
+              "A virtual adapter gains a default route. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "Two disks report equal sizes. Build and verify a serial-number inventory.",
+              "The DVD stays first in boot order. Build and verify a boot device checklist.",
+              "A minimal profile omits graphical tools. Build and verify a package profile record.",
+              "The installer has no uplink. Build and verify a local source verification.",
+              "The admin is created during installation. Build and verify a login acceptance test.",
+              "The root filesystem uses a logical volume. Build and verify a mount-to-disk map.",
+              "The two guests share a hostname. Build and verify a unique naming plan.",
+              "The clock uses a different timezone. Build and verify a timestamp comparison.",
+              "A guest boots permissive. Build and verify an enforcing-state check.",
+              "A virtual adapter gains a default route. Build and verify an isolation inventory."
+            ],
+            "behavior_debug": [
+              "The installer sees an extra disk. Identify two possible causes and distinguish them with a test.",
+              "The installer starts after success. Identify two possible causes and distinguish them with a test.",
+              "One guest boots to a graphical login. Identify two possible causes and distinguish them with a test.",
+              "The installer contacts a mirror. Identify two possible causes and distinguish them with a test.",
+              "The operator logs in without admin rights. Identify two possible causes and distinguish them with a test.",
+              "The visible root size differs from disk capacity. Identify two possible causes and distinguish them with a test.",
+              "Inventory merges two machines. Identify two possible causes and distinguish them with a test.",
+              "Journal times disagree across guests. Identify two possible causes and distinguish them with a test.",
+              "Two identical profiles report different modes. Identify two possible causes and distinguish them with a test.",
+              "The console reports unexpected connectivity. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "The target serial is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Firmware reports no bootable media. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The requested software group is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Local repository metadata cannot be read. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Console authentication fails. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The planned layout exceeds capacity. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Hostname validation fails. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The supplied clock source is unreachable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Getenforce is missing from the prepared image. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A virtual link fails to detach. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "The runbook selects the first disk. Flag the flaw and write a review check.",
+              "The handoff omits ejection. Flag the flaw and write a review check.",
+              "The profile is undocumented. Flag the flaw and write a review check.",
+              "A network source is preselected. Flag the flaw and write a review check.",
+              "The transcript contains a password. Flag the flaw and write a review check.",
+              "The plan omits boot partitions. Flag the flaw and write a review check.",
+              "The template embeds a host identity. Flag the flaw and write a review check.",
+              "The acceptance record omits timezone. Flag the flaw and write a review check.",
+              "Acceptance ignores mandatory controls. Flag the flaw and write a review check.",
+              "The teardown skips virtual media. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A spare data disk is attached. Design a reversible procedure with a negative control.",
+              "A second install uses different firmware. Design a reversible procedure with a negative control.",
+              "A console-only operator takes over. Design a reversible procedure with a negative control.",
+              "An offline classroom repeats the install. Design a reversible procedure with a negative control.",
+              "A temporary installer account expires. Design a reversible procedure with a negative control.",
+              "A smaller guest disk is proposed. Design a reversible procedure with a negative control.",
+              "A duplicate VM is discovered. Design a reversible procedure with a negative control.",
+              "An operator rebuilds from another region. Design a reversible procedure with a negative control.",
+              "An unexpected image fails baseline. Design a reversible procedure with a negative control.",
+              "A rebuilt guest requires isolation proof. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
           "id": "L05",
           "title": "Isolation boundaries and disposable guests",
           "duration": "60-90 minutes",
           "prerequisites": [
-            "L04"
+            "L04B"
           ],
           "objectives": [
             "Name, for chroot and for each of the seven namespace types (mount, PID, network, UTS, IPC, user, cgroup), the exact resource it isolates and one thing it leaves shared.",
@@ -2547,6 +2866,481 @@
               "Design a reversible change with positive and negative evidence for this case. Investigate a newly permissive helper."
             ]
           }
+        },
+        {
+          "id": "L07E",
+          "title": "RPM package architecture and administration",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07D"
+          ],
+          "objectives": [
+            "Map a running tool to its package and artifact identity.",
+            "Inspect two candidate RPMs without installing them.",
+            "Classify the changed configuration and missing payload then restore."
+          ],
+          "topics": [
+            "NEVRA",
+            "file ownership",
+            "signatures",
+            "verification drift"
+          ],
+          "tools": [
+            "rpm",
+            "rpmkeys",
+            "stat"
+          ],
+          "capstone_connection": "Trace each service executable to a trusted package and explain local drift.",
+          "teaching": [
+            {
+              "title": "Lab contract after L07D",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Read the installed database",
+              "body": "RPM records name, epoch, version, release and architecture (NEVRA). Epoch participates in ordering. A release can change while the upstream version stays fixed. Query the installed database with -q, ask which package owns a path with -qf, and list its recorded files with -ql. A package owner differs from the Unix file owner.",
+              "code": "rpm -q bash\nrpm -qf /usr/bin/bash\nrpm -ql bash\nrpm -q --qf \"%{NAME} %{EPOCH} %{VERSION} %{RELEASE} %{ARCH}\\n\" bash"
+            },
+            {
+              "title": "Inspect an artifact before a transaction",
+              "body": "The signed local dojo-demo RPM has no network dependency. Check the signer against the prepared trust record. -p reads the supplied package file. Review scripts because a package transaction can execute code. A successful signature check does not authorize arbitrary scripts. Use the approved package manager fixture for installation after review. Never force dependencies.",
+              "code": "rpmkeys --checksig --verbose ./dojo-demo.rpm\nrpm -qpi ./dojo-demo.rpm\nrpm -qp --requires ./dojo-demo.rpm\nrpm -qp --scripts ./dojo-demo.rpm"
+            },
+            {
+              "title": "Interpret drift",
+              "body": "The prepared guest already has dojo-demo installed. Compare a clean verification with the supplied changed configuration and missing payload snapshots. In rpm -V output, S indicates size, 5 a digest mismatch, M mode and T modification time. A c marker identifies configuration. Compare with the approved change log before restoring the known-good fixture. A clean result only covers recorded checks.",
+              "code": "rpm -qc dojo-demo\nrpm -V dojo-demo\nprintf \"verification exit %s\\n\" \"$?\""
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07E-E1",
+              "title": "RPM package architecture and administration lab",
+              "brief": "Trace each service executable to a trusted package and explain local drift.",
+              "steps": [
+                "Map a running tool to its package and artifact identity.",
+                "Inspect two candidate RPMs without installing them.",
+                "Classify the changed configuration and missing payload then restore."
+              ],
+              "checks": [
+                "Include exact NEVRA, signer and script review.",
+                "Show the verification delta and a working service probe after recovery.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "What can an empty verification report miss?",
+                "Which configuration differences should survive an upgrade?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Include exact NEVRA, signer and script review.",
+            "Show the verification delta and a working service probe after recovery.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Release changes with stable version. Explain the mechanism and predict a visible consequence.",
+              "Epoch differs across candidates. Explain the mechanism and predict a visible consequence.",
+              "A symlink points outside its package. Explain the mechanism and predict a visible consequence.",
+              "A signed RPM contains scriptlets. Explain the mechanism and predict a visible consequence.",
+              "A config file has a 5 marker. Explain the mechanism and predict a visible consequence.",
+              "Only T changes. Explain the mechanism and predict a visible consequence.",
+              "Mode M changes. Explain the mechanism and predict a visible consequence.",
+              "An RPM requires a virtual provide. Explain the mechanism and predict a visible consequence.",
+              "An artifact is for another architecture. Explain the mechanism and predict a visible consequence.",
+              "An installed payload disappears. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "Release changes with stable version. Build and verify a NEVRA table.",
+              "Epoch differs across candidates. Build and verify an epoch-aware comparison.",
+              "A symlink points outside its package. Build and verify a path ownership map.",
+              "A signed RPM contains scriptlets. Build and verify a script inventory.",
+              "A config file has a 5 marker. Build and verify a configuration delta.",
+              "Only T changes. Build and verify a timestamp control.",
+              "Mode M changes. Build and verify a mode comparison.",
+              "An RPM requires a virtual provide. Build and verify a requirement inventory.",
+              "An artifact is for another architecture. Build and verify a candidate architecture check.",
+              "An installed payload disappears. Build and verify a missing-file report."
+            ],
+            "behavior_debug": [
+              "Two guests resolve different builds. Identify two possible causes and distinguish them with a test.",
+              "Lexical ordering selects the wrong build. Identify two possible causes and distinguish them with a test.",
+              "The executable differs from the queried link. Identify two possible causes and distinguish them with a test.",
+              "Installation changes an extra file. Identify two possible causes and distinguish them with a test.",
+              "Verification changes after a local edit. Identify two possible causes and distinguish them with a test.",
+              "A clean digest accompanies verification output. Identify two possible causes and distinguish them with a test.",
+              "A packaged command loses execute access. Identify two possible causes and distinguish them with a test.",
+              "The named provider differs from the package name. Identify two possible causes and distinguish them with a test.",
+              "Two installed variants own similar paths. Identify two possible causes and distinguish them with a test.",
+              "A service runs until restart despite deletion. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "A query tag is misspelled. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The version field is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Rpm reports an unowned path. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The signature key is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The baseline file is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The query targets an absent package. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Stat encounters a missing target. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A dependency is unsatisfied. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A candidate architecture is incompatible. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The package archive is truncated. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Inventory omits release. Flag the flaw and write a review check.",
+              "The review sorts only filenames. Flag the flaw and write a review check.",
+              "Review confuses Unix and package ownership. Flag the flaw and write a review check.",
+              "Approval skips script review. Flag the flaw and write a review check.",
+              "Review overwrites local settings. Flag the flaw and write a review check.",
+              "Review treats every marker as corruption. Flag the flaw and write a review check.",
+              "Audit ignores mode drift. Flag the flaw and write a review check.",
+              "A plan recommends --nodeps. Flag the flaw and write a review check.",
+              "Approval ignores architecture. Flag the flaw and write a review check.",
+              "Recovery trusts an unsigned copy. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A vendor backports a fix. Design a reversible procedure with a negative control.",
+              "A legacy epoch complicates migration. Design a reversible procedure with a negative control.",
+              "A locally built helper replaces a tool. Design a reversible procedure with a negative control.",
+              "A new vendor supplies a helper. Design a reversible procedure with a negative control.",
+              "An operator needs to retain a customization. Design a reversible procedure with a negative control.",
+              "A restore preserves content but changes time. Design a reversible procedure with a negative control.",
+              "A permissions repair needs proof. Design a reversible procedure with a negative control.",
+              "Two providers compete. Design a reversible procedure with a negative control.",
+              "A mixed guest fleet consumes packages. Design a reversible procedure with a negative control.",
+              "A damaged guest needs trusted reconstruction. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
+          "id": "L07F",
+          "title": "DNF, repositories, dependencies and package provenance",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07E"
+          ],
+          "objectives": [
+            "Compare repository configuration against the trust record.",
+            "Resolve the missing provider and review the complete transaction.",
+            "Install the approved fixture and reproduce the result on a clean clone."
+          ],
+          "topics": [
+            "repository metadata",
+            "dependency solving",
+            "transaction preview",
+            "trust roots"
+          ],
+          "tools": [
+            "dnf",
+            "rpm",
+            "rpmkeys"
+          ],
+          "capstone_connection": "Document the repository and dependency closure needed to rebuild the service.",
+          "teaching": [
+            {
+              "title": "Lab contract after L07E",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "From package files to a transaction",
+              "body": "DNF reads repository metadata and resolves versioned requirements against available providers and installed packages. The prepared guest has only two approved file-based repositories, dojo-base and dojo-app. Inspect their IDs, URLs, enabled flags, signing keys and metadata freshness. Compare package signature checking (gpgcheck) with metadata signature checking (repo_gpgcheck). Require the signed fixture’s configured checks and independently approved key. Never accept a surprise key.",
+              "code": "dnf repolist --all\ndnf repoinfo dojo-base\ndnf repoquery --whatprovides dojo-runtime\ndnf repoquery --requires dojo-demo"
+            },
+            {
+              "title": "Preview before committing",
+              "body": "The working example selects dojo-demo plus its runtime. --assumeno declines the transaction, so distinguish deliberate cancellation from a solver error. Compare the proposed providers, versions, removals, size and architecture with the manifest. Only after approval repeat without --assumeno in this guest. Record history and check dependency consistency.",
+              "code": "dnf --refresh --assumeno install dojo-demo\ndnf history info last\ndnf check\nrpm -q dojo-demo"
+            },
+            {
+              "title": "Break the provider path",
+              "body": "In the supplied failure snapshot the base repository is disabled. Compare installed and available providers. Repeat the preview with --enablerepo=dojo-base for this invocation only after its provenance is established. If the candidate differs from the manifest, stop. A cached package does not make the entire closure reproducible. Restore and retry from the approved local mirror."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07F-E1",
+              "title": "DNF, repositories, dependencies and package provenance lab",
+              "brief": "Document the repository and dependency closure needed to rebuild the service.",
+              "steps": [
+                "Compare repository configuration against the trust record.",
+                "Resolve the missing provider and review the complete transaction.",
+                "Install the approved fixture and reproduce the result on a clean clone."
+              ],
+              "checks": [
+                "Show repository origin, signed artifact checks and solver output.",
+                "Match final installed identities and demonstrate the absent-provider control.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Why can a trusted package still be the wrong candidate?",
+                "What information is lost in a package-name-only manifest?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show repository origin, signed artifact checks and solver output.",
+            "Match final installed identities and demonstrate the absent-provider control.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A base repo is disabled. Explain the mechanism and predict a visible consequence.",
+              "Metadata predates publication. Explain the mechanism and predict a visible consequence.",
+              "Two repos supply dojo-runtime. Explain the mechanism and predict a visible consequence.",
+              "A signing key rotates. Explain the mechanism and predict a visible consequence.",
+              "The preview proposes removal. Explain the mechanism and predict a visible consequence.",
+              "An optional dependency appears. Explain the mechanism and predict a visible consequence.",
+              "An offline cache is partial. Explain the mechanism and predict a visible consequence.",
+              "Installed and available builds differ. Explain the mechanism and predict a visible consequence.",
+              "A preview is declined. Explain the mechanism and predict a visible consequence.",
+              "Metadata and payload keys differ. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A base repo is disabled. Build and verify a repository inventory.",
+              "Metadata predates publication. Build and verify a refresh comparison.",
+              "Two repos supply dojo-runtime. Build and verify a provider table.",
+              "A signing key rotates. Build and verify a key approval record.",
+              "The preview proposes removal. Build and verify a transaction diff.",
+              "An optional dependency appears. Build and verify a closure inventory.",
+              "An offline cache is partial. Build and verify a cold-cache check.",
+              "Installed and available builds differ. Build and verify a version comparison.",
+              "A preview is declined. Build and verify a no-change proof.",
+              "Metadata and payload keys differ. Build and verify a trust-chain diagram."
+            ],
+            "behavior_debug": [
+              "One guest finds no providers. Identify two possible causes and distinguish them with a test.",
+              "A published build stays invisible. Identify two possible causes and distinguish them with a test.",
+              "The preferred provider changes. Identify two possible causes and distinguish them with a test.",
+              "A previously accepted package prompts for trust. Identify two possible causes and distinguish them with a test.",
+              "A dependency upgrade displaces another tool. Identify two possible causes and distinguish them with a test.",
+              "Two minimal guests differ in package count. Identify two possible causes and distinguish them with a test.",
+              "A warm clone succeeds alone. Identify two possible causes and distinguish them with a test.",
+              "Repoquery and rpm disagree. Identify two possible causes and distinguish them with a test.",
+              "History contains no preview. Identify two possible causes and distinguish them with a test.",
+              "Metadata validates but payload fails. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "DNF reports no matching package. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Repomd.xml is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Requirements conflict. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Signature verification fails. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The solver finds incompatible versions. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A required provider is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A local RPM path is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The pinned build is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A transaction lock is held. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The repository signature is invalid. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "A script enables every repo. Flag the flaw and write a review check.",
+              "Freshness is unrecorded. Flag the flaw and write a review check.",
+              "Review omits source IDs. Flag the flaw and write a review check.",
+              "The script disables gpgcheck. Flag the flaw and write a review check.",
+              "Automation approves removals. Flag the flaw and write a review check.",
+              "The manifest omits dependencies. Flag the flaw and write a review check.",
+              "Rehearsal reuses a populated cache. Flag the flaw and write a review check.",
+              "The record saves names alone. Flag the flaw and write a review check.",
+              "The script ignores solver diagnostics. Flag the flaw and write a review check.",
+              "Review conflates both checks. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A new mirror replaces dojo-base. Design a reversible procedure with a negative control.",
+              "A disconnected mirror updates weekly. Design a reversible procedure with a negative control.",
+              "A third-party repository requests inclusion. Design a reversible procedure with a negative control.",
+              "A mirror presents an unfamiliar key. Design a reversible procedure with a negative control.",
+              "A shared runtime needs replacement. Design a reversible procedure with a negative control.",
+              "A small image has a strict disk budget. Design a reversible procedure with a negative control.",
+              "A disconnected guest needs rebuilding. Design a reversible procedure with a negative control.",
+              "A fleet needs an identical rebuild. Design a reversible procedure with a negative control.",
+              "A maintenance approval expires. Design a reversible procedure with a negative control.",
+              "An approved mirror is restored. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
+          "id": "L07G",
+          "title": "Security advisories, patching and recovery on AlmaLinux",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07F"
+          ],
+          "objectives": [
+            "Prove advisory applicability and budget recovery time.",
+            "Patch the clone and verify active software after the required restart.",
+            "Rehearse failed health validation and timed restoration."
+          ],
+          "topics": [
+            "errata",
+            "transaction review",
+            "reboot validation",
+            "recovery"
+          ],
+          "tools": [
+            "dnf",
+            "rpm",
+            "uname"
+          ],
+          "capstone_connection": "Rehearse a bounded maintenance window with a measurable recovery decision.",
+          "teaching": [
+            {
+              "title": "Lab contract after L07F",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Determine applicability",
+              "body": "Use the local mirror with dated advisory metadata, a signed update and a synthetic health probe. Match advisory ID, affected architecture and installed build to the fixed build. Distribution backports can fix a defect without changing the upstream version. Empty updateinfo output is inconclusive until repository coverage is established.",
+              "code": "dnf updateinfo list --security\ndnf updateinfo info \"$advisory\"\ndnf --assumeno upgrade --advisory=\"$advisory\""
+            },
+            {
+              "title": "Make a go or stop decision",
+              "body": "The fixture supplies advisory and probe variables, a ten-minute outage budget and a quiesced recovery snapshot. Time a restore first. Save the running kernel, package inventory, probe output and synthetic data count. Stop on unexpected removal, missing metadata or inadequate recovery time. Apply only the approved transaction on the disposable clone.",
+              "code": "uname -r\nrpm -q kernel\n\"$probe\"\n# After approval\ndnf upgrade --advisory=\"$advisory\"\ndnf history info last\ndnf check"
+            },
+            {
+              "title": "Verify the running system",
+              "body": "A newly installed kernel is not necessarily running. If the change requires reboot, use the guest console to reboot and compare uname -r with the selected build. Repeat the probe and data checks. The failure fixture returns an unhealthy result despite a clean transaction. Restore at the predeclared threshold. Package history cannot reverse external data changes. Keep a restored vulnerable image isolated pending remediation."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07G-E1",
+              "title": "Security advisories, patching and recovery on AlmaLinux lab",
+              "brief": "Rehearse a bounded maintenance window with a measurable recovery decision.",
+              "steps": [
+                "Prove advisory applicability and budget recovery time.",
+                "Patch the clone and verify active software after the required restart.",
+                "Rehearse failed health validation and timed restoration."
+              ],
+              "checks": [
+                "Include before and after builds, transaction and running-state proof.",
+                "Show restored data count, health, elapsed time and residual exposure.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "When is an empty advisory list inconclusive?",
+                "Why might package rollback leave the service broken?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Include before and after builds, transaction and running-state proof.",
+            "Show restored data count, health, elapsed time and residual exposure.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A fix is backported. Explain the mechanism and predict a visible consequence.",
+              "The mirror lacks updateinfo. Explain the mechanism and predict a visible consequence.",
+              "A kernel update is installed. Explain the mechanism and predict a visible consequence.",
+              "A process retains old libraries. Explain the mechanism and predict a visible consequence.",
+              "The plan exceeds disk capacity. Explain the mechanism and predict a visible consequence.",
+              "A snapshot predates a write. Explain the mechanism and predict a visible consequence.",
+              "A security update pulls dependencies. Explain the mechanism and predict a visible consequence.",
+              "A probe returns unhealthy. Explain the mechanism and predict a visible consequence.",
+              "Recovery takes eight minutes. Explain the mechanism and predict a visible consequence.",
+              "Rollback restores an affected build. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A fix is backported. Build and verify an advisory mapping.",
+              "The mirror lacks updateinfo. Build and verify a coverage report.",
+              "A kernel update is installed. Build and verify a boot verification record.",
+              "A process retains old libraries. Build and verify a restart plan.",
+              "The plan exceeds disk capacity. Build and verify a space budget.",
+              "A snapshot predates a write. Build and verify a data consistency check.",
+              "A security update pulls dependencies. Build and verify a reviewed transaction list.",
+              "A probe returns unhealthy. Build and verify a measured abort threshold.",
+              "Recovery takes eight minutes. Build and verify a window timeline.",
+              "Rollback restores an affected build. Build and verify a residual-risk record."
+            ],
+            "behavior_debug": [
+              "A scanner disagrees with errata. Identify two possible causes and distinguish them with a test.",
+              "No advisories appear on a stale clone. Identify two possible causes and distinguish them with a test.",
+              "Uname still reports the earlier kernel. Identify two possible causes and distinguish them with a test.",
+              "The service reports an earlier build. Identify two possible causes and distinguish them with a test.",
+              "A preview succeeds before unpacking fails. Identify two possible causes and distinguish them with a test.",
+              "Restored rows differ. Identify two possible causes and distinguish them with a test.",
+              "A runtime changes unexpectedly. Identify two possible causes and distinguish them with a test.",
+              "Installation succeeds but service fails. Identify two possible causes and distinguish them with a test.",
+              "The restore exceeds rehearsal time. Identify two possible causes and distinguish them with a test.",
+              "A fixed advisory reappears. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "The advisory ID is unknown. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Metadata refresh fails. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The new boot entry fails. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Restart fails after update. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The boot volume is full. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The recovery image cannot be opened. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A dependency conflicts. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The probe executable is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The console is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A historical build is missing. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Review checks only upstream versions. Flag the flaw and write a review check.",
+              "Empty output counts as safe. Flag the flaw and write a review check.",
+              "Acceptance omits reboot. Flag the flaw and write a review check.",
+              "Review checks installed files alone. Flag the flaw and write a review check.",
+              "The estimate ignores cached packages. Flag the flaw and write a review check.",
+              "Backup evidence lacks a restore. Flag the flaw and write a review check.",
+              "The job auto-accepts removals. Flag the flaw and write a review check.",
+              "The plan has no abort owner. Flag the flaw and write a review check.",
+              "The plan budgets installation alone. Flag the flaw and write a review check.",
+              "Rollback closes the incident prematurely. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A release receives a downstream fix. Design a reversible procedure with a negative control.",
+              "An offline site needs patch evidence. Design a reversible procedure with a negative control.",
+              "A kernel change needs console recovery. Design a reversible procedure with a negative control.",
+              "A long-running worker needs patching. Design a reversible procedure with a negative control.",
+              "A small VM requires maintenance. Design a reversible procedure with a negative control.",
+              "A writer cannot pause indefinitely. Design a reversible procedure with a negative control.",
+              "Two services share one runtime. Design a reversible procedure with a negative control.",
+              "A rollout fails its first clone. Design a reversible procedure with a negative control.",
+              "The outage allowance shrinks. Design a reversible procedure with a negative control.",
+              "A second maintenance attempt is required. Design a reversible procedure with a negative control."
+            ]
+          }
         }
       ]
     },
@@ -2561,7 +3355,7 @@
           "title": "systemd units, readiness contracts, and service supervision",
           "duration": "120-180 minutes",
           "prerequisites": [
-            "L07D"
+            "L07G"
           ],
           "objectives": [
             "Given a unit that reports active (running), prove in three commands whether it is actually serving, naming the listening socket, the MainPID, and the health response that settles it.",
@@ -3989,7 +4783,7 @@
       "id": "P3",
       "title": "Hardening, recovery, and capstone defense",
       "outcome": "Reduce the host's exposure with a check behind every change, prove recovery with a timed drill, and defend the whole artifact.",
-      "gate": "Enumerate and reduce exposure with a paired check and rollback per change, measure a real restore rather than declaring one, execute a runbook end to end, and defend every capstone acceptance criterion with evidence.",
+      "gate": "Enumerate and reduce exposure with a paired check and rollback per change, measure a real restore rather than declaring one, execute a runbook end to end, and defend every capstone acceptance criterion with evidence. Defend the enforcing guest after reboot against independent content, port and sandbox failures.",
       "lessons": [
         {
           "id": "L12",
@@ -4080,7 +4874,7 @@
             },
             {
               "title": "What this lesson does not cover",
-              "body": "Scope, stated plainly, so you do not mistake a review for a security program.\n\nThis lesson enumerates and reduces the surface of one disposable guest running one service. It never asks who your adversary is, what they want, or what they can already reach. That question is threat modeling, and together with identity, authentication and authorization design, credential handling, and adversarial test fixtures it belongs to the security-engineering dojo. Defer it explicitly rather than improvising it here, and write the deferral into your runbook so the next reader knows it was a decision and not an oversight.\n\nSeveral concrete things are out of scope as well. Mandatory access control policy is at most inspected here, through getenforce and the denial records in the journal, and it is authored there. Kernel hardening parameters, secure boot, and package patch cadence are not covered. Multi-host firewalling, TLS termination, and reverse proxies belong to the networking dojo, which owns protocol behavior. Detection, alerting, and incident coordination belong to the deployment-operations dojo. Backups and measured recovery are the next lesson here, not this one.\n\nOne analogy to retire. Hardening is often described as turning on lint rules. It is a useful starting picture and it fails in two specific places. A lint rule is evaluated on the text you wrote, while a host control is evaluated on a merged effective configuration that other files contribute to, which is the entire subject of the previous section. And a lint rule cannot lock you out of the machine, so it needs no snapshot, no timed revert, and no rollback you tested before you needed it. Those three are not ceremony here. They are what make the change reversible."
+              "body": "Scope, stated plainly, so you do not mistake a review for a security program.\n\nThis lesson enumerates and reduces the surface of one disposable guest running one service. It never asks who your adversary is, what they want, or what they can already reach. That question is threat modeling, and together with identity, authentication and authorization design, credential handling, and adversarial test fixtures it belongs to the security-engineering dojo. Defer it explicitly rather than improvising it here, and write the deferral into your runbook so the next reader knows it was a decision and not an oversight.\n\nSeveral concrete things are out of scope as well. Inspect mandatory access control here with getenforce and denial records. L12B through L12E teach SELinux diagnosis and persistent corrections. Security Engineering covers policy design and module review. L07G covers patching. Kernel hardening parameters and secure boot remain outside this exercise. Multi-host firewalling, TLS termination, and reverse proxies belong to the networking dojo, which owns protocol behavior. Detection, alerting, and incident coordination belong to the deployment-operations dojo. Backups and measured recovery are the next lesson here, not this one.\n\nOne analogy to retire. Hardening is often described as turning on lint rules. It is a useful starting picture and it fails in two specific places. A lint rule is evaluated on the text you wrote, while a host control is evaluated on a merged effective configuration that other files contribute to, which is the entire subject of the previous section. And a lint rule cannot lock you out of the machine, so it needs no snapshot, no timed revert, and no rollback you tested before you needed it. Those three are not ceremony here. They are what make the change reversible."
             }
           ],
           "exercises": [
@@ -4349,11 +5143,674 @@
           }
         },
         {
+          "id": "L12B",
+          "title": "SELinux foundations and mandatory access control",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L12A"
+          ],
+          "objectives": [
+            "Compare contexts for the shell, worker and paired files.",
+            "Run the supplied local HTTP probes and correlate one denial.",
+            "Contrast the supplied DAC-only and permissive transcripts."
+          ],
+          "topics": [
+            "DAC and MAC",
+            "contexts",
+            "domains and types",
+            "enforcement modes"
+          ],
+          "tools": [
+            "getenforce",
+            "sestatus",
+            "semanage",
+            "id",
+            "ps",
+            "ls",
+            "ausearch"
+          ],
+          "capstone_connection": "Explain a denial even when conventional file permissions permit access.",
+          "teaching": [
+            {
+              "title": "Lab contract after L12A",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Two independent decisions",
+              "body": "Unix discretionary access control (DAC) uses process credentials, mode bits and ACLs. SELinux mandatory access control (MAC) additionally checks policy. Both must permit the operation. A DAC rejection may leave no SELinux denial. Contexts contain user, role, type and level. For a process the type is its domain. Read the process domain and object type separately. A shell reading a file does not prove a web worker can.",
+              "code": "id -Z\nps -eZ | grep httpd\nls -Zd /var/www/html /srv/dojo\nls -Z /srv/dojo"
+            },
+            {
+              "title": "Read a decision",
+              "body": "The fixture pairs a successful read of a public page with a denied read of equal Unix mode. In an AVC (access vector cache) event, scontext identifies the subject, tcontext the target, tclass the object class and braces the requested permission. Match the timestamp and process to the probe. Enforcing blocks policy violations. Permissive records would-be denials without enforcing them. Disabled means SELinux is inactive. Compare supplied transcripts only.",
+              "code": "ausearch -m AVC,USER_AVC -ts recent -i\n# Synthetic excerpt\n# denied { read } scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12B-E1",
+              "title": "SELinux foundations and mandatory access control lab",
+              "brief": "Explain a denial even when conventional file permissions permit access.",
+              "steps": [
+                "Compare contexts for the shell, worker and paired files.",
+                "Run the supplied local HTTP probes and correlate one denial.",
+                "Contrast the supplied DAC-only and permissive transcripts."
+              ],
+              "checks": [
+                "Annotate subject, target, class, permission and enforcement state.",
+                "Show that an unrelated AVC cannot explain the current request.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Why can an administrator read the denied page?",
+                "Which observations distinguish a DAC failure?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Annotate subject, target, class, permission and enforcement state.",
+            "Show that an unrelated AVC cannot explain the current request.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A shell and worker use different domains. Explain the mechanism and predict a visible consequence.",
+              "Two mode-0644 files differ in type. Explain the mechanism and predict a visible consequence.",
+              "A parent lacks search. Explain the mechanism and predict a visible consequence.",
+              "A transcript reports permissive. Explain the mechanism and predict a visible consequence.",
+              "The target class is dir. Explain the mechanism and predict a visible consequence.",
+              "The source type is unexpected. Explain the mechanism and predict a visible consequence.",
+              "A denial predates the request. Explain the mechanism and predict a visible consequence.",
+              "A symlink crosses trees. Explain the mechanism and predict a visible consequence.",
+              "The event requests write. Explain the mechanism and predict a visible consequence.",
+              "A domain is individually permissive. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A shell and worker use different domains. Build and verify a subject inventory.",
+              "Two mode-0644 files differ in type. Build and verify a paired object table.",
+              "A parent lacks search. Build and verify a path traversal map.",
+              "A transcript reports permissive. Build and verify a mode comparison.",
+              "The target class is dir. Build and verify a class and permission table.",
+              "The source type is unexpected. Build and verify a domain comparison.",
+              "A denial predates the request. Build and verify an event timeline.",
+              "A symlink crosses trees. Build and verify a target context record.",
+              "The event requests write. Build and verify a permission matrix.",
+              "A domain is individually permissive. Build and verify a domain enforcement inventory."
+            ],
+            "behavior_debug": [
+              "Only the shell reads the page. Identify two possible causes and distinguish them with a test.",
+              "One page returns forbidden. Identify two possible causes and distinguish them with a test.",
+              "No matching AVC appears. Identify two possible causes and distinguish them with a test.",
+              "A denied event accompanies success. Identify two possible causes and distinguish them with a test.",
+              "File reads succeed but listing fails. Identify two possible causes and distinguish them with a test.",
+              "Manual launch differs from unit launch. Identify two possible causes and distinguish them with a test.",
+              "A stale AVC appears relevant. Identify two possible causes and distinguish them with a test.",
+              "The link looks correct but reading fails. Identify two possible causes and distinguish them with a test.",
+              "GET succeeds but updates fail. Identify two possible causes and distinguish them with a test.",
+              "Global enforcing coexists with unexpected success. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "Id -Z reports no context. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Ls cannot resolve a path. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Namei reports permission denied. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The fixture boots disabled. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expected directory is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The worker is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Ausearch lacks audit access. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The target is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The fixture log is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The policy tools are absent. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Analysis uses only UID. Flag the flaw and write a review check.",
+              "Review records only modes. Flag the flaw and write a review check.",
+              "Review skips parents. Flag the flaw and write a review check.",
+              "Acceptance ignores enforcement. Flag the flaw and write a review check.",
+              "Review treats search as read. Flag the flaw and write a review check.",
+              "Audit assumes a process name proves domain. Flag the flaw and write a review check.",
+              "Review omits timestamps. Flag the flaw and write a review check.",
+              "Only the link label is reviewed. Flag the flaw and write a review check.",
+              "A read test substitutes for write. Flag the flaw and write a review check.",
+              "Review relies on getenforce alone. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A second daemon reads the same file. Design a reversible procedure with a negative control.",
+              "A content tree moves. Design a reversible procedure with a negative control.",
+              "A nested resource fails. Design a reversible procedure with a negative control.",
+              "An inherited guest needs baseline review. Design a reversible procedure with a negative control.",
+              "A worker needs traversal only. Design a reversible procedure with a negative control.",
+              "A service changes launch mechanism. Design a reversible procedure with a negative control.",
+              "Two workers fail together. Design a reversible procedure with a negative control.",
+              "A release switches symlinks. Design a reversible procedure with a negative control.",
+              "A read-only service gains an upload path. Design a reversible procedure with a negative control.",
+              "A service is handed over after debugging. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
+          "id": "L12C",
+          "title": "Persistent SELinux file contexts and restoration",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L12B"
+          ],
+          "objectives": [
+            "Diagnose a moved file in /srv/dojo/public.",
+            "Declare and apply a persistent mapping limited to that subtree.",
+            "Verify new and existing pages after restoration and reboot, then undo."
+          ],
+          "topics": [
+            "actual and expected labels",
+            "fcontext rules",
+            "restorecon",
+            "path scope"
+          ],
+          "tools": [
+            "ls",
+            "matchpathcon",
+            "semanage",
+            "restorecon"
+          ],
+          "capstone_connection": "Move published content without granting access to adjacent private data.",
+          "teaching": [
+            {
+              "title": "Lab contract after L12B",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Compare expectation with reality",
+              "body": "ls -Z reads the current label. matchpathcon looks up the expected context for a pathname. A same-filesystem rename can preserve an old label. A direct chcon change alone need not survive restoration. On the prepared fixture verify the standard public content type against the stock web root and confirm there is no existing local rule for the trial subtree.",
+              "code": "ls -Zd /srv/trial/site /srv/trial/private\nmatchpathcon /var/www/html/index.html\nmatchpathcon -V /srv/trial/site/index.html\nsemanage fcontext -l -C"
+            },
+            {
+              "title": "Declare, preview, apply",
+              "body": "The quoted expression matches the directory and its descendants. Adding a mapping changes the expected type. restorecon applies it to existing objects. -n previews without writing, -R recurses and -v shows changes. Stop on any unrelated match. Test through the confined service. Undo only the exact mapping created in this trial, then restore the subtree again.",
+              "code": "semanage fcontext -a -t httpd_sys_content_t \"/srv/trial/site(/.*)?\"\nrestorecon -nRv /srv/trial/site\nrestorecon -Rv /srv/trial/site\nmatchpathcon -V /srv/trial/site/index.html\n# After tests\nsemanage fcontext -d \"/srv/trial/site(/.*)?\"\nrestorecon -Rv /srv/trial/site"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12C-E1",
+              "title": "Persistent SELinux file contexts and restoration lab",
+              "brief": "Move published content without granting access to adjacent private data.",
+              "steps": [
+                "Diagnose a moved file in /srv/dojo/public.",
+                "Declare and apply a persistent mapping limited to that subtree.",
+                "Verify new and existing pages after restoration and reboot, then undo."
+              ],
+              "checks": [
+                "Include the dry run, local mapping diff and unchanged private sibling.",
+                "Show a successful public read and a denied private read through the worker.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Why can a saved mapping leave a denial unchanged?",
+                "When is deletion of a mapping unsafe?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Include the dry run, local mapping diff and unchanged private sibling.",
+            "Show a successful public read and a denied private read through the worker.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A rename retains its label. Explain the mechanism and predict a visible consequence.",
+              "A mapping is added without restoration. Explain the mechanism and predict a visible consequence.",
+              "A direct label is overwritten. Explain the mechanism and predict a visible consequence.",
+              "The regex omits the directory itself. Explain the mechanism and predict a visible consequence.",
+              "An adjacent private path shares a prefix. Explain the mechanism and predict a visible consequence.",
+              "A local mapping already exists. Explain the mechanism and predict a visible consequence.",
+              "A file is created after relabeling. Explain the mechanism and predict a visible consequence.",
+              "A link targets another filesystem. Explain the mechanism and predict a visible consequence.",
+              "A read-only type is assigned. Explain the mechanism and predict a visible consequence.",
+              "Restoration follows mapping deletion. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A rename retains its label. Build and verify a before-and-after context table.",
+              "A mapping is added without restoration. Build and verify a preview transcript.",
+              "A direct label is overwritten. Build and verify a persistence test.",
+              "The regex omits the directory itself. Build and verify a root and child match table.",
+              "An adjacent private path shares a prefix. Build and verify a sibling negative control.",
+              "A local mapping already exists. Build and verify a local rule inventory.",
+              "A file is created after relabeling. Build and verify a new-file probe.",
+              "A link targets another filesystem. Build and verify a resolved-path audit.",
+              "A read-only type is assigned. Build and verify a read versus write test.",
+              "Restoration follows mapping deletion. Build and verify a rollback diff."
+            ],
+            "behavior_debug": [
+              "Only moved files fail. Identify two possible causes and distinguish them with a test.",
+              "Existing files still fail. Identify two possible causes and distinguish them with a test.",
+              "A fix disappears on restore. Identify two possible causes and distinguish them with a test.",
+              "Children match but traversal fails. Identify two possible causes and distinguish them with a test.",
+              "Private labels change unexpectedly. Identify two possible causes and distinguish them with a test.",
+              "A newer mapping changes expectations. Identify two possible causes and distinguish them with a test.",
+              "Generated pages differ from installed pages. Identify two possible causes and distinguish them with a test.",
+              "The displayed link label looks correct. Identify two possible causes and distinguish them with a test.",
+              "Publishing works but uploads fail. Identify two possible causes and distinguish them with a test.",
+              "The service still reads after rollback. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "The source is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Restorecon receives an absent path. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The filesystem rejects labels. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expression is malformed. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The dry run crosses approved scope. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Semanage reports an existing entry. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The producer cannot create output. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A mounted target lacks xattrs. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A type name is invalid. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The deletion expression differs. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Review assumes rename relabels. Flag the flaw and write a review check.",
+              "Review checks expected labels only. Flag the flaw and write a review check.",
+              "Runbook relies on chcon alone. Flag the flaw and write a review check.",
+              "Review samples only a leaf. Flag the flaw and write a review check.",
+              "The pattern matches all of /srv. Flag the flaw and write a review check.",
+              "Rollback deletes a prior owner’s rule. Flag the flaw and write a review check.",
+              "Tests use static files only. Flag the flaw and write a review check.",
+              "The change ignores mount boundaries. Flag the flaw and write a review check.",
+              "The proposal labels all content writable. Flag the flaw and write a review check.",
+              "Review omits actual label recovery. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A release imports archived content. Design a reversible procedure with a negative control.",
+              "A populated directory migrates. Design a reversible procedure with a negative control.",
+              "A host is rebuilt. Design a reversible procedure with a negative control.",
+              "A nested tree is published. Design a reversible procedure with a negative control.",
+              "Two tenants share a parent. Design a reversible procedure with a negative control.",
+              "Two teams maintain paths. Design a reversible procedure with a negative control.",
+              "A generator writes through staging. Design a reversible procedure with a negative control.",
+              "A volume is replaced. Design a reversible procedure with a negative control.",
+              "A single upload folder is required. Design a reversible procedure with a negative control.",
+              "A trial site is decommissioned. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
+          "id": "L12D",
+          "title": "SELinux booleans, service permissions and network ports",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L12C"
+          ],
+          "objectives": [
+            "Separate bind, inbound filtering and outbound connection evidence.",
+            "Test one reviewed TCP mapping and verify after reboot.",
+            "Measure the temporary boolean’s scope and restore both baselines."
+          ],
+          "topics": [
+            "conditional policy",
+            "port types",
+            "name_bind",
+            "outbound connections"
+          ],
+          "tools": [
+            "getsebool",
+            "setsebool",
+            "semanage",
+            "ss",
+            "ausearch"
+          ],
+          "capstone_connection": "Review a listener change and a separate outbound access request for the lab service.",
+          "teaching": [
+            {
+              "title": "Lab contract after L12C",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Three different network decisions",
+              "body": "The service must bind a local socket, traffic must reach it through routing and filtering, and any outbound connection needs its own authorization. An AVC with name_bind on tcp_socket points to local binding. Inspect all port assignments including ranges. The prepared trial port is unused and has no conflicting specific mapping. Verify the policy’s http_port_t and the supplied httpd_t service before proceeding.",
+              "code": "ss -lntp\nsemanage port -l\nsemanage port -l -C\nausearch -m AVC -ts recent -i"
+            },
+            {
+              "title": "Trial a listener",
+              "body": "The trainer sets trial_port to the approved TCP port. Add one mapping, restart the supplied test unit from the console and prove local reachability. Compare a denied client without editing firewalld. Restore the original listener before deleting only the new entry. Do not reassign an occupied type.",
+              "code": "semanage port -a -t http_port_t -p tcp \"$trial_port\"\nsystemctl restart dojo-web.service\nss -lntp\n# After restoring the original listener\nsemanage port -d -p tcp \"$trial_port\""
+            },
+            {
+              "title": "Evaluate a conditional rule",
+              "body": "A boolean switches a policy-defined set of permissions. In the separate proxy fixture inspect the description and original value. httpd_can_network_connect can affect multiple workers and destinations. It cannot select one backend. Compare the supplied denied and allowed name_connect traces. Only in the approved isolated trial with initial value off, enable temporarily, run the probes and restore off. setsebool -P persists a decision and requires a separate scope review.",
+              "code": "getsebool httpd_can_network_connect\nsemanage boolean -l | grep httpd_can_network_connect\nsetsebool httpd_can_network_connect on\n# After the bounded proxy test\nsetsebool httpd_can_network_connect off"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12D-E1",
+              "title": "SELinux booleans, service permissions and network ports lab",
+              "brief": "Review a listener change and a separate outbound access request for the lab service.",
+              "steps": [
+                "Separate bind, inbound filtering and outbound connection evidence.",
+                "Test one reviewed TCP mapping and verify after reboot.",
+                "Measure the temporary boolean’s scope and restore both baselines."
+              ],
+              "checks": [
+                "Prove the listener, paired client outcomes and absence of firewall changes.",
+                "Record the original boolean and local port diff before and after rollback.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Why might a working proxy still violate least privilege?",
+                "What if another service owns the requested port type?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove the listener, paired client outcomes and absence of firewall changes.",
+            "Record the original boolean and local port diff before and after rollback.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A TCP mapping exists for UDP traffic. Explain the mechanism and predict a visible consequence.",
+              "A port lies inside a range. Explain the mechanism and predict a visible consequence.",
+              "A listener binds loopback. Explain the mechanism and predict a visible consequence.",
+              "A process requests name_bind. Explain the mechanism and predict a visible consequence.",
+              "A proxy requests name_connect. Explain the mechanism and predict a visible consequence.",
+              "A boolean affects multiple domains. Explain the mechanism and predict a visible consequence.",
+              "A runtime change is temporary. Explain the mechanism and predict a visible consequence.",
+              "A port entry survives reboot. Explain the mechanism and predict a visible consequence.",
+              "Filtering denies one client. Explain the mechanism and predict a visible consequence.",
+              "The original boolean was on. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A TCP mapping exists for UDP traffic. Build and verify a protocol inventory.",
+              "A port lies inside a range. Build and verify a range lookup.",
+              "A listener binds loopback. Build and verify a socket address table.",
+              "A process requests name_bind. Build and verify an AVC annotation.",
+              "A proxy requests name_connect. Build and verify a backend probe.",
+              "A boolean affects multiple domains. Build and verify a conditional scope report.",
+              "A runtime change is temporary. Build and verify a restart comparison.",
+              "A port entry survives reboot. Build and verify a local customization diff.",
+              "Filtering denies one client. Build and verify a paired reachability table.",
+              "The original boolean was on. Build and verify a baseline record."
+            ],
+            "behavior_debug": [
+              "Only UDP binding fails. Identify two possible causes and distinguish them with a test.",
+              "The exact number is absent from grep. Identify two possible causes and distinguish them with a test.",
+              "Remote access fails despite local success. Identify two possible causes and distinguish them with a test.",
+              "The unit fails before listening. Identify two possible causes and distinguish them with a test.",
+              "Static pages work but proxying fails. Identify two possible causes and distinguish them with a test.",
+              "Another worker gains access. Identify two possible causes and distinguish them with a test.",
+              "Access disappears on reboot. Identify two possible causes and distinguish them with a test.",
+              "The old port remains authorized. Identify two possible causes and distinguish them with a test.",
+              "The listener exists without remote success. Identify two possible causes and distinguish them with a test.",
+              "Rollback breaks an existing proxy. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "A protocol argument is invalid. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Semanage reports an existing mapping. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The address is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The socket is already in use. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The backend refuses connections. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The boolean is unknown. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The saved policy store is read-only. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Deletion specifies the wrong protocol. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The client has no route. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The fixture differs from approved state. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Review lists numbers without transport. Flag the flaw and write a review check.",
+              "The plan overwrites another type. Flag the flaw and write a review check.",
+              "The report omits bind address. Flag the flaw and write a review check.",
+              "The plan opens a firewall first. Flag the flaw and write a review check.",
+              "The plan changes a listener label. Flag the flaw and write a review check.",
+              "Review assumes a single destination. Flag the flaw and write a review check.",
+              "The runbook persists every trial. Flag the flaw and write a review check.",
+              "Cleanup omits local entries. Flag the flaw and write a review check.",
+              "Review conflates firewall and MAC. Flag the flaw and write a review check.",
+              "Cleanup hardcodes off. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A second transport is proposed. Design a reversible procedure with a negative control.",
+              "A conflicting port is requested. Design a reversible procedure with a negative control.",
+              "A private interface replaces loopback. Design a reversible procedure with a negative control.",
+              "A web endpoint changes ports. Design a reversible procedure with a negative control.",
+              "A private backend moves. Design a reversible procedure with a negative control.",
+              "One tenant requests outbound access. Design a reversible procedure with a negative control.",
+              "A trial becomes a permanent request. Design a reversible procedure with a negative control.",
+              "A service is retired. Design a reversible procedure with a negative control.",
+              "A second subnet needs evidence. Design a reversible procedure with a negative control.",
+              "A shared host needs change coordination. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
+          "id": "L12E",
+          "title": "Diagnosing SELinux denials on an enforcing AlmaLinux server",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L12D"
+          ],
+          "objectives": [
+            "Produce a seven-layer evidence table for each independent snapshot.",
+            "Apply and explain one scoped repair per case with a rollback record.",
+            "Reboot and defend access, denial and enforcement evidence."
+          ],
+          "topics": [
+            "AVC correlation",
+            "differential diagnosis",
+            "persistent repair",
+            "reboot defense"
+          ],
+          "tools": [
+            "ausearch",
+            "journalctl",
+            "systemctl",
+            "ss",
+            "namei",
+            "getfacl",
+            "getcap",
+            "matchpathcon",
+            "curl",
+            "firewall-cmd"
+          ],
+          "capstone_connection": "Defend an integrated repair of the capstone service on a nonstandard port and data path.",
+          "teaching": [
+            {
+              "title": "Lab contract after L12D",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Start with the symptom",
+              "body": "The guest supplies a confined web unit, a synthetic public token, a private sibling, an allowed client and a denied client. Record the prepared URL and expected token. An active unit can serve an error. Confirm the actual listener and request from the authorized path. Compare the worker UID and groups, ancestor search, ACL masks, process capabilities, unit sandbox paths, effective zone and application log. These checks distinguish causes and do not prescribe a kernel execution order.",
+              "code": "systemctl status dojo-web.service\nsystemctl cat dojo-web.service\nss -lntp\nnamei -l /srv/dojo/public/index.html\ngetfacl /srv/dojo/public/index.html\ngrep -E \"^(Uid|Groups|CapEff)\" /proc/\"$worker\"/status\nfirewall-cmd --get-active-zones\ncurl --noproxy \"*\" --max-time 3 -i \"$url\""
+            },
+            {
+              "title": "Correlate one request",
+              "body": "Record a time boundary, reproduce once and compare the unit journal with audit records. Group records by audit event serial, then match process, target, permission and path. A stale file denial cannot explain a new socket bind failure. If no matching AVC appears, check audit availability and earlier access checks. Do not manufacture a policy module from unrelated events.",
+              "code": "date -Is\njournalctl -u dojo-web.service --since \"5 minutes ago\"\nausearch -m AVC,USER_AVC -ts recent -i\nausearch -a \"$serial\" -i"
+            },
+            {
+              "title": "Independent fault snapshots",
+              "body": "In A the unit is active and listening on the custom port. The approved client gets a content error despite correct DAC, ACLs and firewall. In B the service fails to bind after a port change. In C the systemd sandbox hides a path with no relevant AVC. For each, compare with the clean guest, identify the first failed operation and use the smallest justified correction from the preceding labs. For C restore the supplied reviewed drop-in, reload the unit manager and restart the service. Keep all other controls intact."
+            },
+            {
+              "title": "Accept or reject",
+              "body": "Reboot the repaired guest and repeat the exact token check from the permitted client, an HTTP denial for the private object and a failed connection from the excluded client. Verify the configured port and worker domain, repeat the audit search and explain any remaining events. Reject any result obtained by relaxing enforcement, making the tree world-writable or widening the firewall."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L12E-E1",
+              "title": "Diagnosing SELinux denials on an enforcing AlmaLinux server lab",
+              "brief": "Defend an integrated repair of the capstone service on a nonstandard port and data path.",
+              "steps": [
+                "Produce a seven-layer evidence table for each independent snapshot.",
+                "Apply and explain one scoped repair per case with a rollback record.",
+                "Reboot and defend access, denial and enforcement evidence."
+              ],
+              "checks": [
+                "Require matching event serials for SELinux diagnoses and a non-SELinux control.",
+                "Verify token content, private denial, excluded client and restored baseline after rollback.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "What evidence would falsify your first hypothesis?",
+                "Why is HTTP success alone insufficient?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Require matching event serials for SELinux diagnoses and a non-SELinux control.",
+            "Verify token content, private denial, excluded client and restored baseline after rollback.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A worker returns HTTP 403. Explain the mechanism and predict a visible consequence.",
+              "No socket appears. Explain the mechanism and predict a visible consequence.",
+              "A stale AVC matches the filename. Explain the mechanism and predict a visible consequence.",
+              "A parent ACL masks search. Explain the mechanism and predict a visible consequence.",
+              "A unit hides a path. Explain the mechanism and predict a visible consequence.",
+              "A worker lacks a required capability. Explain the mechanism and predict a visible consequence.",
+              "The wrong zone receives traffic. Explain the mechanism and predict a visible consequence.",
+              "The application serves stale content. Explain the mechanism and predict a visible consequence.",
+              "A temporary repair vanishes. Explain the mechanism and predict a visible consequence.",
+              "A broad change hides two defects. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A worker returns HTTP 403. Build and verify a status and body comparison.",
+              "No socket appears. Build and verify a startup timeline.",
+              "A stale AVC matches the filename. Build and verify a serial correlation record.",
+              "A parent ACL masks search. Build and verify an ancestor permission table.",
+              "A unit hides a path. Build and verify a sandbox diff.",
+              "A worker lacks a required capability. Build and verify a process credential record.",
+              "The wrong zone receives traffic. Build and verify a source and interface map.",
+              "The application serves stale content. Build and verify a token-based acceptance test.",
+              "A temporary repair vanishes. Build and verify a reboot comparison.",
+              "A broad change hides two defects. Build and verify a one-change experiment."
+            ],
+            "behavior_debug": [
+              "Only the private client sees 403. Identify two possible causes and distinguish them with a test.",
+              "The service repeatedly exits. Identify two possible causes and distinguish them with a test.",
+              "An old denial is blamed for a new failure. Identify two possible causes and distinguish them with a test.",
+              "A correct file label accompanies denial. Identify two possible causes and distinguish them with a test.",
+              "The console sees files the worker cannot. Identify two possible causes and distinguish them with a test.",
+              "Launching from the console succeeds while the unit fails. Compare process capability sets and domain transitions before proposing a fix.",
+              "Only the remote probe fails. Identify two possible causes and distinguish them with a test.",
+              "HTTP 200 contains the wrong token. Identify two possible causes and distinguish them with a test.",
+              "Labels change after restoration. Identify two possible causes and distinguish them with a test.",
+              "The private sibling becomes readable. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "Curl reports an invalid URL. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The unit has a bind denial. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The selected serial does not exist. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The worker cannot traverse a parent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The drop-in is malformed. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The sampled PID has exited. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expected zone is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The configuration parser rejects a path. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "A saved mapping is malformed. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The recovery image fails verification. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "Health accepts any HTTP response. Flag the flaw and write a review check.",
+              "The report assumes packet loss. Flag the flaw and write a review check.",
+              "The report lacks a time boundary. Flag the flaw and write a review check.",
+              "Review inspects only the leaf. Flag the flaw and write a review check.",
+              "The plan removes all hardening. Flag the flaw and write a review check.",
+              "Audit inspects the manager instead. Flag the flaw and write a review check.",
+              "The plan permits every client. Flag the flaw and write a review check.",
+              "Health checks only status. Flag the flaw and write a review check.",
+              "A repair is accepted after one successful live probe. Write a reboot gate that detects missing persistent file or port mappings.",
+              "The report accepts permissive mode. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A custom document root moves. Design a reversible procedure with a negative control.",
+              "A listener changes during rollout. Design a reversible procedure with a negative control.",
+              "Two services share a filename. Design a reversible procedure with a negative control.",
+              "A new group owns the parent. Design a reversible procedure with a negative control.",
+              "A new release changes working directory. Design a reversible procedure with a negative control.",
+              "A worker model changes. Design a reversible procedure with a negative control.",
+              "A second link is attached. Design a reversible procedure with a negative control.",
+              "A release changes its data root. Design a reversible procedure with a negative control.",
+              "A fresh guest repeats the incident. Design a reversible procedure with a negative control.",
+              "An incident handoff requires independent reproduction. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
           "id": "L13",
           "title": "Backup scope, verified restore drills, and measured recovery objectives",
           "duration": "120-180 minutes",
           "prerequisites": [
-            "L12A"
+            "L12E"
           ],
           "objectives": [
             "Classify every path under the dojo-svc root as irreplaceable, derived or reproducible in a scope file that names the source each would come from if lost, and refute at least one reproducible claim with evidence rather than accepting it.",

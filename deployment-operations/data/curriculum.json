@@ -5,7 +5,7 @@
     "title": "Deployment Operations Dojo",
     "short_title": "deployment-operations",
     "description": "Operate and defend the complete production-shaped deployment",
-    "scope": "observability, SLI and SLO design, dependency degradation, capacity, incidents, coordinated disaster recovery, loss-of-control recovery, and final defense",
+    "scope": "observability, SLI and SLO design, dependency degradation, capacity, incidents, coordinated disaster recovery, loss-of-control recovery, and final defense. Release validation and recovery on SELinux-enforcing AlmaLinux.",
     "entry_requirements": [
       "Experienced software engineer",
       "Local shell and synthetic fixtures"
@@ -1683,7 +1683,7 @@
       "id": "P2",
       "title": "Incident practice",
       "outcome": "Respond to and learn from incidents.",
-      "gate": "A local incident is detected, contained, explained, and followed up.",
+      "gate": "A local incident is detected, contained, explained, and followed up. Rehearse rollback and a verified release on an enforcing guest within the recovery budget.",
       "lessons": [
         {
           "id": "L08",
@@ -2249,11 +2249,180 @@
           }
         },
         {
+          "id": "L09B",
+          "title": "Deploying and maintaining services on SELinux-enforcing AlmaLinux",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L09A"
+          ],
+          "objectives": [
+            "Set release health thresholds and reserve measured rollback time.",
+            "Reproduce the failed cutover, correlate evidence and restore blue.",
+            "Repair staging, redeploy and verify enforcing health after reboot."
+          ],
+          "topics": [
+            "release preflight",
+            "policy drift",
+            "health gates",
+            "rollback"
+          ],
+          "tools": [
+            "getenforce",
+            "ls",
+            "matchpathcon",
+            "restorecon",
+            "semanage",
+            "systemctl",
+            "curl",
+            "ausearch"
+          ],
+          "capstone_connection": "Rehearse a release and a rollback whose health gates include confinement and data integrity.",
+          "teaching": [
+            {
+              "title": "Lab contract after L09A",
+              "body": "Use the supplied disposable guest and synthetic fixtures only. Verify the console, isolated topology, approved inventory and recovery image before making changes. Stop on unexpected disks, identities, repositories or external paths. Record the guest release, tool versions, baseline and exit statuses. Use the administrator console only for approved changes. Preserve sanitized evidence outside the guest, restore the baseline and verify teardown."
+            },
+            {
+              "title": "Enforcement is a gate",
+              "body": "Use the prepared AlmaLinux guest with SELinux enforcing. Verify getenforce before and after each trial and after reboot. Stop if global or relevant domain enforcement is absent. Never disable labeling, switch to permissive or broaden unrelated access. Compare one intended operation with a neighboring operation that must remain denied.",
+              "code": "getenforce\nsestatus\nsemanage permissive -l"
+            },
+            {
+              "title": "Inventory the release boundary",
+              "body": "The supplied guest has two local releases, a confined HTTP worker, fixed port, private sibling and synthetic datastore. SELinux applies mandatory rules in addition to ordinary permissions. Compare the worker domain and file types, expected pathname labels, local port assignments and conditional settings. A running unit is not proof of a healthy release. Save the previous release ID, data count, expected token, outage budget and restore time.",
+              "code": "ps -eZ | grep httpd\nls -Zd /srv/dojo/releases/*\nmatchpathcon -V /srv/dojo/releases/green/index.html\nsemanage port -l -C\nsemanage boolean -l -C"
+            },
+            {
+              "title": "Rehearse a bad release",
+              "body": "The supplied local release controller switches between blue and green and restarts the fixture unit. Verify the prepared controller path before use. Green includes a same-filesystem move that retained its staging label. The worker’s AVC event identifies the process context, target context, class and denied permission. Match it to the failed request. Stop the rollout on wrong content, unexpected private access or insufficient remaining recovery time.",
+              "code": "\"$controller\" activate green\ncurl --noproxy \"*\" --max-time 3 -i \"$public_url\"\ncurl --noproxy \"*\" --max-time 3 -i \"$private_url\"\nausearch -m AVC -ts recent -i\n\"$controller\" activate blue"
+            },
+            {
+              "title": "Repair staging and verify convergence",
+              "body": "First verify blue serves the correct token and preserves the data count. The fixture includes an approved permanent file mapping. Compare expected and current labels before applying restorecon, which restores the policy default. Stop if the preview reaches outside green or the expected type is wrong. Retry green, reboot, and repeat both probes and policy diff. A release switch alone cannot undo a persistent policy edit or database mutation.",
+              "code": "restorecon -nRv /srv/dojo/releases/green\nrestorecon -Rv /srv/dojo/releases/green\nmatchpathcon -V /srv/dojo/releases/green/index.html"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L09B-E1",
+              "title": "Deploying and maintaining services on SELinux-enforcing AlmaLinux lab",
+              "brief": "Rehearse a release and a rollback whose health gates include confinement and data integrity.",
+              "steps": [
+                "Set release health thresholds and reserve measured rollback time.",
+                "Reproduce the failed cutover, correlate evidence and restore blue.",
+                "Repair staging, redeploy and verify enforcing health after reboot."
+              ],
+              "checks": [
+                "Record both release tokens, denied private probe, data counts and elapsed recovery.",
+                "Show unchanged policy scope and a repeatable preflight that catches the original fault.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Which state survives a release pointer change?",
+                "What would cause you to halt before attempting repair?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Record both release tokens, denied private probe, data counts and elapsed recovery.",
+            "Show unchanged policy scope and a repeatable preflight that catches the original fault.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "A staging label survives a move. Explain the mechanism and predict a visible consequence.",
+              "The worker domain changes. Explain the mechanism and predict a visible consequence.",
+              "The new port is unapproved. Explain the mechanism and predict a visible consequence.",
+              "A boolean differs from baseline. Explain the mechanism and predict a visible consequence.",
+              "HTTP 200 returns blue content. Explain the mechanism and predict a visible consequence.",
+              "A private sibling becomes readable. Explain the mechanism and predict a visible consequence.",
+              "A reboot reapplies saved state. Explain the mechanism and predict a visible consequence.",
+              "Rollback leaves new rows. Explain the mechanism and predict a visible consequence.",
+              "The remaining budget equals restore time. Explain the mechanism and predict a visible consequence.",
+              "Audit events overlap releases. Explain the mechanism and predict a visible consequence."
+            ],
+            "implementation": [
+              "A staging label survives a move. Build and verify a label preflight.",
+              "The worker domain changes. Build and verify a domain comparison.",
+              "The new port is unapproved. Build and verify a local port diff.",
+              "A boolean differs from baseline. Build and verify a conditional inventory.",
+              "HTTP 200 returns blue content. Build and verify a token probe.",
+              "A private sibling becomes readable. Build and verify a denial probe.",
+              "A reboot reapplies saved state. Build and verify a postboot probe.",
+              "Rollback leaves new rows. Build and verify a consistency record.",
+              "The remaining budget equals restore time. Build and verify an abort timeline.",
+              "Audit events overlap releases. Build and verify a correlated event record."
+            ],
+            "behavior_debug": [
+              "Green returns forbidden. Identify two possible causes and distinguish them with a test.",
+              "Manual probes pass alone. Identify two possible causes and distinguish them with a test.",
+              "Green never listens. Identify two possible causes and distinguish them with a test.",
+              "An unrelated worker gains access. Identify two possible causes and distinguish them with a test.",
+              "Green activation appears successful. Identify two possible causes and distinguish them with a test.",
+              "Public health passes during exposure. Identify two possible causes and distinguish them with a test.",
+              "A repair disappears on restart. Identify two possible causes and distinguish them with a test.",
+              "Blue serves an unexpected count. Identify two possible causes and distinguish them with a test.",
+              "A retry consumes recovery reserve. Identify two possible causes and distinguish them with a test.",
+              "A stale denial misleads triage. Identify two possible causes and distinguish them with a test."
+            ],
+            "execution_repair": [
+              "The target has no expected mapping. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The service fails to start. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The requested port is occupied. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The expected boolean is missing. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The controller returns nonzero. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The negative fixture is absent. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The console fails its preflight. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The snapshot is unavailable. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "The controller times out. Interpret the failure and demonstrate a safe repair or stop decision.",
+              "Audit access fails. Interpret the failure and demonstrate a safe repair or stop decision."
+            ],
+            "static_analysis": [
+              "The plan relabels the entire host. Flag the flaw and write a review check.",
+              "Approval checks only active state. Flag the flaw and write a review check.",
+              "Review widens the firewall blindly. Flag the flaw and write a review check.",
+              "Rollback ignores policy drift. Flag the flaw and write a review check.",
+              "Health ignores release identity. Flag the flaw and write a review check.",
+              "The rollout lacks a privacy gate. Flag the flaw and write a review check.",
+              "Acceptance skips reboot. Flag the flaw and write a review check.",
+              "Review assumes data rollback is automatic. Flag the flaw and write a review check.",
+              "The plan lacks a stop threshold. Flag the flaw and write a review check.",
+              "The incident record lacks timestamps. Flag the flaw and write a review check."
+            ],
+            "application": [
+              "A release switches staging directories. Design a reversible procedure with a negative control.",
+              "A new unit replaces the launcher. Design a reversible procedure with a negative control.",
+              "A release proposes a port migration. Design a reversible procedure with a negative control.",
+              "A shared guest hosts two services. Design a reversible procedure with a negative control.",
+              "A cache masks a failed cutover. Design a reversible procedure with a negative control.",
+              "A release adds private exports. Design a reversible procedure with a negative control.",
+              "A maintenance reboot follows deployment. Design a reversible procedure with a negative control.",
+              "The release includes a data conversion. Design a reversible procedure with a negative control.",
+              "The maintenance window contracts. Design a reversible procedure with a negative control.",
+              "Another operator takes over mid-release. Design a reversible procedure with a negative control."
+            ]
+          }
+        },
+        {
           "id": "L10",
           "title": "Incident roles and communications",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L09A"
+            "L09B"
           ],
           "objectives": [
             "Explain the mental model and limits of Incident roles and communications",
