@@ -46,6 +46,13 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "L03A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "L04": {
       "status": "locked",
       "attempts": 0,

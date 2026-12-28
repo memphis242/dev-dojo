@@ -984,9 +984,9 @@
     },
     {
       "id": "P1",
-      "title": "Virtualization as disposable lab substrate",
-      "outcome": "Own a disposable guest you can create from a verified image, isolate, reach over a private network, snapshot, restore, and destroy on demand.",
-      "gate": "Stand up a guest from a checksum-verified image, prove which boundary its isolation actually provides, reach it without exposing it beyond the host, restore it from a snapshot, and destroy every disk, interface, and record it created.",
+      "title": "Disposable guests and Linux privilege administration",
+      "outcome": "Own a disposable guest you can create from a verified image, isolate, reach over a private network, snapshot, restore, and destroy on demand. Provision operators, test delegated access and revoke it safely.",
+      "gate": "Stand up a guest from a checksum-verified image, prove which boundary its isolation actually provides, reach it without exposing it beyond the host, restore it from a snapshot, and destroy every disk, interface, and record it created. In an isolated guest, defend the three-role access matrix and prove offboarding preserves the other roles.",
       "lessons": [
         {
           "id": "L04",
@@ -1866,6 +1866,687 @@
               "Design an experiment that measures how long a restore actually takes on your own lab hardware, and explain why the measured number matters more than the one written in a runbook."
             ]
           }
+        },
+        {
+          "id": "L07A",
+          "title": "User account provisioning and lifecycle administration",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Provision a separate labtech identity with an approved end date.",
+            "Test first login, forced password change and home isolation against the supplied peer.",
+            "Compare password lock with full departure and preserve the UID inventory."
+          ],
+          "topics": [
+            "local identities",
+            "login policy",
+            "password aging",
+            "session revocation",
+            "UID ownership"
+          ],
+          "tools": [
+            "getent",
+            "useradd",
+            "id",
+            "stat",
+            "passwd",
+            "chage",
+            "loginctl",
+            "pgrep",
+            "find"
+          ],
+          "capstone_connection": "Write the single-host operator onboarding and departure record for a temporary technician.",
+          "teaching": [
+            {
+              "title": "Work from a recovery console",
+              "body": "Use only the prepared, disconnected Linux guest after L07. Verify its identity, local account database, synthetic data and tested snapshot. Keep a separate administrator console open. Stop on unexpected identities or pre-existing grants. Run administrative examples there as root and user tests in separate fresh logins. Record commands, exit status and sanitized evidence without credentials. Each lesson starts from its own prepared snapshot. Restore, compare and destroy the guest after grading evidence is saved."
+            },
+            {
+              "title": "Reserve an identity before provisioning",
+              "body": "After L07, use getent to check the configured identity sources. An unavailable directory is a stop condition. Inspect local defaults and confirm a unique name, an unused home and a valid shell. The kernel records numeric ownership. Reusing an old UID can grant access to abandoned files. In this local-only image, create a private primary group and home, inspect the result, then set a synthetic password interactively. Never put passwords in shell history.",
+              "code": "getent passwd trainee\ngetent group trainee\nuseradd -D\n# Only after confirming absence\nuseradd -m -U -s /bin/bash trainee\nid trainee\nstat -c \"%u %g %a\" /home/trainee\npasswd trainee"
+            },
+            {
+              "title": "Separate aging from account expiration",
+              "body": "passwd -S reports password status. chage -l shows aging and account expiry. A maximum password age limits one credential. An account expiry date ends access through login paths that enforce it. Use the approved future lab date in YYYY-MM-DD form. Setting the last change to day zero forces a change at the next supported login. Test through the supplied console login, since root switching identity bypasses normal authentication.",
+              "code": "passwd -S trainee\nchage -M 90 trainee\nchage -E \"$approved_end\" trainee\nchage -l trainee\nchage -d 0 trainee"
+            },
+            {
+              "title": "Offboard in stages",
+              "body": "Locking the password leaves existing sessions and potentially other credentials usable. In this local PAM and systemd-logind fixture, expire the account, revoke any issued keys and scheduled access through their owners, then terminate only the named test user after work is saved. Check the old session, try a fresh login and inventory remaining processes and files. Preserve required data and ownership records before considering deletion. Restore the snapshot for recovery.",
+              "code": "passwd -l trainee\nchage -E 1 trainee\nloginctl user-status trainee\nloginctl terminate-user trainee\npgrep -u trainee\nfind /home /srv -xdev -uid \"$(id -u trainee)\" -print"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07A-E1",
+              "title": "User account provisioning and lifecycle administration lab",
+              "brief": "Write the single-host operator onboarding and departure record for a temporary technician.",
+              "steps": [
+                "Provision a separate labtech identity with an approved end date.",
+                "Test first login, forced password change and home isolation against the supplied peer.",
+                "Compare password lock with full departure and preserve the UID inventory."
+              ],
+              "checks": [
+                "Show name resolution, ownership, aging and actual console outcomes.",
+                "Prove denial of fresh login and termination of the old session without losing the peer console.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Which evidence survives deletion of a name?",
+                "Why is root switching users a poor login test?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show name resolution, ownership, aging and actual console outcomes.",
+            "Prove denial of fresh login and termination of the old session without losing the peer console.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. Two names resolve to UID 1200.",
+              "Explain and predict the observable result for this case. A password expires before the account.",
+              "Explain and predict the observable result for this case. A locked password coexists with an open terminal.",
+              "Explain and predict the observable result for this case. The home exists before creation.",
+              "Explain and predict the observable result for this case. A shell is set to nologin.",
+              "Explain and predict the observable result for this case. An account has no home.",
+              "Explain and predict the observable result for this case. A named owner disappears from getent.",
+              "Explain and predict the observable result for this case. An SSH key remains issued after password lock.",
+              "Explain and predict the observable result for this case. A service account owns persistent data.",
+              "Explain and predict the observable result for this case. A forced password change meets a noninteractive client."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Record account defaults.",
+              "Produce a lab artifact and show how to verify it for this case. Check for a duplicate UID.",
+              "Produce a lab artifact and show how to verify it for this case. Create a private home.",
+              "Produce a lab artifact and show how to verify it for this case. Verify the primary group.",
+              "Produce a lab artifact and show how to verify it for this case. Set an approved expiry date.",
+              "Produce a lab artifact and show how to verify it for this case. Require a first-login change.",
+              "Produce a lab artifact and show how to verify it for this case. Capture sanitized aging evidence.",
+              "Produce a lab artifact and show how to verify it for this case. Inventory active sessions.",
+              "Produce a lab artifact and show how to verify it for this case. List files by numeric UID.",
+              "Produce a lab artifact and show how to verify it for this case. Write a departure checklist."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Login succeeds but starts in /.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A previous session still writes after lock.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A fresh login reports account expired.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A home resolves to another UID.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A password change repeats at login.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A service loses access after UID reassignment.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A peer reads a private home.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A shell exits immediately.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A scheduled job survives logout.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Local and directory lookups disagree."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. useradd reports name already exists.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Private group creation collides with a group.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Home creation fails on a full disk.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Invalid date supplied to chage.",
+              "Repair the failed operation and demonstrate a safe retry for this case. Requested shell is absent.",
+              "Repair the failed operation and demonstrate a safe retry for this case. passwd reports an authentication token error on a read-only image.",
+              "Repair the failed operation and demonstrate a safe retry for this case. loginctl cannot find the supplied session.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A provisioning script supplies an empty username.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A home parent is missing.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A requested UID is already in use."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Script logs a password.",
+              "Review the flawed change record and write a check that catches the defect for this case. Checklist omits home ownership.",
+              "Review the flawed change record and write a check that catches the defect for this case. Runbook equates lock with logout.",
+              "Review the flawed change record and write a check that catches the defect for this case. Approval lacks an end date.",
+              "Review the flawed change record and write a check that catches the defect for this case. UID reuse has no file audit.",
+              "Review the flawed change record and write a check that catches the defect for this case. Deletion precedes data retention.",
+              "Review the flawed change record and write a check that catches the defect for this case. Script ignores directory lookup errors.",
+              "Review the flawed change record and write a check that catches the defect for this case. Login test uses only root su.",
+              "Review the flawed change record and write a check that catches the defect for this case. Offboarding overlooks scheduled tasks.",
+              "Review the flawed change record and write a check that catches the defect for this case. Audit exports shadow hashes."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Onboard a visiting technician.",
+              "Design a reversible change with positive and negative evidence for this case. Extend a contractor by one week.",
+              "Design a reversible change with positive and negative evidence for this case. Suspend a user during leave.",
+              "Design a reversible change with positive and negative evidence for this case. Recover a mistyped expiry.",
+              "Design a reversible change with positive and negative evidence for this case. Transfer ownership of archived results.",
+              "Design a reversible change with positive and negative evidence for this case. Separate a daemon from a human login.",
+              "Design a reversible change with positive and negative evidence for this case. Handle a returning employee with abandoned files.",
+              "Design a reversible change with positive and negative evidence for this case. Migrate an operator to a replacement guest.",
+              "Design a reversible change with positive and negative evidence for this case. Retire a shared test identity.",
+              "Design a reversible change with positive and negative evidence for this case. Revoke access during a running experiment."
+            ]
+          }
+        },
+        {
+          "id": "L07B",
+          "title": "Group administration and shared laboratory results",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07A"
+          ],
+          "objectives": [
+            "Build /srv/results from the role requirements and verify unrelated memberships survive.",
+            "Test read, append, create, rename and delete on existing and new synthetic files.",
+            "Revoke the reader role and demonstrate the difference between old and fresh credentials."
+          ],
+          "topics": [
+            "supplementary groups",
+            "setgid directories",
+            "default ACLs",
+            "effective permissions",
+            "revocation"
+          ],
+          "tools": [
+            "groupadd",
+            "usermod",
+            "gpasswd",
+            "id",
+            "getent",
+            "install",
+            "namei",
+            "setfacl",
+            "getfacl"
+          ],
+          "capstone_connection": "Build the results directory used by the technician, operator and ordinary user in the host assessment.",
+          "teaching": [
+            {
+              "title": "Work from a recovery console",
+              "body": "Use only the prepared, disconnected Linux guest after L07. Verify its identity, local account database, synthetic data and tested snapshot. Keep a separate administrator console open. Stop on unexpected identities or pre-existing grants. Run administrative examples there as root and user tests in separate fresh logins. Record commands, exit status and sanitized evidence without credentials. Each lesson starts from its own prepared snapshot. Restore, compare and destroy the guest after grading evidence is saved."
+            },
+            {
+              "title": "Roles and running processes",
+              "body": "After L07A the fixture supplies alice, bob and charlie. Use separate writer and reader groups. -aG appends supplementary memberships. Omitting -a replaces that list. Compare id alice from the console with id inside an already running Alice shell. The former looks up current membership while the latter shows process credentials. Start a fresh login before testing.",
+              "code": "groupadd labwriters\ngroupadd labreaders\nusermod -aG labwriters alice\nusermod -aG labreaders bob\ngetent group labwriters"
+            },
+            {
+              "title": "Build a scratch directory first",
+              "body": "Use the empty /srv/trial fixture path. Mode 2770 sets group inheritance and gives the owning group directory write and search. The reader ACL permits listing and traversal. A default ACL seeds new children. The requested creation mode still bounds inherited permissions, so a program requesting 0600 can defeat collaboration. Existing files and files moved in by rename keep their own ACLs. Inspect the mask and effective entries.",
+              "code": "install -d -o root -g labwriters -m 2770 /srv/trial\nsetfacl -m g:labreaders:r-x /srv/trial\nsetfacl -d -m u::rwx,g::rwx,g:labreaders:r-x,m::rwx,o::--- /srv/trial\ngetfacl /srv/trial"
+            },
+            {
+              "title": "Prove the boundary as each person",
+              "body": "Alice creates a synthetic result with ordinary shell redirection. Bob should read it but fail to append or rename it. Charlie should fail to traverse the directory. Use disposable copies for destructive tests. Directory write and search govern removal. A read-only file alone cannot prevent unlinking. Remove Bob from the reader group, compare an old and a fresh session, then close stale sessions. Check direct ACL entries and ownership separately.",
+              "code": "gpasswd -d bob labreaders\nid bob\nnamei -l /srv/trial/result\ngetfacl /srv/trial/result"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07B-E1",
+              "title": "Group administration and shared laboratory results lab",
+              "brief": "Build the results directory used by the technician, operator and ordinary user in the host assessment.",
+              "steps": [
+                "Build /srv/results from the role requirements and verify unrelated memberships survive.",
+                "Test read, append, create, rename and delete on existing and new synthetic files.",
+                "Revoke the reader role and demonstrate the difference between old and fresh credentials."
+              ],
+              "checks": [
+                "Submit a three-user operation matrix with actual exit codes.",
+                "Explain one inherited ACL failure using creation mode and mask evidence.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Why could a reader delete a read-only file?",
+                "What access can survive removal from a group?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Submit a three-user operation matrix with actual exit codes.",
+            "Explain one inherited ACL failure using creation mode and mask evidence.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. A group is removed during a session.",
+              "Explain and predict the observable result for this case. A file is renamed into a setgid directory.",
+              "Explain and predict the observable result for this case. A default ACL meets mode 0600.",
+              "Explain and predict the observable result for this case. The ACL mask is read-only.",
+              "Explain and predict the observable result for this case. A directory grants read without search.",
+              "Explain and predict the observable result for this case. A writer removes a read-only child.",
+              "Explain and predict the observable result for this case. Two supplementary groups match.",
+              "Explain and predict the observable result for this case. An owner entry denies a group member.",
+              "Explain and predict the observable result for this case. A parent lacks traversal.",
+              "Explain and predict the observable result for this case. A child inherits the directory group."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Create reader and writer groups.",
+              "Produce a lab artifact and show how to verify it for this case. Append a role without losing groups.",
+              "Produce a lab artifact and show how to verify it for this case. Inventory primary memberships.",
+              "Produce a lab artifact and show how to verify it for this case. Build a setgid directory.",
+              "Produce a lab artifact and show how to verify it for this case. Add a named reader ACL.",
+              "Produce a lab artifact and show how to verify it for this case. Set a default ACL.",
+              "Produce a lab artifact and show how to verify it for this case. Audit effective permissions.",
+              "Produce a lab artifact and show how to verify it for this case. Compare two login sessions.",
+              "Produce a lab artifact and show how to verify it for this case. Revoke one reader.",
+              "Produce a lab artifact and show how to verify it for this case. Test removal using a disposable copy."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Only older files are unreadable.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Only imported files have wrong ownership.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Bob can rename results.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Charlie can list filenames.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Alice loses a previous group.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A removed reader still has a live shell.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. New reports use mode 0600.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. chmod reduces ACL effectiveness.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A nested directory blocks writers.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A direct ACL survives group removal."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. groupadd reports duplicate name.",
+              "Repair the failed operation and demonstrate a safe retry for this case. usermod names a missing group.",
+              "Repair the failed operation and demonstrate a safe retry for this case. setfacl reports unsupported filesystem.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A named ACL references an unknown user.",
+              "Repair the failed operation and demonstrate a safe retry for this case. getfacl receives a missing path.",
+              "Repair the failed operation and demonstrate a safe retry for this case. gpasswd cannot remove a primary membership.",
+              "Repair the failed operation and demonstrate a safe retry for this case. install targets a read-only mount.",
+              "Repair the failed operation and demonstrate a safe retry for this case. chgrp reports operation not permitted.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A default ACL is applied to a regular file.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A parent directory blocks traversal."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Provisioner omits -a.",
+              "Review the flawed change record and write a check that catches the defect for this case. Directory mode is 0777.",
+              "Review the flawed change record and write a check that catches the defect for this case. Review ignores ACL masks.",
+              "Review the flawed change record and write a check that catches the defect for this case. Audit samples only existing files.",
+              "Review the flawed change record and write a check that catches the defect for this case. Test runs as root.",
+              "Review the flawed change record and write a check that catches the defect for this case. Role list omits primary groups.",
+              "Review the flawed change record and write a check that catches the defect for this case. Cleanup changes unrelated memberships.",
+              "Review the flawed change record and write a check that catches the defect for this case. Import preserves a permissive ACL.",
+              "Review the flawed change record and write a check that catches the defect for this case. Plan uses recursive chmod blindly.",
+              "Review the flawed change record and write a check that catches the defect for this case. Revocation skips open descriptors."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Separate report producers and reviewers.",
+              "Design a reversible change with positive and negative evidence for this case. Add a temporary auditor.",
+              "Design a reversible change with positive and negative evidence for this case. Rotate a technician to read-only.",
+              "Design a reversible change with positive and negative evidence for this case. Admit a second writer.",
+              "Design a reversible change with positive and negative evidence for this case. Import a private archive.",
+              "Design a reversible change with positive and negative evidence for this case. Handle a restrictive report generator.",
+              "Design a reversible change with positive and negative evidence for this case. Split two research teams.",
+              "Design a reversible change with positive and negative evidence for this case. Create a nested daily report folder.",
+              "Design a reversible change with positive and negative evidence for this case. Revoke a contractor mid-session.",
+              "Design a reversible change with positive and negative evidence for this case. Move results to an ACL-capable filesystem."
+            ]
+          }
+        },
+        {
+          "id": "L07C",
+          "title": "sudo, sudoers and delegated administrative authority",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07B"
+          ],
+          "objectives": [
+            "Audit the supplied lab.service dependency paths and create a labops role for Bob.",
+            "Delegate only its exact restart and compare Bob, Alice and Charlie against the harmless trial unit and an unapproved verb.",
+            "Withdraw the rule and verify the restart is no longer authorized."
+          ],
+          "topics": [
+            "run-as identity",
+            "argument matching",
+            "policy validation",
+            "trusted inputs",
+            "audit and revocation"
+          ],
+          "tools": [
+            "sudo",
+            "visudo",
+            "systemctl",
+            "journalctl",
+            "namei",
+            "stat"
+          ],
+          "capstone_connection": "Delegate one restart operation while keeping the rest of the host outside the operator role.",
+          "teaching": [
+            {
+              "title": "Work from a recovery console",
+              "body": "Use only the prepared, disconnected Linux guest after L07. Verify its identity, local account database, synthetic data and tested snapshot. Keep a separate administrator console open. Stop on unexpected identities or pre-existing grants. Run administrative examples there as root and user tests in separate fresh logins. Record commands, exit status and sanitized evidence without credentials. Each lesson starts from its own prepared snapshot. Restore, compare and destroy the guest after grading evidence is saved."
+            },
+            {
+              "title": "Define one administrative action",
+              "body": "After L07B, use the prepared guest with sudo and two harmless systemd test services. A unit describes a managed service. Restart stops and starts it, interrupting work. The administrator supplies a maintenance window. Confirm the executable path, inspect the unit including drop-ins and follow every referenced program, configuration and writable parent. Stop if the operator controls a privileged input. Unit authoring comes in L08.",
+              "code": "command -v systemctl\nsystemctl cat trial.service\nsystemctl show trial.service -p User -p ExecStart -p FragmentPath\nnamei -l /usr/bin/systemctl\nsudo -l -U bob"
+            },
+            {
+              "title": "Read a complete policy line",
+              "body": "In the prepared image /etc/sudoers includes /etc/sudoers.d. Use visudo -f /etc/sudoers.d/dojo-trial from the root console. The leading percent selects a group, ALL in the host field matches every host loading this file, and (root) selects the target user. The full command includes literal arguments. Omitting arguments in sudoers normally permits arbitrary arguments. Avoid wildcards, editors, shells and arbitrary file inputs. Keep normal authentication enabled.",
+              "code": "%labops ALL=(root) /usr/bin/systemctl restart trial.service"
+            },
+            {
+              "title": "Test effective rights",
+              "body": "Confirm root ownership and mode 0440 on the drop-in. Validate the whole policy before testing. A passing parser cannot tell whether another grant is broader. List effective permissions as administrator. From a fresh operator terminal, clear cached authentication with sudo -k, inspect sudo -l and execute the approved command. Check the service invocation ID before and after. Use sudo -l with the proposed commands for denied cases before attempting only harmless fixture actions. Distinguish an authentication error from a policy denial.",
+              "code": "visudo -c\nstat -c \"%U %G %a\" /etc/sudoers.d/dojo-trial\nsudo -l -U bob\nsystemctl show trial.service -p InvocationID\n# As Bob\nsudo -k\nsudo -l\nsudo /usr/bin/systemctl restart trial.service"
+            },
+            {
+              "title": "Withdraw the grant",
+              "body": "A filename containing a dot may be skipped by the included directory. If syntax passes but the rule is absent, inspect include handling, the login groups and the command path. Use visudo to remove the trial line, revalidate, and retest. In the fixture journal, correlate the invoking user, target and command with the service event. Keep the recovery console until rollback succeeds.",
+              "code": "journalctl -t sudo\njournalctl -u trial.service"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07C-E1",
+              "title": "sudo, sudoers and delegated administrative authority lab",
+              "brief": "Delegate one restart operation while keeping the rest of the host outside the operator role.",
+              "steps": [
+                "Audit the supplied lab.service dependency paths and create a labops role for Bob.",
+                "Delegate only its exact restart and compare Bob, Alice and Charlie against the harmless trial unit and an unapproved verb.",
+                "Withdraw the rule and verify the restart is no longer authorized."
+              ],
+              "checks": [
+                "Include full-policy validation, ownership, effective listings and a successful invocation ID change.",
+                "Correlate policy denials and rollback with sanitized logs.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Which writable dependency would invalidate your decision?",
+                "Why can syntax pass while the intended grant is missing?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Include full-policy validation, ownership, effective listings and a successful invocation ID change.",
+            "Correlate policy denials and rollback with sanitized logs.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. Host ALL appears before the run-as field.",
+              "Explain and predict the observable result for this case. A command path has no arguments in policy.",
+              "Explain and predict the observable result for this case. A group name lacks its percent prefix.",
+              "Explain and predict the observable result for this case. A cached credential remains valid.",
+              "Explain and predict the observable result for this case. Another included file grants all commands.",
+              "Explain and predict the observable result for this case. The service reads operator-writable configuration.",
+              "Explain and predict the observable result for this case. A rule specifies a different target user.",
+              "Explain and predict the observable result for this case. A filename ends in .conf.",
+              "Explain and predict the observable result for this case. The requested verb differs.",
+              "Explain and predict the observable result for this case. A unit gains a drop-in."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Inventory effective grants.",
+              "Produce a lab artifact and show how to verify it for this case. Resolve the systemctl path.",
+              "Produce a lab artifact and show how to verify it for this case. Inspect unit dependencies.",
+              "Produce a lab artifact and show how to verify it for this case. Check parent ownership.",
+              "Produce a lab artifact and show how to verify it for this case. Draft an exact restart policy.",
+              "Produce a lab artifact and show how to verify it for this case. Validate the whole policy.",
+              "Produce a lab artifact and show how to verify it for this case. Record a fresh authentication.",
+              "Produce a lab artifact and show how to verify it for this case. Compare invocation IDs.",
+              "Produce a lab artifact and show how to verify it for this case. Correlate a denial with logs.",
+              "Produce a lab artifact and show how to verify it for this case. Remove the trial grant."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Only a new login can restart.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A second unit is unexpectedly permitted.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Validation passes but Bob lacks access.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A restart succeeds without a new password prompt.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The unit fails after authorization.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The invocation ID stays unchanged.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A peer inherits the role.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. An old broad grant survives rollback.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The journal records a different target.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A copied policy works on only one image."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. visudo reports an unmatched parenthesis.",
+              "Repair the failed operation and demonstrate a safe retry for this case. sudoers drop-in has unsafe permissions.",
+              "Repair the failed operation and demonstrate a safe retry for this case. visudo reports a busy file.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The included directory is absent.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The command path is wrong.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The user is missing from labops.",
+              "Repair the failed operation and demonstrate a safe retry for this case. sudo requires a terminal for authentication.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The fixture unit is missing.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The test unit fails its startup check.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A referenced group is misspelled."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Policy uses systemctl with wildcard arguments.",
+              "Review the flawed change record and write a check that catches the defect for this case. Script ignores visudo failure.",
+              "Review the flawed change record and write a check that catches the defect for this case. Rule allows an interactive editor.",
+              "Review the flawed change record and write a check that catches the defect for this case. Reviewer checks only the new file.",
+              "Review the flawed change record and write a check that catches the defect for this case. Service binary parent is writable.",
+              "Review the flawed change record and write a check that catches the defect for this case. Runbook requires passwordless access without justification.",
+              "Review the flawed change record and write a check that catches the defect for this case. Negative test fails only at authentication.",
+              "Review the flawed change record and write a check that catches the defect for this case. Audit lacks the invoking identity.",
+              "Review the flawed change record and write a check that catches the defect for this case. Policy is copied to every host.",
+              "Review the flawed change record and write a check that catches the defect for this case. Rollback removes another team’s file."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Delegate a single restart during maintenance.",
+              "Design a reversible change with positive and negative evidence for this case. Rotate an on-call operator.",
+              "Design a reversible change with positive and negative evidence for this case. Suspend service control during an incident.",
+              "Design a reversible change with positive and negative evidence for this case. Handle a renamed unit.",
+              "Design a reversible change with positive and negative evidence for this case. Review an operator-editable environment file.",
+              "Design a reversible change with positive and negative evidence for this case. Split restart and status duties.",
+              "Design a reversible change with positive and negative evidence for this case. Migrate to a different binary path.",
+              "Design a reversible change with positive and negative evidence for this case. Retire a legacy broad role.",
+              "Design a reversible change with positive and negative evidence for this case. Audit a temporary vendor request.",
+              "Design a reversible change with positive and negative evidence for this case. Withdraw access after a failed rollout."
+            ]
+          }
+        },
+        {
+          "id": "L07D",
+          "title": "Linux capabilities and privilege separation",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07C"
+          ],
+          "objectives": [
+            "Demonstrate a reversible file capability on the credential reporter.",
+            "Build and test all 21 cells of the laboratory access matrix.",
+            "Offboard Alice, retain results and retest both remaining roles."
+          ],
+          "topics": [
+            "file capabilities",
+            "process credentials",
+            "helper isolation",
+            "role verification",
+            "offboarding"
+          ],
+          "tools": [
+            "getcap",
+            "setcap",
+            "capsh",
+            "namei",
+            "dumpcap",
+            "capinfos",
+            "sudo",
+            "loginctl"
+          ],
+          "capstone_connection": "Defend the complete access matrix on a single isolated lab guest and then offboard its technician.",
+          "teaching": [
+            {
+              "title": "Work from a recovery console",
+              "body": "Use only the prepared, disconnected Linux guest after L07. Verify its identity, local account database, synthetic data and tested snapshot. Keep a separate administrator console open. Stop on unexpected identities or pre-existing grants. Run administrative examples there as root and user tests in separate fresh logins. Record commands, exit status and sanitized evidence without credentials. Each lesson starts from its own prepared snapshot. Restore, compare and destroy the guest after grading evidence is saved."
+            },
+            {
+              "title": "What the kernel checks",
+              "body": "After L07C compare the authority of a user, a file and a running process. File capabilities can grant specific powers on exec. Effective process capabilities govern current checks, permitted bounds what can be made effective, and the bounding set limits capabilities acquired from file permitted bits. NoNewPrivs can prevent gains on exec. CAP_NET_RAW permits raw and packet sockets. CAP_NET_ADMIN covers broad network administration. Neither restricts access to one device. A helper may drop privileges immediately after opening a socket.",
+              "code": "getcap /usr/bin/dumpcap\ngrep -E \"^(Cap|NoNewPrivs)\" /proc/self/status\ncapsh --print"
+            },
+            {
+              "title": "Practice grant and removal on a harmless executable",
+              "body": "The fixture provides a root-owned, non-writable, group-executable /opt/dojo/showcaps that only prints its credentials and exits. Inspect its source and path first. On the snapshot only, grant CAP_NET_BIND_SERVICE for the demonstration. The p and e flags request permitted and effective privilege on execution. Compare output in a fresh authorized login before, during and after. Remove the grant from this dedicated file only. If a file label exists but the process gains nothing, inspect mount options and NoNewPrivs. Never apply this exercise to an interpreter or a general-purpose tool.",
+              "code": "namei -l /opt/dojo/showcaps\nsetcap cap_net_bind_service=ep /opt/dojo/showcaps\ngetcap /opt/dojo/showcaps\n# After the user observation\nsetcap -r /opt/dojo/showcaps\ngetcap /opt/dojo/showcaps"
+            },
+            {
+              "title": "Choose the capture boundary",
+              "body": "Use a dedicated, isolated capture guest with only loopback and the synthetic lab0 link. The prepared distribution restricts execution of its privileged dumpcap helper to an approved capture group. Confirm the actual group, file privileges and guest interfaces before enrollment. If the helper is world-executable with capture privileges, stop and request a corrected fixture. A group grant can cover every visible interface. Selecting lab0 in a command is no enforcement boundary. Keep the analyzer unprivileged and never grant sudo for an unrestricted analysis tool.",
+              "code": "ip -brief link\ncommand -v dumpcap\nstat -c \"%U %G %a\" \"$(command -v dumpcap)\"\ngetcap \"$(command -v dumpcap)\""
+            },
+            {
+              "title": "Prove access without retaining payloads",
+              "body": "In a fresh technician login use the supplied synthetic UDP heartbeat on lab0. The prepared helper uses group wireshark. The administrator enrolls only Alice with usermod -aG wireshark alice after verification. Run the probe below as each role in a separate private directory. The filter selects the test port, -s bounds each record, -c caps packet count and -a bounds elapsed time. Even short records may contain payload. Inspect counts locally, submit only sanitized summaries and remove captures during teardown. A zero count after a successful open is different from a permission error.",
+              "code": "umask 077\ndumpcap -i lab0 -f \"udp port 49000\" -s 64 -c 3 -a duration:10 -w trial.pcapng\nprintf \"exit %s\\n\" \"$?\"\n# Only for an authorized successful capture\ncapinfos -c trial.pcapng"
+            },
+            {
+              "title": "Integrated assessment - three people, seven decisions",
+              "body": "Start from the clean assessment snapshot with the helper, heartbeat, lab.service and trial.service supplied. Provision all three local accounts. Use a synthetic result owned by Alice and a separate scratch copy for modification tests. Apply the matrix below using L07A-C. For system controls inspect effective sudo listings and write access to the protected fixture paths. Never attempt a root shell or alter real system configuration. Demonstrate one denied neighboring action per grant. Record expected and actual results with identity, command, status and reason for each cell.",
+              "code": "Action                    Alice   Bob   Charlie\nConsole login              yes     yes   yes\nRead results               yes     yes   no\nModify results             yes     no    no\nCapture lab traffic        yes     no    no\nRestart lab.service        no      yes   no\nEdit protected config      no      no    no\nUnrestricted root          no      no    no"
+            },
+            {
+              "title": "Departure is part of the assessment",
+              "body": "Preserve the results under an approved replacement owner. Remove Alice from the writer and capture groups, expire her login and end the running capture and sessions. Check remaining processes, files and group records. Prove a fresh login fails and repeat Bob and Charlie’s tests. An already open descriptor can survive a policy change until closed. Restore and destroy the guest."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07D-E1",
+              "title": "Linux capabilities and privilege separation lab",
+              "brief": "Defend the complete access matrix on a single isolated lab guest and then offboard its technician.",
+              "steps": [
+                "Demonstrate a reversible file capability on the credential reporter.",
+                "Build and test all 21 cells of the laboratory access matrix.",
+                "Offboard Alice, retain results and retest both remaining roles."
+              ],
+              "checks": [
+                "Show file and process observations before, during and after the grant.",
+                "Account for all 21 decisions and explain any unexpected success before proceeding.",
+                "Show termination, denied reentry, retained results and unchanged peer access.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "Which part limits the interfaces Alice can observe?",
+                "What authority could survive removing a group or a file capability?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show file and process observations before, during and after the grant.",
+            "Account for all 21 decisions and explain any unexpected success before proceeding.",
+            "Show termination, denied reentry, retained results and unchanged peer access.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. A file has permitted bits without an effective flag.",
+              "Explain and predict the observable result for this case. NoNewPrivs is set.",
+              "Explain and predict the observable result for this case. The bounding set excludes a requested bit.",
+              "Explain and predict the observable result for this case. The helper drops privilege after opening a socket.",
+              "Explain and predict the observable result for this case. A process retains an open descriptor.",
+              "Explain and predict the observable result for this case. A package update replaces an inode.",
+              "Explain and predict the observable result for this case. The capture group can see two links.",
+              "Explain and predict the observable result for this case. A regular user runs the reporter.",
+              "Explain and predict the observable result for this case. A file capability is removed after exec.",
+              "Explain and predict the observable result for this case. A helper is available to every local user."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Record a file capability.",
+              "Produce a lab artifact and show how to verify it for this case. Compare process capability sets.",
+              "Produce a lab artifact and show how to verify it for this case. Inspect a reporter’s parent directories.",
+              "Produce a lab artifact and show how to verify it for this case. Grant the approved reporter bit.",
+              "Produce a lab artifact and show how to verify it for this case. Remove the reporter grant.",
+              "Produce a lab artifact and show how to verify it for this case. Document helper execution permissions.",
+              "Produce a lab artifact and show how to verify it for this case. Build the role matrix.",
+              "Produce a lab artifact and show how to verify it for this case. Verify a denied capture.",
+              "Produce a lab artifact and show how to verify it for this case. Inventory active helper processes.",
+              "Produce a lab artifact and show how to verify it for this case. Record post-departure ownership."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. getcap shows a label but the reporter gains nothing.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The helper works only in a fresh login.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A capability vanishes after replacement.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The analyzer runs as root.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. An unauthorized peer can open lab0.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A capture survives group removal.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The reporter is on a nosuid mount.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The wrong helper path is inspected.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A saved report remains Alice-owned.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A second interface appears during testing."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. setcap targets a symlink.",
+              "Repair the failed operation and demonstrate a safe retry for this case. setcap reports operation not supported.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The requested capability name is invalid.",
+              "Repair the failed operation and demonstrate a safe retry for this case. A read-only mount rejects setcap.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The reporter lacks execute permission.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The helper group is absent.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The capture output directory is unwritable.",
+              "Repair the failed operation and demonstrate a safe retry for this case. lab0 is absent.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The supplied heartbeat is stopped.",
+              "Repair the failed operation and demonstrate a safe retry for this case. capinfos receives an incomplete file."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Plan labels an interpreter.",
+              "Review the flawed change record and write a check that catches the defect for this case. Review trusts only getcap.",
+              "Review the flawed change record and write a check that catches the defect for this case. Helper parent is writable.",
+              "Review the flawed change record and write a check that catches the defect for this case. Matrix omits Charlie.",
+              "Review the flawed change record and write a check that catches the defect for this case. Procedure assumes a filter enforces isolation.",
+              "Review the flawed change record and write a check that catches the defect for this case. Capture directory is shared.",
+              "Review the flawed change record and write a check that catches the defect for this case. Revocation leaves a live process.",
+              "Review the flawed change record and write a check that catches the defect for this case. Script ignores setcap failure.",
+              "Review the flawed change record and write a check that catches the defect for this case. Evidence includes packet contents.",
+              "Review the flawed change record and write a check that catches the defect for this case. Audit ignores replacement binaries."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Enroll a temporary technician.",
+              "Design a reversible change with positive and negative evidence for this case. Move a helper to a new guest.",
+              "Design a reversible change with positive and negative evidence for this case. Review an extra capability request.",
+              "Design a reversible change with positive and negative evidence for this case. Replace an expired operator.",
+              "Design a reversible change with positive and negative evidence for this case. Separate collection from analysis.",
+              "Design a reversible change with positive and negative evidence for this case. Contain an unexpected second link.",
+              "Design a reversible change with positive and negative evidence for this case. Handle an interrupted offboarding.",
+              "Design a reversible change with positive and negative evidence for this case. Preserve results for a successor.",
+              "Design a reversible change with positive and negative evidence for this case. Revalidate after a package update.",
+              "Design a reversible change with positive and negative evidence for this case. Investigate a newly permissive helper."
+            ]
+          }
         }
       ]
     },
@@ -1880,7 +2561,7 @@
           "title": "systemd units, readiness contracts, and service supervision",
           "duration": "120-180 minutes",
           "prerequisites": [
-            "L07"
+            "L07D"
           ],
           "objectives": [
             "Given a unit that reports active (running), prove in three commands whether it is actually serving, naming the listening socket, the MainPID, and the health response that settles it.",

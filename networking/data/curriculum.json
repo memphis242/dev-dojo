@@ -82,7 +82,7 @@
       "id": "P0",
       "title": "Network mental models and local tools",
       "outcome": "Build capability in network mental models and local tools.",
-      "gate": "Integrate lessons 0-3 with evidence and teardown.",
+      "gate": "Integrate L00 through L03A with authorized packet evidence, demonstrated revocation and verified teardown.",
       "lessons": [
         {
           "id": "L00",
@@ -622,6 +622,186 @@
               "Transfer to the private capstone path capture versus display filters. Use lab variation 4: preserve the known-good baseline, cite one concrete command or fixture line, and state the expected check."
             ]
           }
+        },
+        {
+          "id": "L03A",
+          "title": "Packet-capture permissions and isolated laboratory operation",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L03"
+          ],
+          "objectives": [
+            "Verify the isolated topology and record both roles before enrollment.",
+            "Compare authorized, denied and wrong-filter trials using separate files.",
+            "Revoke access, close old sessions and repeat the probe."
+          ],
+          "topics": [
+            "capture authorization",
+            "interface visibility",
+            "dumpcap",
+            "bounded collection",
+            "revocation"
+          ],
+          "tools": [
+            "ip",
+            "id",
+            "getent",
+            "stat",
+            "getcap",
+            "usermod",
+            "dumpcap",
+            "capinfos",
+            "gpasswd",
+            "loginctl",
+            "pgrep"
+          ],
+          "capstone_connection": "Establish who may collect packet evidence for the private topology and how to close that access.",
+          "teaching": [
+            {
+              "title": "Before the first packet",
+              "body": "After L03 use only the prepared disposable capture guest and synthetic sender, connected by a private link without uplinks. The console administrator controls accounts. Alice is the approved technician and Bob the denied control. Both start without capture rights. Record the authorized interface, time window, traffic, retention limit and operator. Confirm a recovery snapshot. Stop if an unexpected link, route or real traffic appears. No Linux Sysadmin lesson is assumed.",
+              "code": "ip -brief addr\nip route\nip -6 route\nid alice\nid bob"
+            },
+            {
+              "title": "Choose the capture boundary",
+              "body": "Use a dedicated, isolated capture guest with only loopback and the synthetic lab0 link. The prepared distribution restricts execution of its privileged dumpcap helper to an approved capture group. Confirm the actual group, file privileges and guest interfaces before enrollment. If the helper is world-executable with capture privileges, stop and request a corrected fixture. A group grant can cover every visible interface. Selecting lab0 in a command is no enforcement boundary. Keep the analyzer unprivileged and never grant sudo for an unrestricted analysis tool.",
+              "code": "ip -brief link\ncommand -v dumpcap\nstat -c \"%U %G %a\" \"$(command -v dumpcap)\"\ngetcap \"$(command -v dumpcap)\""
+            },
+            {
+              "title": "Why the helper matters",
+              "body": "dumpcap opens the capture device for the analyzer. Linux CAP_NET_RAW permits packet sockets and CAP_NET_ADMIN grants wider network powers. The prepared package manages any required file capabilities and restricts who can execute the helper. Never add broad administrator rights to resolve a capture error. Verify the package path and the group using getent group wireshark. The administrator uses usermod -aG to append a supplementary group without replacing other memberships. A running shell keeps its process groups, so compare id in old and fresh sessions.",
+              "code": "getent group wireshark\n# Before granting anything, test each ordinary login\nid\ndumpcap -D"
+            },
+            {
+              "title": "Prove access without retaining payloads",
+              "body": "In a fresh technician login use the supplied synthetic UDP heartbeat on lab0. The prepared helper uses group wireshark. The administrator enrolls only Alice with usermod -aG wireshark alice after verification. Run the probe below as each role in a separate private directory. The filter selects the test port, -s bounds each record, -c caps packet count and -a bounds elapsed time. Even short records may contain payload. Inspect counts locally, submit only sanitized summaries and remove captures during teardown. A zero count after a successful open is different from a permission error.",
+              "code": "umask 077\ndumpcap -i lab0 -f \"udp port 49000\" -s 64 -c 3 -a duration:10 -w trial.pcapng\nprintf \"exit %s\\n\" \"$?\"\n# Only for an authorized successful capture\ncapinfos -c trial.pcapng"
+            },
+            {
+              "title": "Diagnose the silent trace",
+              "body": "The sender emits one synthetic UDP datagram per second on port 49000. Repeat the authorized trial with the supplied wrong filter udp port 49001 and a new output name. A successful open with zero matching records points toward the filter, traffic or observation point. Check sender counters and ip -s link show lab0 before changing privileges. A denied file creation instead calls for inspecting the private output directory. An interface list alone cannot prove capture permission."
+            },
+            {
+              "title": "Close the window",
+              "body": "Stop collection and close the helper. The console administrator removes only the temporary group membership. End the technician’s old lab sessions after saving evidence and verify no helper remains. Repeat the bounded probe from a fresh login and verify Bob is still denied. Restore the clean snapshot and destroy both nodes, including temporary capture files.",
+              "code": "gpasswd -d alice wireshark\nloginctl terminate-user alice\npgrep -u alice -x dumpcap\nid alice"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L03A-E1",
+              "title": "Packet-capture permissions and isolated laboratory operation lab",
+              "brief": "Establish who may collect packet evidence for the private topology and how to close that access.",
+              "steps": [
+                "Verify the isolated topology and record both roles before enrollment.",
+                "Compare authorized, denied and wrong-filter trials using separate files.",
+                "Revoke access, close old sessions and repeat the probe."
+              ],
+              "checks": [
+                "Show interface scope, helper ownership and fresh process groups.",
+                "Distinguish permission denial from a successful empty capture with exit status, diagnostics and counts.",
+                "Submit sanitized summaries only and prove both roles lack capture access at the end.",
+                "Compare final state with the baseline and verify teardown of every disposable node."
+              ],
+              "submission_questions": [
+                "What would change if a management NIC were attached?",
+                "Why can a process keep collecting after its group membership is removed?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show interface scope, helper ownership and fresh process groups.",
+            "Distinguish permission denial from a successful empty capture with exit status, diagnostics and counts.",
+            "Submit sanitized summaries only and prove both roles lack capture access at the end.",
+            "Compare final state with the baseline and verify teardown of every disposable node."
+          ],
+          "mastery_gate": [
+            "All checks and all 60 practice questions have correct evidence.",
+            "Explain the effective boundary, reproduce the failure and demonstrate recovery from the console."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Explain and predict the observable result for this case. The group is added during a login.",
+              "Explain and predict the observable result for this case. The helper sees every guest interface.",
+              "Explain and predict the observable result for this case. A filter matches no packets.",
+              "Explain and predict the observable result for this case. A capture reaches its duration limit first.",
+              "Explain and predict the observable result for this case. A short snapshot includes application bytes.",
+              "Explain and predict the observable result for this case. A live socket survives revocation.",
+              "Explain and predict the observable result for this case. A user can analyze an offline file.",
+              "Explain and predict the observable result for this case. The interface list succeeds without an open test.",
+              "Explain and predict the observable result for this case. A sender moves to another port.",
+              "Explain and predict the observable result for this case. A capture file is readable by a peer."
+            ],
+            "implementation": [
+              "Produce a lab artifact and show how to verify it for this case. Write a collection authorization record.",
+              "Produce a lab artifact and show how to verify it for this case. Inventory links and routes.",
+              "Produce a lab artifact and show how to verify it for this case. Record package helper ownership.",
+              "Produce a lab artifact and show how to verify it for this case. Check current process groups.",
+              "Produce a lab artifact and show how to verify it for this case. Prepare a private output directory.",
+              "Produce a lab artifact and show how to verify it for this case. Bound a trial by time and count.",
+              "Produce a lab artifact and show how to verify it for this case. Measure the wrong-filter control.",
+              "Produce a lab artifact and show how to verify it for this case. Record packet counts without payloads.",
+              "Produce a lab artifact and show how to verify it for this case. Withdraw the temporary role.",
+              "Produce a lab artifact and show how to verify it for this case. Prove teardown of the sender."
+            ],
+            "behavior_debug": [
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Alice works only after reconnecting.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Bob unexpectedly opens lab0.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The correct filter sees zero packets.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. Link counters rise but the wrong filter stays empty.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The output file belongs to root.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A stale helper still runs.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A second link appears.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The sender uses TCP instead of UDP.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. The analyzer opens a file but cannot collect.",
+              "Diagnose the unexpected behavior with a discriminating check and a narrow fix for this case. A package update changes helper ownership."
+            ],
+            "execution_repair": [
+              "Repair the failed operation and demonstrate a safe retry for this case. dumpcap is absent from the prepared image.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The capture group does not exist.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The interface name is invalid.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The filter has an unmatched parenthesis.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The output directory denies creation.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The capture file already occupies the available disk.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The helper reports insufficient permission.",
+              "Repair the failed operation and demonstrate a safe retry for this case. capinfos receives a truncated file.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The sender fails to bind its address.",
+              "Repair the failed operation and demonstrate a safe retry for this case. The guest lacks the expected private link."
+            ],
+            "static_analysis": [
+              "Review the flawed change record and write a check that catches the defect for this case. Command omits a time limit.",
+              "Review the flawed change record and write a check that catches the defect for this case. Procedure runs the analyzer as root.",
+              "Review the flawed change record and write a check that catches the defect for this case. Approval names no interface.",
+              "Review the flawed change record and write a check that catches the defect for this case. Report exports raw packet data.",
+              "Review the flawed change record and write a check that catches the defect for this case. Trial writes to a shared directory.",
+              "Review the flawed change record and write a check that catches the defect for this case. Operator checks only dumpcap -D.",
+              "Review the flawed change record and write a check that catches the defect for this case. Review ignores IPv6 routes.",
+              "Review the flawed change record and write a check that catches the defect for this case. Script replaces all supplementary groups.",
+              "Review the flawed change record and write a check that catches the defect for this case. Test omits a denied user.",
+              "Review the flawed change record and write a check that catches the defect for this case. Cleanup leaves captures in a snapshot."
+            ],
+            "application": [
+              "Design a reversible change with positive and negative evidence for this case. Authorize a visiting tester.",
+              "Design a reversible change with positive and negative evidence for this case. Collect evidence for a short UDP incident.",
+              "Design a reversible change with positive and negative evidence for this case. Move observation to the sender.",
+              "Design a reversible change with positive and negative evidence for this case. Separate an analyst from a collector.",
+              "Design a reversible change with positive and negative evidence for this case. Handle a late heartbeat.",
+              "Design a reversible change with positive and negative evidence for this case. Cancel a window early.",
+              "Design a reversible change with positive and negative evidence for this case. Reject a guest with a management uplink.",
+              "Design a reversible change with positive and negative evidence for this case. Recheck access after a package upgrade.",
+              "Design a reversible change with positive and negative evidence for this case. Investigate unexpected non-lab traffic without retaining it.",
+              "Design a reversible change with positive and negative evidence for this case. Hand over a sanitized incident record."
+            ]
+          }
         }
       ]
     },
@@ -636,7 +816,7 @@
           "title": "DNS records, resolution, and caching",
           "duration": "90-150 minutes",
           "prerequisites": [
-            "L03"
+            "L03A"
           ],
           "objectives": [
             "Explain the operating model for dns records, resolution, and caching.",
