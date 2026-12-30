@@ -31,6 +31,20 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "cd-02A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "cd-02B": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "cd-03": {
       "status": "locked",
       "attempts": 0,
@@ -59,6 +73,13 @@
       "completed_on": null,
       "mastery_epoch": 0
     },
+    "cd-06A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
     "cd-07": {
       "status": "locked",
       "attempts": 0,
@@ -67,6 +88,20 @@
       "mastery_epoch": 0
     },
     "cd-07A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "cd-07B": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "cd-07C": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,
@@ -116,6 +151,13 @@
       "mastery_epoch": 0
     },
     "cd-13A": {
+      "status": "locked",
+      "attempts": 0,
+      "best_score_percent": null,
+      "completed_on": null,
+      "mastery_epoch": 0
+    },
+    "cd-13B": {
       "status": "locked",
       "attempts": 0,
       "best_score_percent": null,

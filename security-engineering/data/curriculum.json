@@ -5,7 +5,7 @@
     "title": "Security Engineering Dojo",
     "short_title": "security-engineering",
     "description": "Synthesize tested security controls for the deployment capstone",
-    "scope": "threat modeling, identity, authorization, hardening, adversarial fixtures, auditability, and credential response. SELinux policy design, application confinement and module review.",
+    "scope": "threat modeling, identity, authorization, hardening, adversarial fixtures, auditability, and credential response. SELinux policy design, application confinement and module review. Package trust, installation boundaries and dependency incident response.",
     "entry_requirements": [
       "Experienced software engineer",
       "Local shell and synthetic fixtures"
@@ -863,7 +863,7 @@
       "id": "P1",
       "title": "Controls and evidence",
       "outcome": "Build controls and inspect their evidence.",
-      "gate": "Controls reject unsafe behavior and produce useful evidence. Defend effective SELinux grants before, during and after withdrawal of a reviewed module.",
+      "gate": "Controls reject unsafe behavior and produce useful evidence. Defend effective SELinux grants before, during and after withdrawal of a reviewed module. Defend repository selection, constrain build privileges and rehearse dependency containment.",
       "lessons": [
         {
           "id": "L04",
@@ -2012,6 +2012,636 @@
               "Defend the capstone's Supply-chain and artifact provenance posture in a handoff review: show the repeatable check, expected and negative evidence, accountable owner, recovery path, and residual risk that remains open."
             ]
           }
+        },
+        {
+          "id": "L07A",
+          "title": "Package manager trust models and repository security",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07"
+          ],
+          "objectives": [
+            "Build a trust matrix for five supplied client configurations and enforce it against offline repository records.",
+            "Distinguish a valid package signature from authorized repository metadata and demonstrate rejection of an unapproved origin."
+          ],
+          "topics": [
+            "DNF",
+            "pip",
+            "uv",
+            "npm",
+            "pnpm"
+          ],
+          "tools": [
+            "DNF",
+            "pip",
+            "uv",
+            "npm",
+            "pnpm"
+          ],
+          "capstone_connection": "Build a trust matrix for five supplied client configurations and enforce it against offline repository records.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Separate transport authentication, repository authorization, artifact integrity and publisher identity. Compare DNF package signature checks with repository metadata checks. For Python inspect index selection and approved hashes. For JavaScript trace registry scope, resolved origin and lock integrity. A digest inherits the trust of its source."
+            },
+            {
+              "title": "Worked example",
+              "body": "A mirror presents valid TLS and a matching digest copied from its own page. Independent approval is still missing. Compare with a host-owned manifest, then record which authority can rotate the trusted key and how the previous one is retired."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. The DNF package key rotated. Repository metadata lacks required verification. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07A-E1",
+              "title": "Package manager trust models and repository security lab",
+              "brief": "Build a trust matrix for five supplied client configurations and enforce it against offline repository records.",
+              "steps": [
+                "Build a trust matrix for five supplied client configurations and enforce it against offline repository records.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Distinguish a valid package signature from authorized repository metadata and demonstrate rejection of an unapproved origin.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Distinguish a valid package signature from authorized repository metadata and demonstrate rejection of an unapproved origin.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Distinguish a valid package signature from authorized repository metadata and demonstrate rejection of an unapproved origin.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Package manager trust models and repository security. The DNF package key rotated. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. Repository metadata lacks required verification. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. A pip hash came from the mirror. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. A uv source override changed. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. An npm scope uses the default registry. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. A pnpm lock resolves another origin. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. A registry token is scoped too broadly. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. A mirror certificate expired. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. An approved key was retired. Predict the first observable difference and explain which assumption changed.",
+              "Package manager trust models and repository security. A local config overrides host policy. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Package manager trust models and repository security. The DNF package key rotated. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. Repository metadata lacks required verification. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. A pip hash came from the mirror. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. A uv source override changed. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. An npm scope uses the default registry. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. A pnpm lock resolves another origin. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. A registry token is scoped too broadly. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. A mirror certificate expired. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. An approved key was retired. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Package manager trust models and repository security. A local config overrides host policy. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Package manager trust models and repository security. The DNF package key rotated. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. Repository metadata lacks required verification. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. A pip hash came from the mirror. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. A uv source override changed. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. An npm scope uses the default registry. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. A pnpm lock resolves another origin. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. A registry token is scoped too broadly. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. A mirror certificate expired. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. An approved key was retired. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Package manager trust models and repository security. A local config overrides host policy. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Package manager trust models and repository security. The DNF package key rotated. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. Repository metadata lacks required verification. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. A pip hash came from the mirror. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. A uv source override changed. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. An npm scope uses the default registry. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. A pnpm lock resolves another origin. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. A registry token is scoped too broadly. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. A mirror certificate expired. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. An approved key was retired. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Package manager trust models and repository security. A local config overrides host policy. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Package manager trust models and repository security. The DNF package key rotated. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. Repository metadata lacks required verification. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. A pip hash came from the mirror. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. A uv source override changed. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. An npm scope uses the default registry. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. A pnpm lock resolves another origin. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. A registry token is scoped too broadly. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. A mirror certificate expired. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. An approved key was retired. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Package manager trust models and repository security. A local config overrides host policy. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Package manager trust models and repository security. The DNF package key rotated. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. Repository metadata lacks required verification. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. A pip hash came from the mirror. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. A uv source override changed. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. An npm scope uses the default registry. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. A pnpm lock resolves another origin. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. A registry token is scoped too broadly. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. A mirror certificate expired. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. An approved key was retired. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Package manager trust models and repository security. A local config overrides host policy. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07B",
+          "title": "Dependency resolution and software supply-chain threats",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07A"
+          ],
+          "objectives": [
+            "Review synthetic DNF, pip, uv, npm and pnpm resolution records and implement a local allowlist check over every selected edge.",
+            "Catch an indirect source change while accepting an approved version update."
+          ],
+          "topics": [
+            "dependency graph",
+            "registry snapshots",
+            "lock diff",
+            "SBOM"
+          ],
+          "tools": [
+            "dependency graph",
+            "registry snapshots",
+            "lock diff",
+            "SBOM"
+          ],
+          "capstone_connection": "Review synthetic DNF, pip, uv, npm and pnpm resolution records and implement a local allowlist check over every selected edge.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07A",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Trace each direct and transitive requirement to a normalized name, source, version and artifact. Examine dependency confusion when private and public candidates share a name, and typosquatting when a near-match is a different project. Compare the supplied resolver traces for each manager before inferring priority."
+            },
+            {
+              "title": "Worked example",
+              "body": "A private library remains at version 2 but its helper changes origin. Follow the edge from the root to the helper, quarantine the proposed graph and require an explicit source binding. Recheck the complete graph after repair."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A public candidate shares a private name. A direct name differs by one letter. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07B-E1",
+              "title": "Dependency resolution and software supply-chain threats lab",
+              "brief": "Review synthetic DNF, pip, uv, npm and pnpm resolution records and implement a local allowlist check over every selected edge.",
+              "steps": [
+                "Review synthetic DNF, pip, uv, npm and pnpm resolution records and implement a local allowlist check over every selected edge.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Catch an indirect source change while accepting an approved version update.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Catch an indirect source change while accepting an approved version update.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Catch an indirect source change while accepting an approved version update.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Dependency resolution and software supply-chain threats. A public candidate shares a private name. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. A direct name differs by one letter. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. A nested helper changes registry. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. Two Python spellings normalize alike. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. An npm alias hides the selected name. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. A workspace fallback resolves externally. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. An RPM provider changes repository. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. A uv source binding is absent. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. A peer dependency changes selection. Predict the first observable difference and explain which assumption changed.",
+              "Dependency resolution and software supply-chain threats. A lock diff adds an unexplained subtree. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Dependency resolution and software supply-chain threats. A public candidate shares a private name. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. A direct name differs by one letter. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. A nested helper changes registry. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. Two Python spellings normalize alike. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. An npm alias hides the selected name. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. A workspace fallback resolves externally. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. An RPM provider changes repository. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. A uv source binding is absent. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. A peer dependency changes selection. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency resolution and software supply-chain threats. A lock diff adds an unexplained subtree. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Dependency resolution and software supply-chain threats. A public candidate shares a private name. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. A direct name differs by one letter. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. A nested helper changes registry. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. Two Python spellings normalize alike. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. An npm alias hides the selected name. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. A workspace fallback resolves externally. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. An RPM provider changes repository. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. A uv source binding is absent. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. A peer dependency changes selection. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency resolution and software supply-chain threats. A lock diff adds an unexplained subtree. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Dependency resolution and software supply-chain threats. A public candidate shares a private name. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. A direct name differs by one letter. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. A nested helper changes registry. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. Two Python spellings normalize alike. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. An npm alias hides the selected name. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. A workspace fallback resolves externally. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. An RPM provider changes repository. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. A uv source binding is absent. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. A peer dependency changes selection. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency resolution and software supply-chain threats. A lock diff adds an unexplained subtree. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Dependency resolution and software supply-chain threats. A public candidate shares a private name. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. A direct name differs by one letter. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. A nested helper changes registry. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. Two Python spellings normalize alike. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. An npm alias hides the selected name. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. A workspace fallback resolves externally. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. An RPM provider changes repository. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. A uv source binding is absent. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. A peer dependency changes selection. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency resolution and software supply-chain threats. A lock diff adds an unexplained subtree. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Dependency resolution and software supply-chain threats. A public candidate shares a private name. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. A direct name differs by one letter. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. A nested helper changes registry. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. Two Python spellings normalize alike. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. An npm alias hides the selected name. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. A workspace fallback resolves externally. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. An RPM provider changes repository. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. A uv source binding is absent. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. A peer dependency changes selection. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency resolution and software supply-chain threats. A lock diff adds an unexplained subtree. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07C",
+          "title": "Installation scripts, build isolation and execution privileges",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07B"
+          ],
+          "objectives": [
+            "Use the local marker simulator to compare installation privileges across DNF, pip, uv, npm and pnpm.",
+            "Prove approved output is produced while host policy and synthetic secret markers remain inaccessible."
+          ],
+          "topics": [
+            "RPM scriptlet inventory",
+            "Python build backend",
+            "npm scripts",
+            "pnpm build policy"
+          ],
+          "tools": [
+            "RPM scriptlet inventory",
+            "Python build backend",
+            "npm scripts",
+            "pnpm build policy"
+          ],
+          "capstone_connection": "Use the local marker simulator to compare installation privileges across DNF, pip, uv, npm and pnpm.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07B",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Inventory code that can run during installation, including RPM scriptlets, source build backends and JavaScript lifecycle hooks. Python build dependency isolation alone cannot restrict host files or network access. Give the disposable builder only approved inputs, a scratch output and no runtime secrets."
+            },
+            {
+              "title": "Worked example",
+              "body": "A supplied harmless hook writes a marker. Compare a blocked run with a separately approved run confined to scratch. If a required native output disappears when hooks are blocked, review the exact build step before granting a narrow exception."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. An RPM scriptlet requires host changes. A wheel falls back to source. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07C-E1",
+              "title": "Installation scripts, build isolation and execution privileges lab",
+              "brief": "Use the local marker simulator to compare installation privileges across DNF, pip, uv, npm and pnpm.",
+              "steps": [
+                "Use the local marker simulator to compare installation privileges across DNF, pip, uv, npm and pnpm.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Prove approved output is produced while host policy and synthetic secret markers remain inaccessible.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Prove approved output is produced while host policy and synthetic secret markers remain inaccessible.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove approved output is produced while host policy and synthetic secret markers remain inaccessible.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Installation scripts, build isolation and execution privileges. An RPM scriptlet requires host changes. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A wheel falls back to source. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A backend requests network access. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A hook inherits a token placeholder. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A native addon needs compilation. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. An unreviewed dependency adds a hook. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A build directory is shared. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A pnpm approval covers too many packages. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A script writes outside scratch. Predict the first observable difference and explain which assumption changed.",
+              "Installation scripts, build isolation and execution privileges. A build output remains writable by runtime. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Installation scripts, build isolation and execution privileges. An RPM scriptlet requires host changes. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A wheel falls back to source. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A backend requests network access. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A hook inherits a token placeholder. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A native addon needs compilation. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. An unreviewed dependency adds a hook. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A build directory is shared. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A pnpm approval covers too many packages. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A script writes outside scratch. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Installation scripts, build isolation and execution privileges. A build output remains writable by runtime. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Installation scripts, build isolation and execution privileges. An RPM scriptlet requires host changes. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A wheel falls back to source. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A backend requests network access. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A hook inherits a token placeholder. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A native addon needs compilation. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. An unreviewed dependency adds a hook. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A build directory is shared. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A pnpm approval covers too many packages. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A script writes outside scratch. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Installation scripts, build isolation and execution privileges. A build output remains writable by runtime. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Installation scripts, build isolation and execution privileges. An RPM scriptlet requires host changes. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A wheel falls back to source. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A backend requests network access. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A hook inherits a token placeholder. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A native addon needs compilation. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. An unreviewed dependency adds a hook. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A build directory is shared. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A pnpm approval covers too many packages. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A script writes outside scratch. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Installation scripts, build isolation and execution privileges. A build output remains writable by runtime. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Installation scripts, build isolation and execution privileges. An RPM scriptlet requires host changes. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A wheel falls back to source. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A backend requests network access. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A hook inherits a token placeholder. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A native addon needs compilation. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. An unreviewed dependency adds a hook. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A build directory is shared. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A pnpm approval covers too many packages. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A script writes outside scratch. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Installation scripts, build isolation and execution privileges. A build output remains writable by runtime. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Installation scripts, build isolation and execution privileges. An RPM scriptlet requires host changes. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A wheel falls back to source. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A backend requests network access. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A hook inherits a token placeholder. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A native addon needs compilation. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. An unreviewed dependency adds a hook. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A build directory is shared. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A pnpm approval covers too many packages. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A script writes outside scratch. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Installation scripts, build isolation and execution privileges. A build output remains writable by runtime. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07D",
+          "title": "Vulnerability management and dependency incident response",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07C"
+          ],
+          "objectives": [
+            "Triage a mixed host and application inventory, then rehearse containment, clean rebuild and controlled return to service.",
+            "Show a verified fixed deployment, preserved incident timeline and a dated owner for unresolved exposure."
+          ],
+          "topics": [
+            "advisory snapshots",
+            "SBOM",
+            "DNF errata",
+            "audit reports"
+          ],
+          "tools": [
+            "advisory snapshots",
+            "SBOM",
+            "DNF errata",
+            "audit reports"
+          ],
+          "capstone_connection": "Triage a mixed host and application inventory, then rehearse containment, clean rebuild and controlled return to service.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07C",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Match advisories to deployed artifacts, platform, vendor fixes and reachable behavior. Separate exposure from evidence of compromise. Preserve logs and suspect artifacts before replacement. For suspected publisher compromise suspend promotion, identify affected builds, revoke affected synthetic credentials and rebuild from independently trusted inputs."
+            },
+            {
+              "title": "Worked example",
+              "body": "A scanner flags an upstream version while the distribution records a backported fix. Match the exact installed RPM release to the erratum. Document scope and expiry of any exception and check separately for a bundled copy outside RPM ownership."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A vendor backport is present. A bundled library remains vulnerable. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07D-E1",
+              "title": "Vulnerability management and dependency incident response lab",
+              "brief": "Triage a mixed host and application inventory, then rehearse containment, clean rebuild and controlled return to service.",
+              "steps": [
+                "Triage a mixed host and application inventory, then rehearse containment, clean rebuild and controlled return to service.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Show a verified fixed deployment, preserved incident timeline and a dated owner for unresolved exposure.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Show a verified fixed deployment, preserved incident timeline and a dated owner for unresolved exposure.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show a verified fixed deployment, preserved incident timeline and a dated owner for unresolved exposure.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Vulnerability management and dependency incident response. A vendor backport is present. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. A bundled library remains vulnerable. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. An advisory feed is stale. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. A maintainer account is reported compromised. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. A cached artifact is suspect. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. An audit misses an optional dependency. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. A token may have reached a build log. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. A fix breaks the runtime ABI. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. A rollback restores affected bytes. Predict the first observable difference and explain which assumption changed.",
+              "Vulnerability management and dependency incident response. An exception expires during recovery. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Vulnerability management and dependency incident response. A vendor backport is present. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. A bundled library remains vulnerable. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. An advisory feed is stale. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. A maintainer account is reported compromised. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. A cached artifact is suspect. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. An audit misses an optional dependency. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. A token may have reached a build log. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. A fix breaks the runtime ABI. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. A rollback restores affected bytes. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Vulnerability management and dependency incident response. An exception expires during recovery. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Vulnerability management and dependency incident response. A vendor backport is present. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. A bundled library remains vulnerable. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. An advisory feed is stale. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. A maintainer account is reported compromised. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. A cached artifact is suspect. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. An audit misses an optional dependency. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. A token may have reached a build log. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. A fix breaks the runtime ABI. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. A rollback restores affected bytes. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Vulnerability management and dependency incident response. An exception expires during recovery. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Vulnerability management and dependency incident response. A vendor backport is present. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. A bundled library remains vulnerable. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. An advisory feed is stale. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. A maintainer account is reported compromised. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. A cached artifact is suspect. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. An audit misses an optional dependency. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. A token may have reached a build log. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. A fix breaks the runtime ABI. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. A rollback restores affected bytes. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Vulnerability management and dependency incident response. An exception expires during recovery. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Vulnerability management and dependency incident response. A vendor backport is present. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. A bundled library remains vulnerable. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. An advisory feed is stale. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. A maintainer account is reported compromised. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. A cached artifact is suspect. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. An audit misses an optional dependency. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. A token may have reached a build log. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. A fix breaks the runtime ABI. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. A rollback restores affected bytes. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Vulnerability management and dependency incident response. An exception expires during recovery. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Vulnerability management and dependency incident response. A vendor backport is present. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. A bundled library remains vulnerable. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. An advisory feed is stale. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. A maintainer account is reported compromised. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. A cached artifact is suspect. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. An audit misses an optional dependency. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. A token may have reached a build log. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. A fix breaks the runtime ABI. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. A rollback restores affected bytes. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Vulnerability management and dependency incident response. An exception expires during recovery. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
         }
       ]
     },
@@ -2026,7 +2656,7 @@
           "title": "Adversarial local fixtures and safe testing",
           "duration": "60-100 minutes",
           "prerequisites": [
-            "L07"
+            "L07D"
           ],
           "objectives": [
             "Explain the mental model and limits of Adversarial local fixtures and safe testing",

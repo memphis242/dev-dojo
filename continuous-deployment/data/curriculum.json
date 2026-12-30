@@ -5,7 +5,7 @@
     "title": "Continuous Deployment Dojo",
     "short_title": "CD",
     "description": "Build gates, immutable artifacts, promotion, compatibility, supply chain, and rollback for an internet-facing web service.",
-    "scope": "Build gates, immutable artifacts, promotion, compatibility, supply chain, and rollback for an internet-facing web service.",
+    "scope": "Build gates, immutable artifacts, promotion, compatibility, supply chain, and rollback for an internet-facing web service. Locked Python and JavaScript builds and host-initiated signed Git releases.",
     "entry_requirements": "Experienced software engineer; no assumed fluency with this discipline.",
     "safety_boundary": "Use only disposable, local, synthetic, explicitly authorized targets; never use production credentials or data."
   },
@@ -79,7 +79,7 @@
       "id": "cd-phase-1",
       "title": "Delivery foundations",
       "outcome": "Demonstrate delivery foundations capability.",
-      "gate": "Foundational deliverable with checks and explanation evidence.",
+      "gate": "Foundational deliverable with checks and explanation evidence. Reproduce both runtime builds from reviewed locks.",
       "lessons": [
         {
           "id": "cd-01",
@@ -381,11 +381,327 @@
           }
         },
         {
+          "id": "cd-02A",
+          "title": "Reproducible Python deployments with pip and uv",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "cd-02"
+          ],
+          "objectives": [
+            "Rebuild the service twice per installer and compare normalized inventories, interpreter paths and smoke results.",
+            "Prove a missing input stops promotion without editing either lock."
+          ],
+          "topics": [
+            "pip",
+            "uv",
+            "venv",
+            "wheelhouse"
+          ],
+          "tools": [
+            "pip",
+            "uv",
+            "venv",
+            "wheelhouse"
+          ],
+          "capstone_connection": "Rebuild the service twice per installer and compare normalized inventories, interpreter paths and smoke results.",
+          "teaching": [
+            {
+              "title": "Lab boundary after cd-02",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Separate resolution from installation. Record interpreter, platform, dependency groups and artifact hashes. Prepare a complete pinned requirements file for pip and a reviewed project lock for uv. Use separate clean environments and a supplied offline artifact set."
+            },
+            {
+              "title": "Worked example",
+              "body": "For pip use python -m pip install --no-index --find-links wheels --require-hashes -r requirements.txt with the prepared wheels. For the equivalent uv project use uv sync --locked --offline --no-dev with its prefilled cache. If the manifest changes, return to lock review before promotion."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A wheel is absent. A manifest changed after locking. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-02A-E1",
+              "title": "Reproducible Python deployments with pip and uv lab",
+              "brief": "Rebuild the service twice per installer and compare normalized inventories, interpreter paths and smoke results.",
+              "steps": [
+                "Rebuild the service twice per installer and compare normalized inventories, interpreter paths and smoke results.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Prove a missing input stops promotion without editing either lock.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Prove a missing input stops promotion without editing either lock.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove a missing input stops promotion without editing either lock.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Reproducible Python deployments with pip and uv. A wheel is absent. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. A manifest changed after locking. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. A transitive hash differs. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. Only a source archive exists. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. The interpreter minor changed. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. A development group leaks in. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. A platform marker excludes a driver. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. A cached wheel masks a gap. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. An extra package survives reuse. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible Python deployments with pip and uv. The entry point targets the builder. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Reproducible Python deployments with pip and uv. A wheel is absent. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. A manifest changed after locking. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. A transitive hash differs. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. Only a source archive exists. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. The interpreter minor changed. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. A development group leaks in. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. A platform marker excludes a driver. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. A cached wheel masks a gap. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. An extra package survives reuse. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible Python deployments with pip and uv. The entry point targets the builder. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Reproducible Python deployments with pip and uv. A wheel is absent. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. A manifest changed after locking. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. A transitive hash differs. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. Only a source archive exists. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. The interpreter minor changed. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. A development group leaks in. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. A platform marker excludes a driver. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. A cached wheel masks a gap. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. An extra package survives reuse. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible Python deployments with pip and uv. The entry point targets the builder. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Reproducible Python deployments with pip and uv. A wheel is absent. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. A manifest changed after locking. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. A transitive hash differs. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. Only a source archive exists. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. The interpreter minor changed. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. A development group leaks in. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. A platform marker excludes a driver. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. A cached wheel masks a gap. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. An extra package survives reuse. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible Python deployments with pip and uv. The entry point targets the builder. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Reproducible Python deployments with pip and uv. A wheel is absent. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. A manifest changed after locking. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. A transitive hash differs. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. Only a source archive exists. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. The interpreter minor changed. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. A development group leaks in. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. A platform marker excludes a driver. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. A cached wheel masks a gap. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. An extra package survives reuse. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible Python deployments with pip and uv. The entry point targets the builder. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Reproducible Python deployments with pip and uv. A wheel is absent. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. A manifest changed after locking. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. A transitive hash differs. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. Only a source archive exists. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. The interpreter minor changed. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. A development group leaks in. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. A platform marker excludes a driver. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. A cached wheel masks a gap. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. An extra package survives reuse. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible Python deployments with pip and uv. The entry point targets the builder. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "cd-02B",
+          "title": "Reproducible JavaScript deployments with npm and pnpm",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "cd-02A"
+          ],
+          "objectives": [
+            "Build the same frontend from two supplied project variants and inventory files shipped to the web host.",
+            "Demonstrate clean repeat builds per variant, unchanged locks and a runtime smoke test."
+          ],
+          "topics": [
+            "npm",
+            "pnpm",
+            "Node.js",
+            "package-lock.json",
+            "pnpm-lock.yaml"
+          ],
+          "tools": [
+            "npm",
+            "pnpm",
+            "Node.js",
+            "package-lock.json",
+            "pnpm-lock.yaml"
+          ],
+          "capstone_connection": "Build the same frontend from two supplied project variants and inventory files shipped to the web host.",
+          "teaching": [
+            {
+              "title": "Lab boundary after cd-02A",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Choose one manager and lock per project. Capture Node, manager version, workspace roots, install flags and approved scripts. Build with required development tools and test the resulting runtime payload separately."
+            },
+            {
+              "title": "Worked example",
+              "body": "In separate prepared copies with local caches run npm ci --offline and pnpm install --offline --frozen-lockfile respectively. A changed dependency range incompatible with the lock should stop the build. Regenerate only in a separate reviewed change."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A workspace manifest drifts. The cache lacks a tarball. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-02B-E1",
+              "title": "Reproducible JavaScript deployments with npm and pnpm lab",
+              "brief": "Build the same frontend from two supplied project variants and inventory files shipped to the web host.",
+              "steps": [
+                "Build the same frontend from two supplied project variants and inventory files shipped to the web host.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Demonstrate clean repeat builds per variant, unchanged locks and a runtime smoke test.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Demonstrate clean repeat builds per variant, unchanged locks and a runtime smoke test.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Demonstrate clean repeat builds per variant, unchanged locks and a runtime smoke test.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Reproducible JavaScript deployments with npm and pnpm. A workspace manifest drifts. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. The cache lacks a tarball. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. Two lock formats coexist. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. Node ABI changes. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A build tool was omitted. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A lifecycle hook needs approval. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A linked workspace is absent. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. An install flag differs. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. An optional binary is unavailable. Predict the first observable difference and explain which assumption changed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A bundle embeds a build path. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Reproducible JavaScript deployments with npm and pnpm. A workspace manifest drifts. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. The cache lacks a tarball. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. Two lock formats coexist. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. Node ABI changes. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. A build tool was omitted. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. A lifecycle hook needs approval. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. A linked workspace is absent. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. An install flag differs. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. An optional binary is unavailable. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Reproducible JavaScript deployments with npm and pnpm. A bundle embeds a build path. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Reproducible JavaScript deployments with npm and pnpm. A workspace manifest drifts. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. The cache lacks a tarball. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. Two lock formats coexist. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. Node ABI changes. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. A build tool was omitted. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. A lifecycle hook needs approval. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. A linked workspace is absent. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. An install flag differs. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. An optional binary is unavailable. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Reproducible JavaScript deployments with npm and pnpm. A bundle embeds a build path. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Reproducible JavaScript deployments with npm and pnpm. A workspace manifest drifts. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. The cache lacks a tarball. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. Two lock formats coexist. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. Node ABI changes. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A build tool was omitted. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A lifecycle hook needs approval. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A linked workspace is absent. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. An install flag differs. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. An optional binary is unavailable. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Reproducible JavaScript deployments with npm and pnpm. A bundle embeds a build path. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Reproducible JavaScript deployments with npm and pnpm. A workspace manifest drifts. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. The cache lacks a tarball. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. Two lock formats coexist. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. Node ABI changes. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. A build tool was omitted. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. A lifecycle hook needs approval. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. A linked workspace is absent. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. An install flag differs. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. An optional binary is unavailable. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Reproducible JavaScript deployments with npm and pnpm. A bundle embeds a build path. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Reproducible JavaScript deployments with npm and pnpm. A workspace manifest drifts. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. The cache lacks a tarball. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. Two lock formats coexist. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. Node ABI changes. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. A build tool was omitted. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. A lifecycle hook needs approval. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. A linked workspace is absent. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. An install flag differs. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. An optional binary is unavailable. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Reproducible JavaScript deployments with npm and pnpm. A bundle embeds a build path. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
           "id": "cd-03",
           "title": "Quality gates and failure taxonomy",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "cd-02"
+            "cd-02B"
           ],
           "objectives": [
             "Explain and apply Quality gates and failure taxonomy.",
@@ -658,7 +974,7 @@
       "id": "cd-phase-2",
       "title": "Artifact integrity",
       "outcome": "Demonstrate artifact integrity capability.",
-      "gate": "Integrity deliverable with checks and explanation evidence.",
+      "gate": "Integrity deliverable with checks and explanation evidence. Verify dependency policy, dated tag selection and serialized host polling.",
       "lessons": [
         {
           "id": "cd-05",
@@ -965,11 +1281,168 @@
           }
         },
         {
+          "id": "cd-06A",
+          "title": "Dependency verification, caching and deployment policy",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "cd-06"
+          ],
+          "objectives": [
+            "Implement a local promotion gate that records source, digest, builder, platform and policy decision for each dependency.",
+            "Prove that a cold cache and a valid warm cache yield the same approved inventory."
+          ],
+          "topics": [
+            "SBOM",
+            "digest manifest",
+            "cache inventory",
+            "policy simulator"
+          ],
+          "tools": [
+            "SBOM",
+            "digest manifest",
+            "cache inventory",
+            "policy simulator"
+          ],
+          "capstone_connection": "Implement a local promotion gate that records source, digest, builder, platform and policy decision for each dependency.",
+          "teaching": [
+            {
+              "title": "Lab boundary after cd-06",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Cache hits save work. Authorize each restored artifact against the reviewed source, digest and target platform before use. Separate writers by trust domain and keep tokens out of both cache keys and contents."
+            },
+            {
+              "title": "Worked example",
+              "body": "A Linux job finds an archive under the expected lock digest but the recorded builder targets another architecture. Reject the entry, rebuild from verified local inputs and compare the new inventory with the SBOM."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A cached digest differs. The builder identity is absent. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-06A-E1",
+              "title": "Dependency verification, caching and deployment policy lab",
+              "brief": "Implement a local promotion gate that records source, digest, builder, platform and policy decision for each dependency.",
+              "steps": [
+                "Implement a local promotion gate that records source, digest, builder, platform and policy decision for each dependency.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Prove that a cold cache and a valid warm cache yield the same approved inventory.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Prove that a cold cache and a valid warm cache yield the same approved inventory.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove that a cold cache and a valid warm cache yield the same approved inventory.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Dependency verification, caching and deployment policy. A cached digest differs. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. The builder identity is absent. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. A preview job wrote the cache. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. A mirror changed origin. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. The SBOM omits a plugin. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. A policy exception expired. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. An archive includes a token placeholder. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. The platform key collides. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. An advisory feed is stale. Predict the first observable difference and explain which assumption changed.",
+              "Dependency verification, caching and deployment policy. A partial upload is visible. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Dependency verification, caching and deployment policy. A cached digest differs. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. The builder identity is absent. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. A preview job wrote the cache. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. A mirror changed origin. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. The SBOM omits a plugin. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. A policy exception expired. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. An archive includes a token placeholder. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. The platform key collides. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. An advisory feed is stale. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Dependency verification, caching and deployment policy. A partial upload is visible. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Dependency verification, caching and deployment policy. A cached digest differs. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. The builder identity is absent. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. A preview job wrote the cache. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. A mirror changed origin. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. The SBOM omits a plugin. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. A policy exception expired. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. An archive includes a token placeholder. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. The platform key collides. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. An advisory feed is stale. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Dependency verification, caching and deployment policy. A partial upload is visible. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Dependency verification, caching and deployment policy. A cached digest differs. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. The builder identity is absent. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. A preview job wrote the cache. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. A mirror changed origin. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. The SBOM omits a plugin. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. A policy exception expired. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. An archive includes a token placeholder. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. The platform key collides. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. An advisory feed is stale. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Dependency verification, caching and deployment policy. A partial upload is visible. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Dependency verification, caching and deployment policy. A cached digest differs. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. The builder identity is absent. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. A preview job wrote the cache. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. A mirror changed origin. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. The SBOM omits a plugin. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. A policy exception expired. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. An archive includes a token placeholder. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. The platform key collides. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. An advisory feed is stale. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Dependency verification, caching and deployment policy. A partial upload is visible. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Dependency verification, caching and deployment policy. A cached digest differs. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. The builder identity is absent. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. A preview job wrote the cache. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. A mirror changed origin. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. The SBOM omits a plugin. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. A policy exception expired. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. An archive includes a token placeholder. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. The platform key collides. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. An advisory feed is stale. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Dependency verification, caching and deployment policy. A partial upload is visible. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
           "id": "cd-07",
           "title": "Signing and verification boundaries",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "cd-06"
+            "cd-06A"
           ],
           "objectives": [
             "Explain and apply Signing and verification boundaries.",
@@ -1290,11 +1763,327 @@
           }
         },
         {
+          "id": "cd-07B",
+          "title": "Git deployment tag conventions, chronology and release selection",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "cd-07A"
+          ],
+          "objectives": [
+            "Build a deterministic selector over a disposable Git remote with signed annotated tags and a persistent host ledger.",
+            "Prove order independence, rejection of replays and preservation of the ledger across restart."
+          ],
+          "topics": [
+            "Git",
+            "git verify-tag",
+            "UTC fixture clock",
+            "release ledger"
+          ],
+          "tools": [
+            "Git",
+            "git verify-tag",
+            "UTC fixture clock",
+            "release ledger"
+          ],
+          "capstone_connection": "Build a deterministic selector over a disposable Git remote with signed annotated tags and a persistent host ledger.",
+          "teaching": [
+            {
+              "title": "Lab boundary after cd-07A",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "For this lab require a full ASCII match of deploy-([0-9]{4}-[0-9]{2}-[0-9]{2})[.]([1-9][0-9]*), a real UTC calendar date and a bounded positive sequence. Compare (date, integer) tuples. Neither tagger nor commit time grants freshness. Reject future dates and stop on ambiguous or moved releases. Compare the signed internal tag name with the ref suffix and verify the captured tag object against the host allowlist before trusting its peeled commit."
+            },
+            {
+              "title": "Worked example",
+              "body": "On December 28 UTC, deploy-2026-12-28.10 follows .9. If .10 fails authorization, pause and report it. Never silently choose .9. Persist the highest accepted tuple and object ID outside the checkout. An identical live release is a no-op. An older target requires separate audited rollback approval and leaves the high-water mark intact."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. The date is 2026-02-29. The sequence is 09. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-07B-E1",
+              "title": "Git deployment tag conventions, chronology and release selection lab",
+              "brief": "Build a deterministic selector over a disposable Git remote with signed annotated tags and a persistent host ledger.",
+              "steps": [
+                "Build a deterministic selector over a disposable Git remote with signed annotated tags and a persistent host ledger.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Prove order independence, rejection of replays and preservation of the ledger across restart.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Prove order independence, rejection of replays and preservation of the ledger across restart.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove order independence, rejection of replays and preservation of the ledger across restart.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Git deployment tag conventions, chronology and release selection. The date is 2026-02-29. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. The sequence is 09. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. The name ends in a newline. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. The signed name differs from the ref. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. A tag moves to another object. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. The clock crosses UTC midnight. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. Sequence 10 competes with 9. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. A revoked signer issued the newest tag. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. A rollback leaves an older revision live. Predict the first observable difference and explain which assumption changed.",
+              "Git deployment tag conventions, chronology and release selection. The ledger is unreadable. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Git deployment tag conventions, chronology and release selection. The date is 2026-02-29. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. The sequence is 09. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. The name ends in a newline. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. The signed name differs from the ref. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. A tag moves to another object. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. The clock crosses UTC midnight. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. Sequence 10 competes with 9. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. A revoked signer issued the newest tag. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. A rollback leaves an older revision live. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Git deployment tag conventions, chronology and release selection. The ledger is unreadable. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Git deployment tag conventions, chronology and release selection. The date is 2026-02-29. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. The sequence is 09. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. The name ends in a newline. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. The signed name differs from the ref. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. A tag moves to another object. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. The clock crosses UTC midnight. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. Sequence 10 competes with 9. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. A revoked signer issued the newest tag. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. A rollback leaves an older revision live. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Git deployment tag conventions, chronology and release selection. The ledger is unreadable. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Git deployment tag conventions, chronology and release selection. The date is 2026-02-29. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. The sequence is 09. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. The name ends in a newline. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. The signed name differs from the ref. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. A tag moves to another object. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. The clock crosses UTC midnight. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. Sequence 10 competes with 9. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. A revoked signer issued the newest tag. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. A rollback leaves an older revision live. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Git deployment tag conventions, chronology and release selection. The ledger is unreadable. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Git deployment tag conventions, chronology and release selection. The date is 2026-02-29. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. The sequence is 09. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. The name ends in a newline. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. The signed name differs from the ref. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. A tag moves to another object. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. The clock crosses UTC midnight. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. Sequence 10 competes with 9. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. A revoked signer issued the newest tag. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. A rollback leaves an older revision live. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Git deployment tag conventions, chronology and release selection. The ledger is unreadable. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Git deployment tag conventions, chronology and release selection. The date is 2026-02-29. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. The sequence is 09. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. The name ends in a newline. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. The signed name differs from the ref. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. A tag moves to another object. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. The clock crosses UTC midnight. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. Sequence 10 competes with 9. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. A revoked signer issued the newest tag. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. A rollback leaves an older revision live. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Git deployment tag conventions, chronology and release selection. The ledger is unreadable. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "cd-07C",
+          "title": "Implementing a host-initiated deployment agent",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "cd-07B"
+          ],
+          "objectives": [
+            "Implement and run a timer-driven agent against a local bare remote, synthetic signers and a recording activator.",
+            "Show only one activation request for two overlapping triggers and zero for a failed gate."
+          ],
+          "topics": [
+            "Git",
+            "systemd.timer",
+            "systemd.service",
+            "flock",
+            "local CI double"
+          ],
+          "tools": [
+            "Git",
+            "systemd.timer",
+            "systemd.service",
+            "flock",
+            "local CI double"
+          ],
+          "capstone_connection": "Implement and run a timer-driven agent against a local bare remote, synthetic signers and a recording activator.",
+          "teaching": [
+            {
+              "title": "Lab boundary after cd-07B",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Pair a timer with a oneshot service. OnUnitInactiveSec spaces checks after completion. Add an initial OnBootSec trigger and use one host lock across manual and scheduled runs. Fetch into isolated staging with read-only access. On fetch failure stop before selection. Bind signer, ancestry and CI checks to the captured objects. Export only the verified commit to a separate unprivileged builder."
+            },
+            {
+              "title": "Worked example",
+              "body": "If the timer selects X and main advances to Y, the builder still receives X. A second trigger finding the lock held records busy and exits. Keep the host policy, credentials and journal outside builder access. Write a pending record before handing off to a simulated activator and reconcile it with the observed running revision after interruption."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. The fetch fails with old refs present. A manual run overlaps the timer. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-07C-E1",
+              "title": "Implementing a host-initiated deployment agent lab",
+              "brief": "Implement and run a timer-driven agent against a local bare remote, synthetic signers and a recording activator.",
+              "steps": [
+                "Implement and run a timer-driven agent against a local bare remote, synthetic signers and a recording activator.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Show only one activation request for two overlapping triggers and zero for a failed gate.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Show only one activation request for two overlapping triggers and zero for a failed gate.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show only one activation request for two overlapping triggers and zero for a failed gate.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Implementing a host-initiated deployment agent. The fetch fails with old refs present. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. A manual run overlaps the timer. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. CI reports a different SHA. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. The service lacks a login PATH. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. The remote advances mid-build. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. The signing key was withdrawn. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. The builder can write policy. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. A pending record survives reboot. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. The timer fires with no new tag. Predict the first observable difference and explain which assumption changed.",
+              "Implementing a host-initiated deployment agent. The staging volume fills. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Implementing a host-initiated deployment agent. The fetch fails with old refs present. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. A manual run overlaps the timer. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. CI reports a different SHA. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. The service lacks a login PATH. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. The remote advances mid-build. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. The signing key was withdrawn. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. The builder can write policy. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. A pending record survives reboot. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. The timer fires with no new tag. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Implementing a host-initiated deployment agent. The staging volume fills. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Implementing a host-initiated deployment agent. The fetch fails with old refs present. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. A manual run overlaps the timer. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. CI reports a different SHA. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. The service lacks a login PATH. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. The remote advances mid-build. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. The signing key was withdrawn. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. The builder can write policy. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. A pending record survives reboot. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. The timer fires with no new tag. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Implementing a host-initiated deployment agent. The staging volume fills. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Implementing a host-initiated deployment agent. The fetch fails with old refs present. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. A manual run overlaps the timer. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. CI reports a different SHA. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. The service lacks a login PATH. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. The remote advances mid-build. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. The signing key was withdrawn. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. The builder can write policy. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. A pending record survives reboot. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. The timer fires with no new tag. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Implementing a host-initiated deployment agent. The staging volume fills. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Implementing a host-initiated deployment agent. The fetch fails with old refs present. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. A manual run overlaps the timer. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. CI reports a different SHA. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. The service lacks a login PATH. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. The remote advances mid-build. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. The signing key was withdrawn. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. The builder can write policy. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. A pending record survives reboot. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. The timer fires with no new tag. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Implementing a host-initiated deployment agent. The staging volume fills. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Implementing a host-initiated deployment agent. The fetch fails with old refs present. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. A manual run overlaps the timer. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. CI reports a different SHA. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. The service lacks a login PATH. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. The remote advances mid-build. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. The signing key was withdrawn. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. The builder can write policy. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. A pending record survives reboot. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. The timer fires with no new tag. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Implementing a host-initiated deployment agent. The staging volume fills. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
           "id": "cd-08",
           "title": "Registry promotion without rebuilding",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "cd-07A"
+            "cd-07C"
           ],
           "objectives": [
             "Explain and apply Registry promotion without rebuilding.",
@@ -2065,7 +2854,7 @@
       "id": "cd-phase-4",
       "title": "Rollback and delivery defense",
       "outcome": "Demonstrate rollback and delivery defense capability.",
-      "gate": "Operational defense with checks and explanation evidence.",
+      "gate": "Operational defense with checks and explanation evidence. Rehearse autonomous activation and interrupted recovery.",
       "lessons": [
         {
           "id": "cd-13",
@@ -2396,11 +3185,172 @@
           }
         },
         {
+          "id": "cd-13B",
+          "title": "End-to-end autonomous deployment and failure recovery",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "cd-13A"
+          ],
+          "objectives": [
+            "Run a signed-tag deployment from a disposable upstream through locked builds, configuration validation, cutover, health verification and recovery. Compare host builds with promotion of a supplied immutable artifact.",
+            "Prove unauthorized revisions never build, failed builds leave A serving and an interrupted cutover reconciles without duplicate migrations."
+          ],
+          "topics": [
+            "Git",
+            "systemd",
+            "uv",
+            "pnpm",
+            "PostgreSQL fixture",
+            "health probe"
+          ],
+          "tools": [
+            "Git",
+            "systemd",
+            "uv",
+            "pnpm",
+            "PostgreSQL fixture",
+            "health probe"
+          ],
+          "capstone_connection": "Run a signed-tag deployment from a disposable upstream through locked builds, configuration validation, cutover, health verification and recovery. Compare host builds with promotion of a supplied immutable artifact.",
+          "teaching": [
+            {
+              "title": "Lab boundary after cd-13A",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Use the supplied enforcing AlmaLinux guest with separate builder, deployer and runtime accounts. Stage a Python service and JavaScript frontend in a new release directory. Validate configuration and SELinux labels before switching the active link atomically on one filesystem. Restart the affected units and check both revision and behavior. Keep secrets external and durable data separate."
+            },
+            {
+              "title": "Worked example",
+              "body": "Release B returns HTTP 200 but the worker reports A. With a backward-compatible synthetic schema, switch back to A, restart both units and verify real work. If post-cutover writes would break A, stop automatic rollback, preserve data and escalate. Record the failed tuple to prevent a retry loop and emit a redacted local alert."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. An unauthorized tag appears. A dependency fails integrity checking. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "cd-13B-E1",
+              "title": "End-to-end autonomous deployment and failure recovery lab",
+              "brief": "Run a signed-tag deployment from a disposable upstream through locked builds, configuration validation, cutover, health verification and recovery. Compare host builds with promotion of a supplied immutable artifact.",
+              "steps": [
+                "Run a signed-tag deployment from a disposable upstream through locked builds, configuration validation, cutover, health verification and recovery. Compare host builds with promotion of a supplied immutable artifact.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Prove unauthorized revisions never build, failed builds leave A serving and an interrupted cutover reconciles without duplicate migrations.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Prove unauthorized revisions never build, failed builds leave A serving and an interrupted cutover reconciles without duplicate migrations.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove unauthorized revisions never build, failed builds leave A serving and an interrupted cutover reconciles without duplicate migrations.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "End-to-end autonomous deployment and failure recovery. An unauthorized tag appears. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. A dependency fails integrity checking. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. A build exits halfway. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. Configuration validation fails. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. A label blocks the service. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. The host reboots after link replacement. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. The worker retains A. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. New writes prevent rollback. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. The health deadline expires. Predict the first observable difference and explain which assumption changed.",
+              "End-to-end autonomous deployment and failure recovery. The alert sink is unavailable. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "End-to-end autonomous deployment and failure recovery. An unauthorized tag appears. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. A dependency fails integrity checking. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. A build exits halfway. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. Configuration validation fails. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. A label blocks the service. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. The host reboots after link replacement. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. The worker retains A. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. New writes prevent rollback. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. The health deadline expires. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "End-to-end autonomous deployment and failure recovery. The alert sink is unavailable. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "End-to-end autonomous deployment and failure recovery. An unauthorized tag appears. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. A dependency fails integrity checking. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. A build exits halfway. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. Configuration validation fails. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. A label blocks the service. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. The host reboots after link replacement. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. The worker retains A. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. New writes prevent rollback. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. The health deadline expires. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "End-to-end autonomous deployment and failure recovery. The alert sink is unavailable. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "End-to-end autonomous deployment and failure recovery. An unauthorized tag appears. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. A dependency fails integrity checking. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. A build exits halfway. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. Configuration validation fails. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. A label blocks the service. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. The host reboots after link replacement. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. The worker retains A. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. New writes prevent rollback. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. The health deadline expires. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "End-to-end autonomous deployment and failure recovery. The alert sink is unavailable. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "End-to-end autonomous deployment and failure recovery. An unauthorized tag appears. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. A dependency fails integrity checking. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. A build exits halfway. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. Configuration validation fails. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. A label blocks the service. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. The host reboots after link replacement. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. The worker retains A. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. New writes prevent rollback. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. The health deadline expires. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "End-to-end autonomous deployment and failure recovery. The alert sink is unavailable. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "End-to-end autonomous deployment and failure recovery. An unauthorized tag appears. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. A dependency fails integrity checking. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. A build exits halfway. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. Configuration validation fails. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. A label blocks the service. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. The host reboots after link replacement. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. The worker retains A. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. New writes prevent rollback. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. The health deadline expires. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "End-to-end autonomous deployment and failure recovery. The alert sink is unavailable. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
           "id": "cd-14",
           "title": "Failure injection in delivery",
           "duration": "1-2 focused sessions",
           "prerequisites": [
-            "cd-13A"
+            "cd-13B"
           ],
           "objectives": [
             "Explain and apply Failure injection in delivery.",

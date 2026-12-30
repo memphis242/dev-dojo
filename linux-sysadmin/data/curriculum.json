@@ -5,7 +5,7 @@
     "title": "Linux System Administration Dojo",
     "short_title": "Linux Sysadmin",
     "description": "Operate one Linux host without guessing: shell discipline, processes and signals, filesystems and durable writes, identities and least privilege, a disposable virtualization lab, service supervision, resource limits, logging, hardening, and measured recovery.",
-    "scope": "Shell safety and diagnostic evidence, processes and signals, filesystems and atomic writes, users and permissions, disposable guests and isolation boundaries, guest networking, snapshots and teardown, systemd supervision, mounts and storage pressure, cgroups and resource limits, journald and timers, exposure reduction, restore drills, and incident runbooks. AlmaLinux provisioning, RPM and DNF maintenance, and enforcing SELinux diagnostics.",
+    "scope": "Shell safety and diagnostic evidence, processes and signals, filesystems and atomic writes, users and permissions, disposable guests and isolation boundaries, guest networking, snapshots and teardown, systemd supervision, mounts and storage pressure, cgroups and resource limits, journald and timers, exposure reduction, restore drills, and incident runbooks. AlmaLinux provisioning, RPM and DNF maintenance, and enforcing SELinux diagnostics. Python and Node.js package administration on shared hosts.",
     "entry_requirements": [
       "Experienced software engineer willing to learn the target operational domain.",
       "Local authorized lab; no production credentials or public targets."
@@ -986,7 +986,7 @@
       "id": "P1",
       "title": "AlmaLinux guests, access control and package maintenance",
       "outcome": "Own a disposable guest you can create from a verified image, isolate, reach over a private network, snapshot, restore, and destroy on demand. Provision operators, test delegated access and revoke it safely. Verify package provenance and recover from an unsuccessful update.",
-      "gate": "Stand up a guest from a checksum-verified image, prove which boundary its isolation actually provides, reach it without exposing it beyond the host, restore it from a snapshot, and destroy every disk, interface, and record it created. In an isolated guest, defend the three-role access matrix and prove offboarding preserves the other roles. Install AlmaLinux from authenticated media and rehearse a signed package update and timed recovery.",
+      "gate": "Stand up a guest from a checksum-verified image, prove which boundary its isolation actually provides, reach it without exposing it beyond the host, restore it from a snapshot, and destroy every disk, interface, and record it created. In an isolated guest, defend the three-role access matrix and prove offboarding preserves the other roles. Install AlmaLinux from authenticated media and rehearse a signed package update and timed recovery. Rebuild isolated Python and Node.js environments and verify service rollback.",
       "lessons": [
         {
           "id": "L04",
@@ -3341,6 +3341,952 @@
               "A second maintenance attempt is required. Design a reversible procedure with a negative control."
             ]
           }
+        },
+        {
+          "id": "L07H",
+          "title": "System, language and application package management boundaries",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07G"
+          ],
+          "objectives": [
+            "Create an ownership map for the guest runtime, operator CLI and two application environments.",
+            "Show that replacing one private tool leaves RPM verification and the other application unchanged."
+          ],
+          "topics": [
+            "rpm",
+            "dnf",
+            "type",
+            "readlink",
+            "stat"
+          ],
+          "tools": [
+            "rpm",
+            "dnf",
+            "type",
+            "readlink",
+            "stat"
+          ],
+          "capstone_connection": "Create an ownership map for the guest runtime, operator CLI and two application environments.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07G",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Map each executable to a path, owner, package database and update authority. DNF manages host transactions via RPM. Language managers maintain their own environments. A per-user CLI can shadow a system executable without changing the RPM database."
+            },
+            {
+              "title": "Worked example",
+              "body": "If type -a reports two copies, resolve each with readlink -f and query rpm -qf on the actual file. An unowned file needs further provenance evidence. Compare the service search path with the interactive shell before changing either."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A home bin shadows a system tool. A symlink targets an unowned file. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07H-E1",
+              "title": "System, language and application package management boundaries lab",
+              "brief": "Create an ownership map for the guest runtime, operator CLI and two application environments.",
+              "steps": [
+                "Create an ownership map for the guest runtime, operator CLI and two application environments.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Show that replacing one private tool leaves RPM verification and the other application unchanged.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Show that replacing one private tool leaves RPM verification and the other application unchanged.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show that replacing one private tool leaves RPM verification and the other application unchanged.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "System, language and application package management boundaries. A home bin shadows a system tool. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. A symlink targets an unowned file. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. An RPM owns the interpreter only. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. Two services share a writable prefix. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. A local override survives patching. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. A CLI is missing under another user. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. A vendor tree has no manifest. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. A user cache belongs to root. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. A path crosses a mount. Predict the first observable difference and explain which assumption changed.",
+              "System, language and application package management boundaries. An old shell remembers a removed executable. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "System, language and application package management boundaries. A home bin shadows a system tool. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. A symlink targets an unowned file. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. An RPM owns the interpreter only. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. Two services share a writable prefix. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. A local override survives patching. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. A CLI is missing under another user. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. A vendor tree has no manifest. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. A user cache belongs to root. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. A path crosses a mount. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "System, language and application package management boundaries. An old shell remembers a removed executable. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "System, language and application package management boundaries. A home bin shadows a system tool. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. A symlink targets an unowned file. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. An RPM owns the interpreter only. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. Two services share a writable prefix. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. A local override survives patching. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. A CLI is missing under another user. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. A vendor tree has no manifest. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. A user cache belongs to root. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. A path crosses a mount. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "System, language and application package management boundaries. An old shell remembers a removed executable. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "System, language and application package management boundaries. A home bin shadows a system tool. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. A symlink targets an unowned file. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. An RPM owns the interpreter only. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. Two services share a writable prefix. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. A local override survives patching. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. A CLI is missing under another user. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. A vendor tree has no manifest. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. A user cache belongs to root. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. A path crosses a mount. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "System, language and application package management boundaries. An old shell remembers a removed executable. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "System, language and application package management boundaries. A home bin shadows a system tool. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. A symlink targets an unowned file. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. An RPM owns the interpreter only. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. Two services share a writable prefix. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. A local override survives patching. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. A CLI is missing under another user. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. A vendor tree has no manifest. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. A user cache belongs to root. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. A path crosses a mount. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "System, language and application package management boundaries. An old shell remembers a removed executable. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "System, language and application package management boundaries. A home bin shadows a system tool. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. A symlink targets an unowned file. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. An RPM owns the interpreter only. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. Two services share a writable prefix. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. A local override survives patching. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. A CLI is missing under another user. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. A vendor tree has no manifest. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. A user cache belongs to root. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. A path crosses a mount. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "System, language and application package management boundaries. An old shell remembers a removed executable. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07I",
+          "title": "Python environments, virtual environments and pip",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07H"
+          ],
+          "objectives": [
+            "Provision two applications needing different versions of the same local wheel and rebuild one environment from its inventory.",
+            "Verify both imports under the intended identities and show that system Python stayed unchanged."
+          ],
+          "topics": [
+            "python3",
+            "venv",
+            "pip",
+            "sysconfig"
+          ],
+          "tools": [
+            "python3",
+            "venv",
+            "pip",
+            "sysconfig"
+          ],
+          "capstone_connection": "Provision two applications needing different versions of the same local wheel and rebuild one environment from its inventory.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07H",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Identify the interpreter before installing anything. Compare sys.prefix and sys.base_prefix to detect a virtual environment. Respect the externally managed marker on distribution Python. Create a private environment per release and invoke its interpreter directly."
+            },
+            {
+              "title": "Worked example",
+              "body": "Run python3 -m venv appenv and appenv/bin/python -m pip --version. Install the supplied demo wheel with --no-index --find-links wheels and check dependencies with appenv/bin/python -m pip check. Verify the imported module path separately because metadata checks cannot prove which file loaded."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. The base interpreter is externally managed. The shell pip belongs to another Python. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07I-E1",
+              "title": "Python environments, virtual environments and pip lab",
+              "brief": "Provision two applications needing different versions of the same local wheel and rebuild one environment from its inventory.",
+              "steps": [
+                "Provision two applications needing different versions of the same local wheel and rebuild one environment from its inventory.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Verify both imports under the intended identities and show that system Python stayed unchanged.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Verify both imports under the intended identities and show that system Python stayed unchanged.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Verify both imports under the intended identities and show that system Python stayed unchanged.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Python environments, virtual environments and pip. The base interpreter is externally managed. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. The shell pip belongs to another Python. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. A local file shadows a module. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. The wheel ABI differs. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. A dependency is missing. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. A moved environment has stale shebangs. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. User site packages leak in. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. The venv lacks pip. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. A native library is missing. Predict the first observable difference and explain which assumption changed.",
+              "Python environments, virtual environments and pip. The service cannot traverse the parent directory. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Python environments, virtual environments and pip. The base interpreter is externally managed. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. The shell pip belongs to another Python. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. A local file shadows a module. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. The wheel ABI differs. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. A dependency is missing. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. A moved environment has stale shebangs. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. User site packages leak in. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. The venv lacks pip. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. A native library is missing. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python environments, virtual environments and pip. The service cannot traverse the parent directory. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Python environments, virtual environments and pip. The base interpreter is externally managed. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. The shell pip belongs to another Python. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. A local file shadows a module. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. The wheel ABI differs. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. A dependency is missing. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. A moved environment has stale shebangs. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. User site packages leak in. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. The venv lacks pip. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. A native library is missing. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python environments, virtual environments and pip. The service cannot traverse the parent directory. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Python environments, virtual environments and pip. The base interpreter is externally managed. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. The shell pip belongs to another Python. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. A local file shadows a module. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. The wheel ABI differs. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. A dependency is missing. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. A moved environment has stale shebangs. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. User site packages leak in. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. The venv lacks pip. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. A native library is missing. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python environments, virtual environments and pip. The service cannot traverse the parent directory. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Python environments, virtual environments and pip. The base interpreter is externally managed. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. The shell pip belongs to another Python. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. A local file shadows a module. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. The wheel ABI differs. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. A dependency is missing. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. A moved environment has stale shebangs. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. User site packages leak in. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. The venv lacks pip. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. A native library is missing. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python environments, virtual environments and pip. The service cannot traverse the parent directory. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Python environments, virtual environments and pip. The base interpreter is externally managed. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. The shell pip belongs to another Python. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. A local file shadows a module. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. The wheel ABI differs. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. A dependency is missing. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. A moved environment has stale shebangs. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. User site packages leak in. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. The venv lacks pip. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. A native library is missing. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python environments, virtual environments and pip. The service cannot traverse the parent directory. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07J",
+          "title": "Python project and tool administration with uv",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07I"
+          ],
+          "objectives": [
+            "Recreate a locked project beside an isolated operator CLI and document independent upgrade and removal procedures.",
+            "Show the CLI remains available after project recreation and the project lock is unchanged."
+          ],
+          "topics": [
+            "uv",
+            "pyproject.toml",
+            "uv.lock",
+            "uv tool"
+          ],
+          "tools": [
+            "uv",
+            "pyproject.toml",
+            "uv.lock",
+            "uv tool"
+          ],
+          "capstone_connection": "Recreate a locked project beside an isolated operator CLI and document independent upgrade and removal procedures.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07I",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Distinguish a project environment from an isolated operator tool and a managed interpreter. Record where each lives and who owns the cache. A project lock captures resolution across supported targets. Sync selects packages for the actual interpreter and groups."
+            },
+            {
+              "title": "Worked example",
+              "body": "Inspect uv python list --only-installed and uv tool list. In the supplied project run uv sync --locked --offline with the prepared local cache. Check .venv/bin/python directly. If only the interactive tool works, compare its executable directory with the service configuration."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. The lock is stale. The requested Python is unavailable offline. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07J-E1",
+              "title": "Python project and tool administration with uv lab",
+              "brief": "Recreate a locked project beside an isolated operator CLI and document independent upgrade and removal procedures.",
+              "steps": [
+                "Recreate a locked project beside an isolated operator CLI and document independent upgrade and removal procedures.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Show the CLI remains available after project recreation and the project lock is unchanged.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Show the CLI remains available after project recreation and the project lock is unchanged.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Show the CLI remains available after project recreation and the project lock is unchanged.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Python project and tool administration with uv. The lock is stale. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. The requested Python is unavailable offline. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. The CLI directory is absent from PATH. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. A project pins another interpreter. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. A group adds test dependencies. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. A workspace root changes. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. The cache is read-only. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. The tool and project versions differ. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. An editable source moves. Predict the first observable difference and explain which assumption changed.",
+              "Python project and tool administration with uv. A service inherits the wrong home. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Python project and tool administration with uv. The lock is stale. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. The requested Python is unavailable offline. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. The CLI directory is absent from PATH. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. A project pins another interpreter. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. A group adds test dependencies. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. A workspace root changes. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. The cache is read-only. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. The tool and project versions differ. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. An editable source moves. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Python project and tool administration with uv. A service inherits the wrong home. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Python project and tool administration with uv. The lock is stale. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. The requested Python is unavailable offline. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. The CLI directory is absent from PATH. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. A project pins another interpreter. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. A group adds test dependencies. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. A workspace root changes. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. The cache is read-only. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. The tool and project versions differ. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. An editable source moves. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Python project and tool administration with uv. A service inherits the wrong home. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Python project and tool administration with uv. The lock is stale. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. The requested Python is unavailable offline. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. The CLI directory is absent from PATH. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. A project pins another interpreter. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. A group adds test dependencies. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. A workspace root changes. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. The cache is read-only. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. The tool and project versions differ. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. An editable source moves. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Python project and tool administration with uv. A service inherits the wrong home. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Python project and tool administration with uv. The lock is stale. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. The requested Python is unavailable offline. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. The CLI directory is absent from PATH. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. A project pins another interpreter. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. A group adds test dependencies. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. A workspace root changes. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. The cache is read-only. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. The tool and project versions differ. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. An editable source moves. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Python project and tool administration with uv. A service inherits the wrong home. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Python project and tool administration with uv. The lock is stale. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. The requested Python is unavailable offline. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. The CLI directory is absent from PATH. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. A project pins another interpreter. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. A group adds test dependencies. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. A workspace root changes. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. The cache is read-only. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. The tool and project versions differ. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. An editable source moves. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Python project and tool administration with uv. A service inherits the wrong home. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07K",
+          "title": "Node.js environments and npm administration",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07J"
+          ],
+          "objectives": [
+            "Inventory a local frontend toolchain and a global operator CLI, then reconstruct the project from its reviewed lock in a fresh directory.",
+            "Demonstrate the entry point under a clean environment without relying on interactive shell initialization."
+          ],
+          "topics": [
+            "node",
+            "npm",
+            "package.json",
+            "npm ls"
+          ],
+          "tools": [
+            "node",
+            "npm",
+            "package.json",
+            "npm ls"
+          ],
+          "capstone_connection": "Inventory a local frontend toolchain and a global operator CLI, then reconstruct the project from its reviewed lock in a fresh directory.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07J",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Track Node and npm paths independently. Project dependencies live in the project tree and scripts can resolve local binaries. A global prefix belongs to a particular installation. Keep operator utilities separate from service dependencies and review lifecycle scripts before execution."
+            },
+            {
+              "title": "Worked example",
+              "body": "Compare node -p process.execPath, npm prefix -g and npm ls --depth=0 in the supplied project. A command available through a project script may be missing in a plain service shell. Point the service at the chosen runtime and application entry file."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A global CLI shadows a local tool. A service starts another Node. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07K-E1",
+              "title": "Node.js environments and npm administration lab",
+              "brief": "Inventory a local frontend toolchain and a global operator CLI, then reconstruct the project from its reviewed lock in a fresh directory.",
+              "steps": [
+                "Inventory a local frontend toolchain and a global operator CLI, then reconstruct the project from its reviewed lock in a fresh directory.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Demonstrate the entry point under a clean environment without relying on interactive shell initialization.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Demonstrate the entry point under a clean environment without relying on interactive shell initialization.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Demonstrate the entry point under a clean environment without relying on interactive shell initialization.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Node.js environments and npm administration. A global CLI shadows a local tool. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. A service starts another Node. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. A development dependency is missing. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. The global prefix is unwritable. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. A native addon targets another ABI. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. A script assumes a login shell. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. The lock conflicts with the manifest. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. The cache belongs to another user. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. A scoped registry is unavailable. Predict the first observable difference and explain which assumption changed.",
+              "Node.js environments and npm administration. A project binary link is stale. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Node.js environments and npm administration. A global CLI shadows a local tool. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. A service starts another Node. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. A development dependency is missing. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. The global prefix is unwritable. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. A native addon targets another ABI. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. A script assumes a login shell. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. The lock conflicts with the manifest. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. The cache belongs to another user. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. A scoped registry is unavailable. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Node.js environments and npm administration. A project binary link is stale. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Node.js environments and npm administration. A global CLI shadows a local tool. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. A service starts another Node. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. A development dependency is missing. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. The global prefix is unwritable. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. A native addon targets another ABI. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. A script assumes a login shell. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. The lock conflicts with the manifest. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. The cache belongs to another user. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. A scoped registry is unavailable. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Node.js environments and npm administration. A project binary link is stale. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Node.js environments and npm administration. A global CLI shadows a local tool. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. A service starts another Node. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. A development dependency is missing. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. The global prefix is unwritable. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. A native addon targets another ABI. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. A script assumes a login shell. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. The lock conflicts with the manifest. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. The cache belongs to another user. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. A scoped registry is unavailable. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Node.js environments and npm administration. A project binary link is stale. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Node.js environments and npm administration. A global CLI shadows a local tool. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. A service starts another Node. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. A development dependency is missing. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. The global prefix is unwritable. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. A native addon targets another ABI. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. A script assumes a login shell. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. The lock conflicts with the manifest. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. The cache belongs to another user. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. A scoped registry is unavailable. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Node.js environments and npm administration. A project binary link is stale. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Node.js environments and npm administration. A global CLI shadows a local tool. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. A service starts another Node. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. A development dependency is missing. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. The global prefix is unwritable. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. A native addon targets another ABI. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. A script assumes a login shell. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. The lock conflicts with the manifest. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. The cache belongs to another user. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. A scoped registry is unavailable. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Node.js environments and npm administration. A project binary link is stale. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07L",
+          "title": "pnpm, content-addressable storage and workspaces",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07K"
+          ],
+          "objectives": [
+            "Map two workspace packages to their dependencies and measure the storage effect of a clean reinstall in a disposable store.",
+            "Verify both applications after simulated cache loss and account for shared files without double counting."
+          ],
+          "topics": [
+            "pnpm",
+            "pnpm-workspace.yaml",
+            "pnpm store path",
+            "pnpm why"
+          ],
+          "tools": [
+            "pnpm",
+            "pnpm-workspace.yaml",
+            "pnpm store path",
+            "pnpm why"
+          ],
+          "capstone_connection": "Map two workspace packages to their dependencies and measure the storage effect of a clean reinstall in a disposable store.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07K",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Distinguish the content-addressable store, project virtual store and links visible to a package. Import methods depend on filesystem support and configuration. Workspace links can make a checkout work even when a copied subset lacks its targets. Never edit shared package contents in place."
+            },
+            {
+              "title": "Worked example",
+              "body": "Use pnpm store path and pnpm why to trace a supplied dependency. Resolve its link and compare the target with the deployment inventory. If a workspace sibling is absent from the staged tree, create a self-contained payload and test outside the checkout."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. A workspace sibling is absent. The offline store lacks one package. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07L-E1",
+              "title": "pnpm, content-addressable storage and workspaces lab",
+              "brief": "Map two workspace packages to their dependencies and measure the storage effect of a clean reinstall in a disposable store.",
+              "steps": [
+                "Map two workspace packages to their dependencies and measure the storage effect of a clean reinstall in a disposable store.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Verify both applications after simulated cache loss and account for shared files without double counting.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Verify both applications after simulated cache loss and account for shared files without double counting.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Verify both applications after simulated cache loss and account for shared files without double counting.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "pnpm, content-addressable storage and workspaces. A workspace sibling is absent. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. The offline store lacks one package. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. The store crosses filesystems. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. A dependency is undeclared. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. A link points outside the payload. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. A peer range conflicts. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. A store belongs to another account. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. Two projects share identical bytes. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. A filtered build skips a library. Predict the first observable difference and explain which assumption changed.",
+              "pnpm, content-addressable storage and workspaces. An old workspace path survives relocation. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "pnpm, content-addressable storage and workspaces. A workspace sibling is absent. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. The offline store lacks one package. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. The store crosses filesystems. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. A dependency is undeclared. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. A link points outside the payload. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. A peer range conflicts. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. A store belongs to another account. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. Two projects share identical bytes. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. A filtered build skips a library. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "pnpm, content-addressable storage and workspaces. An old workspace path survives relocation. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "pnpm, content-addressable storage and workspaces. A workspace sibling is absent. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. The offline store lacks one package. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. The store crosses filesystems. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. A dependency is undeclared. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. A link points outside the payload. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. A peer range conflicts. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. A store belongs to another account. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. Two projects share identical bytes. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. A filtered build skips a library. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "pnpm, content-addressable storage and workspaces. An old workspace path survives relocation. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "pnpm, content-addressable storage and workspaces. A workspace sibling is absent. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. The offline store lacks one package. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. The store crosses filesystems. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. A dependency is undeclared. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. A link points outside the payload. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. A peer range conflicts. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. A store belongs to another account. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. Two projects share identical bytes. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. A filtered build skips a library. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "pnpm, content-addressable storage and workspaces. An old workspace path survives relocation. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "pnpm, content-addressable storage and workspaces. A workspace sibling is absent. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. The offline store lacks one package. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. The store crosses filesystems. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. A dependency is undeclared. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. A link points outside the payload. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. A peer range conflicts. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. A store belongs to another account. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. Two projects share identical bytes. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. A filtered build skips a library. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "pnpm, content-addressable storage and workspaces. An old workspace path survives relocation. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "pnpm, content-addressable storage and workspaces. A workspace sibling is absent. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. The offline store lacks one package. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. The store crosses filesystems. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. A dependency is undeclared. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. A link points outside the payload. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. A peer range conflicts. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. A store belongs to another account. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. Two projects share identical bytes. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. A filtered build skips a library. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "pnpm, content-addressable storage and workspaces. An old workspace path survives relocation. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
+        },
+        {
+          "id": "L07M",
+          "title": "Operating application dependencies on production hosts",
+          "duration": "Multiple 60-90 minute sessions",
+          "prerequisites": [
+            "L07L"
+          ],
+          "objectives": [
+            "Rehearse an upgrade of a mixed Python and Node service with the local unit simulator and a retained known-good release.",
+            "Prove both releases start under the service identity and that runtime writes cannot modify dependencies."
+          ],
+          "topics": [
+            "systemd unit fixture",
+            "rpm",
+            "uv",
+            "pnpm",
+            "du"
+          ],
+          "tools": [
+            "systemd unit fixture",
+            "rpm",
+            "uv",
+            "pnpm",
+            "du"
+          ],
+          "capstone_connection": "Rehearse an upgrade of a mixed Python and Node service with the local unit simulator and a retained known-good release.",
+          "teaching": [
+            {
+              "title": "Lab boundary after L07L",
+              "body": "Use only the supplied disposable guest, offline repositories and synthetic identities. Record tool versions, effective identity and initial state. Keep real credentials and public endpoints out of the lab. Confirm the recovery point before any destructive operation."
+            },
+            {
+              "title": "Decision model",
+              "body": "Read the supplied unit record as a launch contract. User sets the runtime identity, WorkingDirectory sets the starting directory and ExecStart selects the executable. Stage dependencies with a different account. Give the runtime read and traversal access plus narrowly scoped writable state. Budget space for staging and rollback before cleanup."
+            },
+            {
+              "title": "Worked example",
+              "body": "The operator can start B but the supplied service runner cannot. Replay its clean environment and inspect every parent directory. If B depends on a private home cache, rebuild a self-contained release instead of granting access to that home."
+            },
+            {
+              "title": "Fault rehearsal",
+              "body": "Start from the supplied passing case. Change one input at a time. Begin with these two independent cases. The service lacks HOME. The staged release requires a private cache. Compare expected and observed state before retrying. Preserve a redacted record outside the guest and verify teardown."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "L07M-E1",
+              "title": "Operating application dependencies on production hosts lab",
+              "brief": "Rehearse an upgrade of a mixed Python and Node service with the local unit simulator and a retained known-good release.",
+              "steps": [
+                "Rehearse an upgrade of a mixed Python and Node service with the local unit simulator and a retained known-good release.",
+                "Reproduce the first two variations independently against a clean baseline. Capture the decision, exit status and resulting state.",
+                "Repeat after recovery and compare the second run with the first."
+              ],
+              "checks": [
+                "Prove both releases start under the service identity and that runtime writes cannot modify dependencies.",
+                "Show the passing control and both fault traces with sensitive fields removed.",
+                "Verify isolation, restore the baseline and account for all disposable resources."
+              ],
+              "submission_questions": [
+                "Which observation proves the outcome? Prove both releases start under the service identity and that runtime writes cannot modify dependencies.",
+                "Which part of the worked example would change under the second fault?",
+                "What survives an interrupted retry and who can change it?"
+              ]
+            }
+          ],
+          "required_checks": [
+            "Prove both releases start under the service identity and that runtime writes cannot modify dependencies.",
+            "Show the passing control and both fault traces with sensitive fields removed.",
+            "Verify isolation, restore the baseline and account for all disposable resources."
+          ],
+          "mastery_gate": [
+            "All required checks and all 60 practice questions have current correct evidence.",
+            "Explain the trust boundary and demonstrate safe recovery."
+          ],
+          "practice_intensity": "high",
+          "version_sensitive": true,
+          "preparation": {
+            "status": "required",
+            "prepared_on": null,
+            "max_age_days": 90,
+            "context": {},
+            "context_digest": null
+          },
+          "practice_prompts": {
+            "conceptual": [
+              "Operating application dependencies on production hosts. The service lacks HOME. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. The staged release requires a private cache. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. A library disappears after a host patch. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. The previous release fills the disk. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. A worker holds the old runtime. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. A directory denies traversal. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. A cache cleanup removes a required target. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. The runtime can overwrite code. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. A reboot changes PATH. Predict the first observable difference and explain which assumption changed.",
+              "Operating application dependencies on production hosts. A rollback needs a retired interpreter. Predict the first observable difference and explain which assumption changed."
+            ],
+            "implementation": [
+              "Operating application dependencies on production hosts. The service lacks HOME. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. The staged release requires a private cache. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. A library disappears after a host patch. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. The previous release fills the disk. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. A worker holds the old runtime. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. A directory denies traversal. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. A cache cleanup removes a required target. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. The runtime can overwrite code. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. A reboot changes PATH. Construct a minimal local fixture for this variation and assert the expected decision against a passing control.",
+              "Operating application dependencies on production hosts. A rollback needs a retired interpreter. Construct a minimal local fixture for this variation and assert the expected decision against a passing control."
+            ],
+            "behavior_debug": [
+              "Operating application dependencies on production hosts. The service lacks HOME. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. The staged release requires a private cache. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. A library disappears after a host patch. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. The previous release fills the disk. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. A worker holds the old runtime. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. A directory denies traversal. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. A cache cleanup removes a required target. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. The runtime can overwrite code. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. A reboot changes PATH. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence.",
+              "Operating application dependencies on production hosts. A rollback needs a retired interpreter. The summary still reports success. Trace two possible explanations and distinguish them using independent evidence."
+            ],
+            "execution_repair": [
+              "Operating application dependencies on production hosts. The service lacks HOME. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. The staged release requires a private cache. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. A library disappears after a host patch. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. The previous release fills the disk. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. A worker holds the old runtime. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. A directory denies traversal. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. A cache cleanup removes a required target. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. The runtime can overwrite code. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. A reboot changes PATH. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed.",
+              "Operating application dependencies on production hosts. A rollback needs a retired interpreter. The rehearsal stops here. Show the first relevant diagnostic and demonstrate a safe repair or a justified refusal to proceed."
+            ],
+            "static_analysis": [
+              "Operating application dependencies on production hosts. The service lacks HOME. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. The staged release requires a private cache. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. A library disappears after a host patch. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. The previous release fills the disk. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. A worker holds the old runtime. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. A directory denies traversal. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. A cache cleanup removes a required target. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. The runtime can overwrite code. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. A reboot changes PATH. Write a review rule for this case and test it on both an acceptable and a defective record.",
+              "Operating application dependencies on production hosts. A rollback needs a retired interpreter. Write a review rule for this case and test it on both an acceptable and a defective record."
+            ],
+            "application": [
+              "Operating application dependencies on production hosts. The service lacks HOME. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. The staged release requires a private cache. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. A library disappears after a host patch. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. The previous release fills the disk. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. A worker holds the old runtime. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. A directory denies traversal. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. A cache cleanup removes a required target. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. The runtime can overwrite code. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. A reboot changes PATH. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected.",
+              "Operating application dependencies on production hosts. A rollback needs a retired interpreter. Adapt the runbook to a second application sharing this host. Show containment, recovery and evidence that its neighbor was unaffected."
+            ]
+          }
         }
       ]
     },
@@ -3355,7 +4301,7 @@
           "title": "systemd units, readiness contracts, and service supervision",
           "duration": "120-180 minutes",
           "prerequisites": [
-            "L07G"
+            "L07M"
           ],
           "objectives": [
             "Given a unit that reports active (running), prove in three commands whether it is actually serving, naming the listening socket, the MainPID, and the health response that settles it.",
